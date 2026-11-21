@@ -1,0 +1,230 @@
+{
+  "disclaimer": "Engineering aid, not legal advice. Summarises official sources as of the dates noted; claims marked verified=false were not confirmed from a primary source. Confirm obligations with qualified counsel.",
+  "id": "ae-pdpl",
+  "name": "Federal Decree by Law No. (45) of 2021 Concerning the Protection of Personal Data",
+  "short_name": "UAE PDPL",
+  "jurisdiction": "AE",
+  "jurisdiction_name": "the UAE",
+  "instrument": "Federal Decree-Law No. 45 of 2021 (issued 20 Sep 2021; Official Gazette No. 712 (supplement), 26 Sep 2021; effective 2 Jan 2022)",
+  "territory": [
+    "AE"
+  ],
+  "territory_note": "Federal (onshore) UAE. Art. 2(2) excludes: government data; governmental entities that control or process personal data; data held by security and judicial authorities; purely personal processing; personal health data that has its own protective legislation; personal banking and credit data that has its own protective legislation; and companies/establishments in free zones that have special personal-data-protection legislation (e.g. DIFC and ADGM, which have their own data protection laws - the free zones are not named in the text).",
+  "triggers": {
+    "establishment": {
+      "applies": true,
+      "summary": "Applies to each controller or processor residing in the State that processes personal data of data subjects inside or outside the State.",
+      "article": "Art. 2(1)(b)",
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+      "verified": true,
+      "note": "Official English translation on the portal renders the first sub-item of Art. 2(1) as '2.' instead of '(a)'; sub-items referenced here as (a)-(c)."
+    },
+    "data_subjects_in_territory": {
+      "applies": true,
+      "summary": "Applies to each controller or processor residing outside the State that processes personal data of data subjects inside the State; also applies to processing relating to each data subject residing in or having a place of business in the State.",
+      "article": "Art. 2(1)(a), 2(1)(c)",
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+      "verified": true
+    },
+    "processing_in_territory": {
+      "applies": false,
+      "summary": "No standalone trigger based on where processing physically occurs; scope turns on the residence of the controller/processor or of the data subject. A non-resident controller using a UAE data centre for non-UAE data subjects is not expressly covered.",
+      "article": "Art. 2(1)",
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+      "verified": true,
+      "note": "Interpretation of Art. 2(1); verified that no location-of-processing trigger appears in the text."
+    }
+  },
+  "regulator": {
+    "name": "UAE Data Office (rendered 'UAE Data Bureau' in the official English translation), established by Federal Decree-Law No. (44) of 2021",
+    "url": null,
+    "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+    "verified": true,
+    "note": "Name and establishing law verified in Art. 1 of Decree-Law 45/2021. No official Data Office website was found; u.ae could not be reached from this environment. Whether the Office is operationally enforcing the PDPL could not be confirmed from an official source. Secondary: Decree-Law 44/2021 Art. 9 (per Lexis Middle East) gave TDRA administrative support for its first two years."
+  },
+  "breach_notification": {
+    "regulator": {
+      "deadline": "upon becoming aware, within the period and per the measures set by the Executive Regulations (no fixed number of hours in the Decree-Law)",
+      "hours": null,
+      "article": "Art. 9(1)",
+      "condition": "breach or violation of personal data that would prejudice the privacy, confidentiality and security of data; report must include nature/cause/approximate number of records, DPO details, likely effects, corrective measures, documents. Processors notify the controller as soon as they become aware (Art. 9(3)).",
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+      "verified": true,
+      "note": "The deadline depends on Executive Regulations which, as far as could be determined, have not been issued (see notes)."
+    },
+    "individuals": {
+      "deadline": "within the period and per the measures set by the Executive Regulations",
+      "hours": null,
+      "article": "Art. 9(2)",
+      "condition": "where the breach would prejudice the privacy and confidentiality of the security of the data subject's personal data; controller informs them of measures taken",
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+      "verified": true
+    }
+  },
+  "cross_border": {
+    "default_status": "needs-mechanism",
+    "summary": "Transfers are permitted, in cases approved by the Data Office, to countries with personal data protection legislation and a judicial/regulatory authority, or where the UAE is party to a bilateral/multilateral data protection agreement with the destination (Art. 22). Otherwise transfers are allowed under listed alternatives: contract imposing PDPL-equivalent measures, explicit consent (not contrary to State public/security interest), legal claims, contract performance, international judicial cooperation, or public interest (Art. 23(1)). Detailed controls are left to the Executive Regulations (Art. 23(2)).",
+    "article": "Arts. 22-23",
+    "mechanisms": [
+      {
+        "id": "adequacy",
+        "name": "Destination with personal data protection legislation and an enforcing authority, in cases approved by the Data Office",
+        "article": "Art. 22(1)",
+        "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+        "verified": true
+      },
+      {
+        "id": "international_agreement",
+        "name": "Bilateral or multilateral personal data protection agreement between the UAE and the destination country",
+        "article": "Art. 22(2)",
+        "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+        "verified": true
+      },
+      {
+        "id": "contract",
+        "name": "Contract/agreement obliging the recipient (in a country without DP law) to adopt the PDPL's measures and controls",
+        "article": "Art. 23(1)(a)",
+        "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+        "verified": true
+      },
+      {
+        "id": "explicit_consent",
+        "name": "Explicit consent of the data subject, not contradicting the State's public or security interest",
+        "article": "Art. 23(1)(b)",
+        "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+        "verified": true
+      },
+      {
+        "id": "legal_claims",
+        "name": "Necessary to fulfil obligations and establish, exercise or defend rights before judicial entities",
+        "article": "Art. 23(1)(c)",
+        "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+        "verified": true
+      },
+      {
+        "id": "contract_necessity",
+        "name": "Necessary to conclude or perform a contract between controller and data subject, or with a third party in the data subject's interest",
+        "article": "Art. 23(1)(d)",
+        "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+        "verified": true
+      },
+      {
+        "id": "judicial_cooperation",
+        "name": "Necessary for international judicial cooperation",
+        "article": "Art. 23(1)(e)",
+        "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+        "verified": true
+      },
+      {
+        "id": "public_interest",
+        "name": "Necessary to protect the public interest",
+        "article": "Art. 23(1)(f)",
+        "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+        "verified": true
+      }
+    ],
+    "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+    "verified": true
+  },
+  "adequacy": {
+    "countries": [],
+    "partial": [],
+    "as_of": "2026-10",
+    "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+    "verified": false,
+    "note": "Art. 22 requires Data Office approval but no official list of approved countries was found (no Data Office website located; u.ae unreachable from this environment)."
+  },
+  "restricted_destinations": {
+    "countries": [],
+    "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+    "verified": false,
+    "note": "The Decree-Law contains no negative list; none found."
+  },
+  "sensitive_data": {
+    "categories": [
+      "family",
+      "ethnic origin",
+      "political or philosophical opinions",
+      "religious beliefs",
+      "criminal record",
+      "biometric data",
+      "health and physical, psychological, mental, genetic or sexual condition, including healthcare service information revealing health status"
+    ],
+    "scanner_categories": [
+      "ethnic",
+      "political",
+      "religion",
+      "criminal",
+      "biometric",
+      "genetic",
+      "health",
+      "sex_life"
+    ],
+    "article": "Art. 1 (definition of 'Sensitive Personal Data')",
+    "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+    "verified": true,
+    "note": "'Family' has no scanner category. 'Sexual condition' mapped to sex_life (the translation does not say orientation). Trade union membership is not listed."
+  },
+  "identifiers": [
+    {
+      "kind": "ae_emirates_id",
+      "label": "Emirates ID number",
+      "format": "15 digits, commonly written 784-YYYY-NNNNNNN-C",
+      "rules": "Starts with 784 (UAE ISO 3166 numeric code); next 4 digits usually the holder's year of birth (not always); 7-digit serial; final check digit, commonly validated with Luhn",
+      "source": "https://u.ae/en/information-and-services/visa-and-emirates-id/emirates-id",
+      "verified": false,
+      "note": "No official/primary page describing the format or the check-digit algorithm could be read (u.ae timed out from this environment; ICP publishes no spec found). Format from secondary sources, e.g. https://economymiddleeast.com/news/uae-emirates-id-why-does-the-number-begin-with-784 and django-localflavor. Treat Luhn as heuristic."
+    },
+    {
+      "kind": "ae_iban",
+      "label": "UAE IBAN",
+      "format": "AE + 2 check digits + 3-digit bank code + 16-digit account number (23 characters)",
+      "rules": "ISO 13616 mod-97 check",
+      "source": "https://www.centralbank.ae/",
+      "verified": false,
+      "note": "Not confirmed on a Central Bank of the UAE page; from the SWIFT IBAN registry / secondary sources."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Decree by Law No. (45) of 2021 Concerning the Protection of Personal Data - UAE Legislation portal (English)",
+      "url": "https://uaelegislation.gov.ae/en/legislations/1972"
+    },
+    {
+      "title": "PDF download of the same (blocked to automated download)",
+      "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+    }
+  ],
+  "notes": [
+    "Executive Regulations: Art. 28 required them within 6 months of promulgation; Art. 29 gives controllers/processors 6 months from their issuance (extendable once). As of 2026-10-13 the portal's law page lists no related legislation (checked; page footer 'last updated 13/10/2026'). Secondary sources conflict: some 2026 blogs claim regulations were issued, others (e.g. itsecnow.com, checked 23 Sep 2026) say none are on the portal. Treat as NOT issued, unverified. Breach deadlines, transfer controls, DPO thresholds and penalties (Art. 26, Cabinet decision) remain undefined until issued.",
+    "Exemption power: the Data Office may exempt establishments that do not process a large volume of personal data (Art. 3), per Executive Regulations criteria.",
+    "DIFC (DIFC Law No. 5 of 2020) and ADGM (Data Protection Regulations 2021) have their own regimes; these should be separate packs. Not verified here.",
+    "Arabic text prevails over the English translation (portal disclaimer)."
+  ],
+  "caveats": [
+    {
+      "id": "executive_regulations",
+      "text": "Breach-notification deadlines (Art. 9) and cross-border transfer controls (Art. 23(2)) are set by the Executive Regulations (Art. 28); their issuance is unverified, so treat any fixed deadline or transfer procedure as unconfirmed.",
+      "article": "Arts. 9, 23(2), 28",
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+      "verified": false,
+      "note": "The Decree-Law text defers these details to the Executive Regulations (verified, read 2026-10-14). Whether the Regulations have been issued is unverified: the portal's 'Related legislations' list for the law was empty on 2026-10-14."
+    },
+    {
+      "id": "free_zones",
+      "text": "Art. 2(2)(g) excludes companies and establishments located in free zones that have their own personal-data-protection legislation; such entities follow the free-zone regime instead.",
+      "article": "Art. 2(2)(g)",
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+      "verified": true,
+      "note": "Text read on the UAE Legislation portal (English) on 2026-10-14."
+    },
+    {
+      "id": "difc_adgm",
+      "text": "DIFC and ADGM are commonly treated as such free zones (DIFC Data Protection Law No. 5 of 2020; ADGM Data Protection Regulations 2021), but the Decree-Law does not name them: unverified.",
+      "article": "Art. 2(2)(g)",
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+      "verified": false,
+      "note": "Free zones are not named in Art. 2(2)(g); the DIFC and ADGM instruments were not read for this pack."
+    }
+  ]
+}

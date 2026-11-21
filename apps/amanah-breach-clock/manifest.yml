@@ -1,0 +1,55 @@
+modules:
+  jira:issuePanel:
+    - key: breach-clock-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Breach Clock
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:issueContext:
+    - key: breach-clock-context
+      resource: context
+      resolver:
+        function: resolver
+      render: native
+      title: Breach Clock
+      label: Breach Clock
+  jira:adminPage:
+    - key: breach-clock-settings
+      resource: settings
+      resolver:
+        function: resolver
+      render: native
+      title: Amanah Breach Clock
+  trigger:
+    - key: incident-label-trigger
+      function: on-issue
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+      filter:
+        ignoreSelf: true
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: on-issue
+      handler: index.onIssueEvent
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: settings
+    path: src/frontend/settings.jsx
+  - key: context
+    path: src/frontend/context.jsx
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/728a1c44-54a2-4909-bd25-e1937d6d1c5e

@@ -1,0 +1,791 @@
+{
+  "sources": {
+    "gcp": "https://cloud.google.com/compute/docs/regions-zones",
+    "gcp_locations": "https://cloud.google.com/about/locations",
+    "gcp_storage_multi": "https://cloud.google.com/storage/docs/locations",
+    "aws": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+    "aws_endpoints": "https://docs.aws.amazon.com/general/latest/gr/rande.html",
+    "azure": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+    "azure_government": "https://learn.microsoft.com/en-us/azure/azure-government/documentation-government-welcome#list-of-regions",
+    "azure_china": "https://learn.microsoft.com/en-us/azure/china/overview-regions"
+  },
+  "as_of": "2026-10",
+  "gcp": {
+    "africa-south1": {
+      "country": "ZA",
+      "city": "Johannesburg"
+    },
+    "asia-east1": {
+      "country": "TW",
+      "city": "Changhua County"
+    },
+    "asia-east2": {
+      "country": "HK",
+      "city": "Hong Kong"
+    },
+    "asia-northeast1": {
+      "country": "JP",
+      "city": "Tokyo"
+    },
+    "asia-northeast2": {
+      "country": "JP",
+      "city": "Osaka"
+    },
+    "asia-northeast3": {
+      "country": "KR",
+      "city": "Seoul"
+    },
+    "asia-south1": {
+      "country": "IN",
+      "city": "Mumbai"
+    },
+    "asia-south2": {
+      "country": "IN",
+      "city": "Delhi"
+    },
+    "asia-southeast1": {
+      "country": "SG",
+      "city": "Jurong West"
+    },
+    "asia-southeast2": {
+      "country": "ID",
+      "city": "Jakarta"
+    },
+    "asia-southeast3": {
+      "country": "TH",
+      "city": "Bangkok"
+    },
+    "australia-southeast1": {
+      "country": "AU",
+      "city": "Sydney"
+    },
+    "australia-southeast2": {
+      "country": "AU",
+      "city": "Melbourne"
+    },
+    "europe-central2": {
+      "country": "PL",
+      "city": "Warsaw"
+    },
+    "europe-north1": {
+      "country": "FI",
+      "city": "Hamina"
+    },
+    "europe-north2": {
+      "country": "SE",
+      "city": "Stockholm"
+    },
+    "europe-southwest1": {
+      "country": "ES",
+      "city": "Madrid"
+    },
+    "europe-west1": {
+      "country": "BE",
+      "city": "St. Ghislain"
+    },
+    "europe-west10": {
+      "country": "DE",
+      "city": "Berlin"
+    },
+    "europe-west12": {
+      "country": "IT",
+      "city": "Turin"
+    },
+    "europe-west2": {
+      "country": "GB",
+      "city": "London"
+    },
+    "europe-west3": {
+      "country": "DE",
+      "city": "Frankfurt"
+    },
+    "europe-west4": {
+      "country": "NL",
+      "city": "Eemshaven"
+    },
+    "europe-west6": {
+      "country": "CH",
+      "city": "Zurich"
+    },
+    "europe-west8": {
+      "country": "IT",
+      "city": "Milan"
+    },
+    "europe-west9": {
+      "country": "FR",
+      "city": "Paris"
+    },
+    "me-central1": {
+      "country": "QA",
+      "city": "Doha"
+    },
+    "me-central2": {
+      "country": "SA",
+      "city": "Dammam"
+    },
+    "me-west1": {
+      "country": "IL",
+      "city": "Tel Aviv"
+    },
+    "northamerica-northeast1": {
+      "country": "CA",
+      "city": "Montréal"
+    },
+    "northamerica-northeast2": {
+      "country": "CA",
+      "city": "Toronto"
+    },
+    "northamerica-south1": {
+      "country": "MX",
+      "city": "Queretaro"
+    },
+    "southamerica-east1": {
+      "country": "BR",
+      "city": "Osasco, São Paulo"
+    },
+    "southamerica-west1": {
+      "country": "CL",
+      "city": "Santiago"
+    },
+    "us-central1": {
+      "country": "US",
+      "city": "Council Bluffs"
+    },
+    "us-east1": {
+      "country": "US",
+      "city": "Moncks Corner"
+    },
+    "us-east4": {
+      "country": "US",
+      "city": "Ashburn"
+    },
+    "us-east5": {
+      "country": "US",
+      "city": "Columbus"
+    },
+    "us-south1": {
+      "country": "US",
+      "city": "Dallas"
+    },
+    "us-west1": {
+      "country": "US",
+      "city": "The Dalles"
+    },
+    "us-west2": {
+      "country": "US",
+      "city": "Los Angeles"
+    },
+    "us-west3": {
+      "country": "US",
+      "city": "Salt Lake City"
+    },
+    "us-west4": {
+      "country": "US",
+      "city": "Las Vegas"
+    }
+  },
+  "aws": {
+    "us-east-1": {
+      "country": "US",
+      "city": "N. Virginia",
+      "name": "US East (N. Virginia)"
+    },
+    "us-east-2": {
+      "country": "US",
+      "city": "Ohio",
+      "name": "US East (Ohio)"
+    },
+    "us-west-1": {
+      "country": "US",
+      "city": "N. California",
+      "name": "US West (N. California)"
+    },
+    "us-west-2": {
+      "country": "US",
+      "city": "Oregon",
+      "name": "US West (Oregon)"
+    },
+    "af-south-1": {
+      "country": "ZA",
+      "city": "Cape Town",
+      "name": "Africa (Cape Town)"
+    },
+    "ap-east-1": {
+      "country": "HK",
+      "city": "Hong Kong",
+      "name": "Asia Pacific (Hong Kong)"
+    },
+    "ap-south-2": {
+      "country": "IN",
+      "city": "Hyderabad",
+      "name": "Asia Pacific (Hyderabad)"
+    },
+    "ap-southeast-3": {
+      "country": "ID",
+      "city": "Jakarta",
+      "name": "Asia Pacific (Jakarta)"
+    },
+    "ap-southeast-5": {
+      "country": "MY",
+      "city": "Malaysia",
+      "name": "Asia Pacific (Malaysia)"
+    },
+    "ap-southeast-4": {
+      "country": "AU",
+      "city": "Melbourne",
+      "name": "Asia Pacific (Melbourne)"
+    },
+    "ap-south-1": {
+      "country": "IN",
+      "city": "Mumbai",
+      "name": "Asia Pacific (Mumbai)"
+    },
+    "ap-southeast-6": {
+      "country": "NZ",
+      "city": "New Zealand",
+      "name": "Asia Pacific (New Zealand)"
+    },
+    "ap-northeast-3": {
+      "country": "JP",
+      "city": "Osaka",
+      "name": "Asia Pacific (Osaka)"
+    },
+    "ap-northeast-2": {
+      "country": "KR",
+      "city": "Seoul",
+      "name": "Asia Pacific (Seoul)"
+    },
+    "ap-southeast-1": {
+      "country": "SG",
+      "city": "Singapore",
+      "name": "Asia Pacific (Singapore)"
+    },
+    "ap-southeast-2": {
+      "country": "AU",
+      "city": "Sydney",
+      "name": "Asia Pacific (Sydney)"
+    },
+    "ap-east-2": {
+      "country": "TW",
+      "city": "Taipei",
+      "name": "Asia Pacific (Taipei)"
+    },
+    "ap-southeast-7": {
+      "country": "TH",
+      "city": "Thailand",
+      "name": "Asia Pacific (Thailand)"
+    },
+    "ap-northeast-1": {
+      "country": "JP",
+      "city": "Tokyo",
+      "name": "Asia Pacific (Tokyo)"
+    },
+    "ca-central-1": {
+      "country": "CA",
+      "city": "Central",
+      "name": "Canada (Central)"
+    },
+    "ca-west-1": {
+      "country": "CA",
+      "city": "Calgary",
+      "name": "Canada West (Calgary)"
+    },
+    "eu-central-1": {
+      "country": "DE",
+      "city": "Frankfurt",
+      "name": "Europe (Frankfurt)"
+    },
+    "eu-west-1": {
+      "country": "IE",
+      "city": "Ireland",
+      "name": "Europe (Ireland)"
+    },
+    "eu-west-2": {
+      "country": "GB",
+      "city": "London",
+      "name": "Europe (London)"
+    },
+    "eu-south-1": {
+      "country": "IT",
+      "city": "Milan",
+      "name": "Europe (Milan)"
+    },
+    "eu-west-3": {
+      "country": "FR",
+      "city": "Paris",
+      "name": "Europe (Paris)"
+    },
+    "eu-south-2": {
+      "country": "ES",
+      "city": "Spain",
+      "name": "Europe (Spain)"
+    },
+    "eu-north-1": {
+      "country": "SE",
+      "city": "Stockholm",
+      "name": "Europe (Stockholm)"
+    },
+    "eu-central-2": {
+      "country": "CH",
+      "city": "Zurich",
+      "name": "Europe (Zurich)"
+    },
+    "il-central-1": {
+      "country": "IL",
+      "city": "Tel Aviv",
+      "name": "Israel (Tel Aviv)"
+    },
+    "mx-central-1": {
+      "country": "MX",
+      "city": "Central",
+      "name": "Mexico (Central)"
+    },
+    "me-south-1": {
+      "country": "BH",
+      "city": "Bahrain",
+      "name": "Middle East (Bahrain)"
+    },
+    "me-central-1": {
+      "country": "AE",
+      "city": "UAE",
+      "name": "Middle East (UAE)"
+    },
+    "sa-east-1": {
+      "country": "BR",
+      "city": "São Paulo",
+      "name": "South America (São Paulo)"
+    },
+    "us-gov-west-1": {
+      "country": "US",
+      "city": null,
+      "name": "AWS GovCloud (US-West)",
+      "partition": "aws-us-gov",
+      "note": "Listed on https://docs.aws.amazon.com/general/latest/gr/rande.html; separate GovCloud account required; city not published on the page used."
+    },
+    "us-gov-east-1": {
+      "country": "US",
+      "city": null,
+      "name": "AWS GovCloud (US-East)",
+      "partition": "aws-us-gov",
+      "note": "Listed on https://docs.aws.amazon.com/general/latest/gr/rande.html; separate GovCloud account required; city not published on the page used."
+    },
+    "cn-north-1": {
+      "country": "CN",
+      "city": "Beijing",
+      "name": "China (Beijing)",
+      "partition": "aws-cn",
+      "note": "Operated separately via Amazon Web Services China account (operated by a local partner); code from https://docs.amazonaws.cn/en_us/general/latest/gr/endpoints-Beijing.html"
+    },
+    "cn-northwest-1": {
+      "country": "CN",
+      "city": "Ningxia",
+      "name": "China (Ningxia)",
+      "partition": "aws-cn",
+      "note": "Separate AWS China account; code from https://docs.amazonaws.cn/en_us/general/latest/gr/endpoints-Ningxia.html"
+    },
+    "eusc-de-east-1": {
+      "country": "DE",
+      "city": "Brandenburg (state)",
+      "name": "AWS European Sovereign Cloud",
+      "partition": "aws-eusc",
+      "note": "Separate partition, GA Jan 14, 2026, per AWS News Blog https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud ; not on the main Regions page."
+    }
+  },
+  "azure": {
+    "australiacentral": {
+      "country": "AU",
+      "city": "Canberra",
+      "name": "Australia Central"
+    },
+    "australiacentral2": {
+      "country": "AU",
+      "city": "Canberra",
+      "name": "Australia Central 2",
+      "access": "restricted"
+    },
+    "australiaeast": {
+      "country": "AU",
+      "city": "New South Wales",
+      "name": "Australia East"
+    },
+    "australiasoutheast": {
+      "country": "AU",
+      "city": "Victoria",
+      "name": "Australia Southeast"
+    },
+    "austriaeast": {
+      "country": "AT",
+      "city": "Vienna",
+      "name": "Austria East"
+    },
+    "belgiumcentral": {
+      "country": "BE",
+      "city": "Brussels",
+      "name": "Belgium Central"
+    },
+    "brazilsouth": {
+      "country": "BR",
+      "city": "Sao Paulo State",
+      "name": "Brazil South"
+    },
+    "brazilsoutheast": {
+      "country": "BR",
+      "city": "Rio",
+      "name": "Brazil Southeast",
+      "access": "restricted"
+    },
+    "canadacentral": {
+      "country": "CA",
+      "city": "Toronto",
+      "name": "Canada Central"
+    },
+    "canadaeast": {
+      "country": "CA",
+      "city": "Quebec",
+      "name": "Canada East"
+    },
+    "centralindia": {
+      "country": "IN",
+      "city": "Pune",
+      "name": "Central India"
+    },
+    "centralus": {
+      "country": "US",
+      "city": "Iowa",
+      "name": "Central US"
+    },
+    "chilecentral": {
+      "country": "CL",
+      "city": "Santiago",
+      "name": "Chile Central"
+    },
+    "chinaeast": {
+      "country": "CN",
+      "city": null,
+      "name": "China East",
+      "cloud": "AzureChinaCloud",
+      "verified": false,
+      "note": "Region name read on https://learn.microsoft.com/en-us/azure/china/overview-regions (operated by 21Vianet); that page does not list programmatic names or cities -- programmatic name inferred from naming convention."
+    },
+    "chinaeast2": {
+      "country": "CN",
+      "city": null,
+      "name": "China East 2",
+      "cloud": "AzureChinaCloud",
+      "verified": false,
+      "note": "Region name read on https://learn.microsoft.com/en-us/azure/china/overview-regions (operated by 21Vianet); that page does not list programmatic names or cities -- programmatic name inferred from naming convention."
+    },
+    "chinaeast3": {
+      "country": "CN",
+      "city": null,
+      "name": "China East 3",
+      "cloud": "AzureChinaCloud",
+      "verified": false,
+      "note": "Region name read on https://learn.microsoft.com/en-us/azure/china/overview-regions (operated by 21Vianet); that page does not list programmatic names or cities -- programmatic name inferred from naming convention.",
+      "access": "restricted"
+    },
+    "chinanorth": {
+      "country": "CN",
+      "city": null,
+      "name": "China North",
+      "cloud": "AzureChinaCloud",
+      "verified": false,
+      "note": "Region name read on https://learn.microsoft.com/en-us/azure/china/overview-regions (operated by 21Vianet); that page does not list programmatic names or cities -- programmatic name inferred from naming convention."
+    },
+    "chinanorth2": {
+      "country": "CN",
+      "city": null,
+      "name": "China North 2",
+      "cloud": "AzureChinaCloud",
+      "verified": false,
+      "note": "Region name read on https://learn.microsoft.com/en-us/azure/china/overview-regions (operated by 21Vianet); that page does not list programmatic names or cities -- programmatic name inferred from naming convention."
+    },
+    "chinanorth3": {
+      "country": "CN",
+      "city": null,
+      "name": "China North 3",
+      "cloud": "AzureChinaCloud",
+      "verified": false,
+      "note": "Region name read on https://learn.microsoft.com/en-us/azure/china/overview-regions (operated by 21Vianet); that page does not list programmatic names or cities -- programmatic name inferred from naming convention."
+    },
+    "denmarkeast": {
+      "country": "DK",
+      "city": "Copenhagen",
+      "name": "Denmark East"
+    },
+    "eastasia": {
+      "country": "HK",
+      "city": "Hong Kong",
+      "name": "East Asia"
+    },
+    "eastus": {
+      "country": "US",
+      "city": "Virginia",
+      "name": "East US"
+    },
+    "eastus2": {
+      "country": "US",
+      "city": "Virginia",
+      "name": "East US 2"
+    },
+    "francecentral": {
+      "country": "FR",
+      "city": "Paris",
+      "name": "France Central"
+    },
+    "francesouth": {
+      "country": "FR",
+      "city": "Marseille",
+      "name": "France South",
+      "access": "restricted"
+    },
+    "germanynorth": {
+      "country": "DE",
+      "city": "Berlin",
+      "name": "Germany North",
+      "access": "restricted"
+    },
+    "germanywestcentral": {
+      "country": "DE",
+      "city": "Frankfurt",
+      "name": "Germany West Central"
+    },
+    "indiasouthcentral": {
+      "country": "IN",
+      "city": "Hyderabad",
+      "name": "India South Central"
+    },
+    "indonesiacentral": {
+      "country": "ID",
+      "city": "Jakarta",
+      "name": "Indonesia Central"
+    },
+    "israelcentral": {
+      "country": "IL",
+      "city": "Israel",
+      "name": "Israel Central"
+    },
+    "italynorth": {
+      "country": "IT",
+      "city": "Milan",
+      "name": "Italy North"
+    },
+    "japaneast": {
+      "country": "JP",
+      "city": "Tokyo, Saitama",
+      "name": "Japan East"
+    },
+    "japanwest": {
+      "country": "JP",
+      "city": "Osaka",
+      "name": "Japan West"
+    },
+    "koreacentral": {
+      "country": "KR",
+      "city": "Seoul",
+      "name": "Korea Central"
+    },
+    "koreasouth": {
+      "country": "KR",
+      "city": "Busan",
+      "name": "Korea South"
+    },
+    "malaysiawest": {
+      "country": "MY",
+      "city": "Kuala Lumpur",
+      "name": "Malaysia West"
+    },
+    "mexicocentral": {
+      "country": "MX",
+      "city": "Querétaro State",
+      "name": "Mexico Central"
+    },
+    "newzealandnorth": {
+      "country": "NZ",
+      "city": "Auckland",
+      "name": "New Zealand North"
+    },
+    "northcentralus": {
+      "country": "US",
+      "city": "Illinois",
+      "name": "North Central US"
+    },
+    "northeurope": {
+      "country": "IE",
+      "city": "Ireland",
+      "name": "North Europe"
+    },
+    "norwayeast": {
+      "country": "NO",
+      "city": "Norway",
+      "name": "Norway East"
+    },
+    "norwaywest": {
+      "country": "NO",
+      "city": "Norway",
+      "name": "Norway West",
+      "access": "restricted"
+    },
+    "polandcentral": {
+      "country": "PL",
+      "city": "Warsaw",
+      "name": "Poland Central"
+    },
+    "qatarcentral": {
+      "country": "QA",
+      "city": "Doha",
+      "name": "Qatar Central"
+    },
+    "southafricanorth": {
+      "country": "ZA",
+      "city": "Johannesburg",
+      "name": "South Africa North"
+    },
+    "southafricawest": {
+      "country": "ZA",
+      "city": "Cape Town",
+      "name": "South Africa West",
+      "access": "restricted"
+    },
+    "southcentralus": {
+      "country": "US",
+      "city": "Texas",
+      "name": "South Central US"
+    },
+    "southeastasia": {
+      "country": "SG",
+      "city": "Singapore",
+      "name": "Southeast Asia"
+    },
+    "southindia": {
+      "country": "IN",
+      "city": "Chennai",
+      "name": "South India"
+    },
+    "spaincentral": {
+      "country": "ES",
+      "city": "Madrid",
+      "name": "Spain Central"
+    },
+    "swedencentral": {
+      "country": "SE",
+      "city": "Gävle",
+      "name": "Sweden Central"
+    },
+    "switzerlandnorth": {
+      "country": "CH",
+      "city": "Zurich",
+      "name": "Switzerland North"
+    },
+    "switzerlandwest": {
+      "country": "CH",
+      "city": "Geneva",
+      "name": "Switzerland West",
+      "access": "restricted"
+    },
+    "taiwannorth": {
+      "country": "TW",
+      "city": "Taipei",
+      "name": "Taiwan North",
+      "status": "coming soon / preview"
+    },
+    "uaecentral": {
+      "country": "AE",
+      "city": "Abu Dhabi",
+      "name": "UAE Central",
+      "access": "restricted"
+    },
+    "uaenorth": {
+      "country": "AE",
+      "city": "Dubai",
+      "name": "UAE North"
+    },
+    "uksouth": {
+      "country": "GB",
+      "city": "London",
+      "name": "UK South"
+    },
+    "ukwest": {
+      "country": "GB",
+      "city": "Cardiff",
+      "name": "UK West"
+    },
+    "usgovarizona": {
+      "country": "US",
+      "city": "Arizona",
+      "name": "US Gov Arizona",
+      "cloud": "AzureUSGovernment",
+      "note": "Programmatic name read on https://learn.microsoft.com/en-us/azure/azure-government/documentation-government-welcome#list-of-regions; city = state from region name."
+    },
+    "usgovtexas": {
+      "country": "US",
+      "city": "Texas",
+      "name": "US Gov Texas",
+      "cloud": "AzureUSGovernment",
+      "note": "Programmatic name read on https://learn.microsoft.com/en-us/azure/azure-government/documentation-government-welcome#list-of-regions; city = state from region name."
+    },
+    "usgovvirginia": {
+      "country": "US",
+      "city": "Virginia",
+      "name": "US Gov Virginia",
+      "cloud": "AzureUSGovernment",
+      "note": "Programmatic name read on https://learn.microsoft.com/en-us/azure/azure-government/documentation-government-welcome#list-of-regions; city = state from region name."
+    },
+    "westcentralus": {
+      "country": "US",
+      "city": "Wyoming",
+      "name": "West Central US"
+    },
+    "westeurope": {
+      "country": "NL",
+      "city": "Netherlands",
+      "name": "West Europe"
+    },
+    "westindia": {
+      "country": "IN",
+      "city": "Mumbai",
+      "name": "West India"
+    },
+    "westus": {
+      "country": "US",
+      "city": "California",
+      "name": "West US"
+    },
+    "westus2": {
+      "country": "US",
+      "city": "Washington",
+      "name": "West US 2"
+    },
+    "westus3": {
+      "country": "US",
+      "city": "Phoenix",
+      "name": "West US 3"
+    }
+  },
+  "gcp_multi": {
+    "us": "US",
+    "eu": "EU",
+    "asia": null,
+    "nam4": "US",
+    "asia1": "JP",
+    "eur4": "EU",
+    "eur5": null,
+    "eur7": null,
+    "eur8": null,
+    "au": "AU",
+    "ca": "CA",
+    "de": "DE",
+    "in": "IN",
+    "it": "IT"
+  },
+  "notes": [
+    "Country = ISO 3166-1 alpha-2 of the physical location stated by the provider. 'EU' (not an ISO code) is used for multi-country EU locations; null = spans non-EU countries or unbounded area.",
+    "GCP: 43 regions parsed from the Compute Engine zones table; count matches the '43 regions' figure on cloud.google.com/about/locations. City is the data-center locality given by Google (e.g. us-central1 = Council Bluffs, Iowa; europe-west1 = St. Ghislain; europe-west4 = Eemshaven; asia-east1 = Changhua County; asia-southeast1 = Jurong West).",
+    "GCP multi-regions (Cloud Storage): ASIA = data centers in Asia excluding Hong Kong and Indonesia (multi-country -> null); EU = EU member states, and objects are not stored in europe-west2 (London) or europe-west6 (Zurich); US = United States. Predefined dual-regions: ASIA1 = asia-northeast1+asia-northeast2 (JP); EUR4 = europe-north1+europe-west4 (FI+NL -> EU); EUR5 = europe-west1+europe-west2 (BE+GB -> null); EUR7 = europe-west2+europe-west3 (GB+DE -> null); EUR8 = europe-west3+europe-west6 (DE+CH -> null); NAM4 = us-central1+us-east1 (US). Configurable dual-region location codes AU, CA, DE, IN, IT, US, EU, ASIA (ASIA pairs asia-east1 TW + asia-southeast1 SG).",
+    "AWS: 34 commercial regions on the Regions page (as stated: 'There are currently 34 Regions'). Added separate partitions: GovCloud us-gov-west-1/us-gov-east-1 (US; separate account), China cn-north-1 Beijing / cn-northwest-1 Ningxia (CN; separate Amazon Web Services China account), and AWS European Sovereign Cloud eusc-de-east-1 (DE, Brandenburg; separate aws-eusc partition, GA 2026-01-14). AWS 'city' is the label in the region name (e.g. 'N. Virginia', 'UAE', 'Central') and may be a state/country rather than a city.",
+    "AWS me-central-1 'Middle East (UAE)': AWS gives country (United Arab Emirates) but no city.",
+    "Azure: 58 public regions from the regions-list table (Last updated 2026-10-13). 'access: restricted' = Microsoft marks access as restricted to specific scenarios (e.g. in-country DR); taiwannorth is flagged 'coming soon'. Azure 'Geography' of 'Asia Pacific'/'Europe' was resolved via physical location: eastasia=HK, southeastasia=SG, northeurope=IE, westeurope=NL. Paired names 'Sweden South' and 'Taiwan Northwest' appear only as pairs, not as listed regions, so they are omitted.",
+    "Azure Government (usgovarizona, usgovtexas, usgovvirginia) listed on the Azure Government overview page; DoD regions are not listed there and are omitted. Azure China regions (operated by 21Vianet) included with verified=false programmatic names.",
+    "Entries without a 'verified' key were read directly on the cited official page; entries with verified=false need confirmation."
+  ]
+}

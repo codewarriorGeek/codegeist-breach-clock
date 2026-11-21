@@ -1,0 +1,226 @@
+{
+  "disclaimer": "Engineering aid, not legal advice. Summarises official sources as of the dates noted; claims marked verified=false were not confirmed from a primary source. Confirm obligations with qualified counsel.",
+  "id": "us-ca-ccpa",
+  "name": "California Consumer Privacy Act of 2018, as amended by the California Privacy Rights Act of 2020 (Proposition 24)",
+  "short_name": "CCPA/CPRA",
+  "jurisdiction": "US-CA",
+  "jurisdiction_name": "California",
+  "instrument": "Cal. Civ. Code §1798.100 et seq. (Title 1.81.5); CCPA Regulations, Cal. Code Regs. tit. 11, §7000 et seq.",
+  "territory": [
+    "US-CA"
+  ],
+  "territory_note": "State law of California (ISO 3166-2 US-CA). Protects 'consumers' = natural persons who are California residents (per 18 CCR §17014 as of Sept 1, 2017), and binds for-profit 'businesses' that do business in California and meet a threshold, regardless of where the business is located or where data is processed. The Attorney General's CCPA FAQ states residents remain protected even when temporarily outside the state.",
+  "triggers": {
+    "establishment": {
+      "applies": true,
+      "summary": "Applies to a for-profit legal entity that collects consumers' personal information, determines purposes and means of processing, 'does business in the State of California', and meets one or more thresholds: (A) annual gross revenues over $25,000,000 in the preceding calendar year as CPI-adjusted under §1798.199.95(d) -- currently $26,625,000 (effective Jan 1, 2025, per CPPA); (B) alone or in combination annually buys, sells, or shares personal information of 100,000 or more consumers or households; or (C) derives 50% or more of annual revenues from selling or sharing consumers' personal information. Also covers commonly-branded controlled/controlling entities (§1798.140(d)(2)), qualifying joint ventures (d)(3), and voluntary certifiers (d)(4). Physical establishment in California is not required.",
+      "article": "Cal. Civ. Code §1798.140(d)",
+      "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.140",
+      "verified": true,
+      "note": "Revenue threshold adjustment ($26,625,000) read on https://cppa.ca.gov/regulations/cpi_adjustment.html. Thresholds are adjusted every odd-numbered year; the next adjustment would be expected effective Jan 1, 2027 -- re-check."
+    },
+    "data_subjects_in_territory": {
+      "applies": true,
+      "summary": "Rights attach to 'consumers', defined as natural persons who are California residents, however identified. Exemption: obligations do not restrict collecting/selling/sharing PI if every aspect of the commercial conduct takes place wholly outside California (collected while consumer outside CA, no part of sale in CA, no PI collected while in CA is sold).",
+      "article": "Cal. Civ. Code §1798.140(i); §1798.145(a)(1)(G)",
+      "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.140",
+      "verified": true,
+      "note": "Wholly-outside-California exemption read at https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.145."
+    },
+    "processing_in_territory": {
+      "applies": false,
+      "summary": "The CCPA has no trigger based on where processing physically occurs. Hosting data in a California data center/cloud region does not by itself make an entity a 'business'; applicability turns on doing business in California, the thresholds, and California-resident consumers.",
+      "article": null,
+      "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.140",
+      "verified": false,
+      "note": "Interpretive inference from the §1798.140(d) and (i) definitions (no statute text says this expressly). §1798.145(a)(1)(G) notes storing PI about a consumer while in California and later collecting it outside California is not protected by the wholly-outside exemption."
+    }
+  },
+  "regulator": {
+    "name": "California Privacy Protection Agency (CPPA; branded 'CalPrivacy')",
+    "url": "https://cppa.ca.gov/",
+    "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.199.10",
+    "verified": true,
+    "note": "Established by §1798.199.10(a) with full administrative power to implement and enforce the CCPA; administrative fines under §1798.155. The California Attorney General (https://oag.ca.gov/privacy/ccpa) also enforces via civil actions under §1798.199.90; CPPA must stay its action on AG request (§1798.199.90(c)). CPPA site uses 'CalPrivacy' on https://cppa.ca.gov/regulations/ and https://cppa.ca.gov/about_us/. Current fine amounts after CPI adjustment: up to $2,663 per violation / $7,988 intentional or involving known minors under 16 (per CPPA CPI page)."
+  },
+  "breach_notification": {
+    "regulator": {
+      "deadline": "If notifying more than 500 California residents from a single breach, electronically submit one sample copy of the notice (without PII) to the Attorney General within 15 calendar days of notifying affected consumers.",
+      "hours": null,
+      "article": "Cal. Civ. Code §1798.82(f)",
+      "condition": "Only when individual notice is required to more than 500 California residents for a single breach; the 15-day clock runs from consumer notification, not from discovery.",
+      "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82",
+      "verified": true,
+      "note": "Not a CCPA provision: California's general breach-notification statute (§1798.82, for persons/businesses; §1798.29 covers state agencies). Amended by Stats. 2025, Ch. 319 (SB 446), effective January 1, 2026 (statute history line on leginfo). AG submission portal: https://oag.ca.gov/privacy/databreach/reporting."
+    },
+    "individuals": {
+      "deadline": "Within 30 calendar days of discovery or notification of the data breach.",
+      "hours": 720,
+      "article": "Cal. Civ. Code §1798.82(a)(2)(A)",
+      "condition": "Breach of the security of the system involving a California resident's unencrypted 'personal information' as defined in §1798.82(h) (name + SSN, DL/ID/passport/tax ID, financial account+code, medical, health insurance, biometric, ALPR data, genetic data; or username/email + password/security Q&A), or encrypted PI where the key was also acquired. Delay permitted for legitimate law-enforcement needs (§1798.82(c)) or as necessary to determine the scope of the breach and restore reasonable integrity of the system (§1798.82(a)(2)(B)). Service providers that maintain data they do not own must notify the owner/licensee 'immediately following discovery' (§1798.82(b)).",
+      "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82",
+      "verified": true,
+      "note": "30-calendar-day deadline added by SB 446 (Stats. 2025, Ch. 319), effective Jan 1, 2026 (prior wording not re-read on an official page). The CCPA itself (§1798.150) only provides a private right of action for breaches caused by failure to maintain reasonable security; statutory damages now $107-$799 per consumer per incident after CPI adjustment (CPPA CPI page)."
+    }
+  },
+  "cross_border": {
+    "default_status": "allowed",
+    "summary": "The CCPA does not restrict transfers of personal information outside California or outside the United States and has no adequacy/transfer-mechanism regime. Disclosures to service providers, contractors and third parties (wherever located) require a written agreement with the content specified in §1798.100(d), and sale/sharing remains subject to opt-out rights.",
+    "article": null,
+    "mechanisms": [
+      {
+        "id": "contract_1798_100d",
+        "name": "Contract with third party / service provider / contractor (purpose limitation, same level of protection, audit/remediation rights) -- applies to any recipient, not specific to cross-border",
+        "article": "Cal. Civ. Code §1798.100(d)",
+        "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.100",
+        "verified": true
+      }
+    ],
+    "source": "https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf",
+    "verified": true,
+    "note": "Absence of a transfer restriction verified by full-text search of the CPPA-published consolidated CCPA statute (effective 01/01/2026) and CCPA regulations (effective 1/1/2026) for 'transfer', 'outside the United States', 'foreign countr', 'international', 'cross-border': no provision restricts geographic transfers (hits were about transfers to third parties, M&A, and fund transfers). An absence claim cannot be read on a single page; reviewer may wish to confirm."
+  },
+  "adequacy": {
+    "countries": [],
+    "partial": [],
+    "as_of": "2026-10",
+    "source": "https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf",
+    "verified": true,
+    "note": "Not applicable: the CCPA has no adequacy concept and no official adequacy list exists."
+  },
+  "restricted_destinations": {
+    "countries": [],
+    "source": "https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf",
+    "verified": true,
+    "note": "The CCPA contains no list of restricted destination countries. (Federal US rules such as the DOJ bulk sensitive data rule (28 CFR Part 202) and PADFA are outside this pack and not verified here.)"
+  },
+  "sensitive_data": {
+    "categories": [
+      "social security, driver's license, state identification card, or passport number",
+      "account log-in, financial account, debit card, or credit card number in combination with any required security or access code, password, or credentials allowing access to an account",
+      "precise geolocation",
+      "racial or ethnic origin",
+      "citizenship or immigration status",
+      "religious or philosophical beliefs",
+      "union membership",
+      "contents of mail, email, and text messages unless the business is the intended recipient",
+      "genetic data",
+      "neural data",
+      "processing of biometric information for the purpose of uniquely identifying a consumer",
+      "personal information collected and analyzed concerning health",
+      "personal information collected and analyzed concerning sex life or sexual orientation"
+    ],
+    "scanner_categories": [
+      "ethnic",
+      "religion",
+      "trade_union",
+      "genetic",
+      "biometric",
+      "health",
+      "sex_life",
+      "financial",
+      "government_id"
+    ],
+    "article": "Cal. Civ. Code §1798.140(ae)",
+    "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.140",
+    "verified": true,
+    "note": "Not in the scanner vocabulary but sensitive under CCPA: precise geolocation, citizenship/immigration status, message contents, neural data. Political opinions, criminal records and credit data are NOT listed as SPI. Children: not an SPI category, but sale/sharing of PI of consumers under 16 requires opt-in (§1798.120(c), not separately verified here). SPI that is 'publicly available' under §1798.140(v)(2) is excluded (§1798.140(ae)(3)). The regulations restate the definition at 11 CCR §7001(bbb)."
+  },
+  "identifiers": [
+    {
+      "kind": "us_ssn",
+      "label": "US Social Security Number",
+      "format": "nine digits: 3-digit area number, 2-digit group number, 4-digit serial number (commonly written AAA-GG-SSSS)",
+      "rules": "Invalid/never assigned: area 000, 666, and 900-999; group 00; serial 0000. Since randomization (June 25, 2011) the area number has no geographic significance and the High Group List is frozen (cannot validate post-2011 numbers). Pre-2011 group-number issuance order (odd 01-09, even 10-98, even 02-08, odd 11-99) is historical only.",
+      "source": "https://www.ssa.gov/employer/randomizationfaqs.html",
+      "verified": true,
+      "note": "Also read https://www.ssa.gov/employer/randomization.html (June 25, 2011 date; exclusion of 000, 666, 900-999) and https://www.ssa.gov/history/ssn/geocard.html (archival: three-part structure, serial 0001-9999). The 9xx range is used by IRS for ITINs (not verified on an IRS page here)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cal. Civ. Code §1798.140 (Definitions)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.140"
+    },
+    {
+      "title": "Cal. Civ. Code §1798.145 (Exemptions)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.145"
+    },
+    {
+      "title": "Cal. Civ. Code §1798.100 (General duties; contracts)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.100"
+    },
+    {
+      "title": "Cal. Civ. Code §1798.82 (Data breach notification, as amended by SB 446)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82"
+    },
+    {
+      "title": "Cal. Civ. Code §1798.150 (Private right of action for breaches)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.150"
+    },
+    {
+      "title": "Cal. Civ. Code §1798.155 (Administrative enforcement)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.155"
+    },
+    {
+      "title": "Cal. Civ. Code §1798.199.10 (California Privacy Protection Agency)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.199.10"
+    },
+    {
+      "title": "Cal. Civ. Code §1798.199.90 (Attorney General civil penalties)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.199.90"
+    },
+    {
+      "title": "CPPA - Monetary Thresholds in CCPA (CPI adjustment, eff. 1/1/2025)",
+      "url": "https://cppa.ca.gov/regulations/cpi_adjustment.html"
+    },
+    {
+      "title": "CPPA - Laws & Regulations",
+      "url": "https://cppa.ca.gov/regulations/"
+    },
+    {
+      "title": "CPPA - About Us",
+      "url": "https://cppa.ca.gov/about_us/"
+    },
+    {
+      "title": "CPPA - FAQ",
+      "url": "https://cppa.ca.gov/faq.html"
+    },
+    {
+      "title": "CCPA statute consolidated (eff. 01/01/2026), CPPA",
+      "url": "https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf"
+    },
+    {
+      "title": "CCPA Regulations, 11 CCR §7000 et seq. (eff. 1/1/2026), CPPA",
+      "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf"
+    },
+    {
+      "title": "California AG - CCPA",
+      "url": "https://oag.ca.gov/privacy/ccpa"
+    },
+    {
+      "title": "California AG - Data breach reporting",
+      "url": "https://oag.ca.gov/privacy/databreach/reporting"
+    },
+    {
+      "title": "SSA - SSN Randomization",
+      "url": "https://www.ssa.gov/employer/randomization.html"
+    },
+    {
+      "title": "SSA - SSN Randomization FAQs",
+      "url": "https://www.ssa.gov/employer/randomizationfaqs.html"
+    },
+    {
+      "title": "SSA History - The SSN Numbering Scheme (archival)",
+      "url": "https://www.ssa.gov/history/ssn/geocard.html"
+    }
+  ],
+  "notes": [
+    "Engineering aid, not legal advice. Statute text read on leginfo.legislature.ca.gov on 2026-10-13.",
+    "Monetary thresholds are CPI-adjusted every odd-numbered year under §1798.199.95(d); figures here are those effective Jan 1, 2025 per CPPA. Re-check after Jan 1, 2027.",
+    "Regulations effective Jan 1, 2026 (CPPA) include rules on automated decisionmaking technology, risk assessments and cybersecurity audits; section numbers not extracted here.",
+    "Breach notice deadlines come from Cal. Civ. Code §1798.82 (not the CCPA). SB 446 (Stats. 2025, Ch. 319) added the 30-calendar-day consumer deadline and the 15-calendar-day AG sample-copy deadline, effective Jan 1, 2026.",
+    "Enforcement is shared: CPPA (administrative) and the Attorney General (civil). Private right of action only for certain security breaches (§1798.150).",
+    "§1798.140 was last amended by Stats. 2025, Ch. 67 (AB 1170), effective Jan 1, 2026 per leginfo history line."
+  ]
+}

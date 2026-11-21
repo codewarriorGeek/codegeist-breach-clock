@@ -1,0 +1,255 @@
+{
+  "disclaimer": "Engineering aid, not legal advice. Summarises official sources as of the dates noted; claims marked verified=false were not confirmed from a primary source. Confirm obligations with qualified counsel.",
+  "id": "sa-pdpl",
+  "name": "Personal Data Protection Law (Kingdom of Saudi Arabia)",
+  "short_name": "Saudi PDPL",
+  "jurisdiction": "SA",
+  "jurisdiction_name": "Saudi Arabia",
+  "instrument": "Personal Data Protection Law, Royal Decree No. (M/19) dated 9/2/1443H, amended by Royal Decree No. (M/148) dated 5/9/1444H; Implementing Regulation; Regulation on Personal Data Transfer Outside the Kingdom (Version 2.0, August 2024)",
+  "territory": [
+    "SA"
+  ],
+  "territory_note": "Applies to processing that takes place in the Kingdom, and to processing of personal data of individuals residing in the Kingdom by any party outside the Kingdom (Art. 2(1)). Excludes purely personal or family use not published/disclosed to others (Art. 2(2); defined in Implementing Regulation Art. 2).",
+  "triggers": {
+    "establishment": {
+      "applies": true,
+      "summary": "No separate 'establishment' test: the Law applies to any processing of personal data that takes place in the Kingdom by any means, so a controller/processor operating in KSA is covered through the processing-in-territory trigger.",
+      "article": "Art. 2(1)",
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf",
+      "verified": true,
+      "note": "The Law does not use an establishment concept; coverage derives from processing taking place in the Kingdom."
+    },
+    "data_subjects_in_territory": {
+      "applies": true,
+      "summary": "Includes processing of personal data related to individuals residing in the Kingdom by any means from any party outside the Kingdom. SDAIA is to specify tools to monitor and enforce against controllers/processors outside the Kingdom (Art. 33(4)).",
+      "article": "Art. 2(1)",
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf",
+      "verified": true
+    },
+    "processing_in_territory": {
+      "applies": true,
+      "summary": "Applies to any processing of personal data related to individuals that takes place in the Kingdom by any means (e.g. processing in a KSA cloud region), including data of deceased persons if it would identify them or a family member.",
+      "article": "Art. 2(1)",
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf",
+      "verified": true
+    }
+  },
+  "regulator": {
+    "name": "Saudi Data & AI Authority (SDAIA) - Competent Authority under the PDPL (via its National Data Management Office / National Data Governance Platform)",
+    "url": "https://sdaia.gov.sa/",
+    "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataBreachIncidents.pdf",
+    "verified": true,
+    "note": "The Law (Art. 1(3)) defines the Competent Authority as the authority determined by a Council of Ministers resolution; SDAIA's own Personal Data Breach Incidents Procedural Guide (Oct 2024) states breaches are notified to SDAIA. Breach notifications go through the National Data Governance Platform (dgp.sdaia.gov.sa per secondary sources; the guide names the platform but the URL was not read on an official page). The NDMO role was not separately confirmed from an official page."
+  },
+  "breach_notification": {
+    "regulator": {
+      "deadline": "within a period not exceeding 72 hours of becoming aware of the incident; information not available within 72 hours to be provided as soon as possible with justification for the delay",
+      "hours": 72,
+      "article": "Law Art. 20(1); Implementing Regulation Art. 24(1)-(2)",
+      "condition": "if the incident potentially causes harm to the personal data or to the data subject or conflicts with their rights or interests",
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf",
+      "verified": true,
+      "note": "SDAIA's Personal Data Breach Incidents Procedural Guide repeats the 72-hour rule and says notification is made via the breach notification service of the National Data Governance Platform (registration required). Without prejudice to separate NCA cybersecurity reporting (IR Art. 24(4)). Pending change: SDAIA consulted (6 Oct to 5 Nov 2026) on draft amendments that, per law-firm summaries (Clyde & Co, Tamimi, Akin Gump), would remove the harm condition so that any breach is notified to SDAIA; not in force as of 18 Nov 2026."
+    },
+    "individuals": {
+      "deadline": "without undue delay",
+      "hours": null,
+      "article": "Law Art. 20(2); Implementing Regulation Art. 24(5)",
+      "condition": "if the breach may cause damage to their data or conflict with their rights or interests; notice in simple, clear language with description, risks, measures, contact details and recommendations",
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf",
+      "verified": true
+    }
+  },
+  "cross_border": {
+    "default_status": "needs-mechanism",
+    "summary": "Transfer or disclosure outside the Kingdom is allowed only for listed purposes (agreement to which KSA is party, interests of the Kingdom, obligation to which the data subject is a party, or other purposes in the regulations such as central processing, providing a service to the data subject, scientific research) and only if it does not prejudice national security, there is an adequate level of protection (at least equivalent, per SDAIA assessment), and data is minimised. Exempted cases may instead rely on appropriate safeguards (SCCs, binding common rules, accreditation certificate) plus a transfer risk assessment. Vital-interest/disease cases are excepted from the conditions.",
+    "article": "Law Art. 29; Transfer Regulation Arts. 2-7",
+    "mechanisms": [
+      {
+        "id": "adequacy",
+        "name": "Country/international organisation assessed by SDAIA as providing an appropriate level of protection (list to be published on SDAIA website, reviewed every four years)",
+        "article": "Law Art. 29(2)(b); Transfer Regulation Art. 3",
+        "source": "https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf",
+        "verified": true
+      },
+      {
+        "id": "sccs",
+        "name": "Standard Contractual Clauses (SDAIA standard form)",
+        "article": "Transfer Regulation Arts. 1(4), 4(1)(A)",
+        "source": "https://sdaia.gov.sa/Documents/StandardContractualClausesForPersonalDataTransferEN.pdf",
+        "verified": true,
+        "note": "Article verified in the Transfer Regulation PDF; the SCC document is listed on SDAIA's Regulations & Policies page but its contents were not reviewed."
+      },
+      {
+        "id": "bcrs",
+        "name": "Binding Common Rules (BCRs) for multinational groups",
+        "article": "Transfer Regulation Arts. 1(5), 4(1)(B), 4(2)(C)",
+        "source": "https://sdaia.gov.sa/Documents/CommonRulesBCRForPersonalDataTransferEN.pdf",
+        "verified": true,
+        "note": "Article verified in the Transfer Regulation PDF; BCR guideline listed on SDAIA's page but not reviewed."
+      },
+      {
+        "id": "certification",
+        "name": "Certificate of accreditation from a body licensed by SDAIA (not for sensitive data in some exemption cases)",
+        "article": "Transfer Regulation Art. 4(1)(C), 4(2)(B)-(E); Law Art. 33(2)",
+        "source": "https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf",
+        "verified": true
+      },
+      {
+        "id": "derogation_vital_interest",
+        "name": "Extreme necessity to preserve life/vital interests or to prevent, examine or treat disease (Art. 29(2) conditions do not apply)",
+        "article": "Law Art. 29(3)",
+        "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf",
+        "verified": true
+      },
+      {
+        "id": "public_bodies_agreement",
+        "name": "Transfers between public bodies under an agreement to which KSA is party, with standard data-protection provisions in the agreement/MoU",
+        "article": "Transfer Regulation Art. 4(2)(A)",
+        "source": "https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf",
+        "verified": true
+      }
+    ],
+    "source": "https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf",
+    "verified": true,
+    "note": "A transfer risk assessment is required before transfers under Art. 4 exemptions and for continuous/widespread transfers of sensitive data (Transfer Regulation Art. 7). SDAIA also publishes a 'Risk Assessment Guideline for Transferring Personal Data Outside the Kingdom'."
+  },
+  "adequacy": {
+    "countries": [],
+    "partial": [],
+    "as_of": "2026-10",
+    "source": "https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf",
+    "verified": false,
+    "note": "Transfer Regulation Art. 3(1) (verified) requires SDAIA to publish a list of adequate countries/organisations on its website. No such list was found on SDAIA's Laws & Regulations page (https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx, checked 2026-10-13). Secondary sources (e.g. Dentons May 2025, https://www.dentons.com/en/insights/alerts/2025/may/15/saudi-arabias-framework-for-cross-border-data-transfers) state no list has been published. Absence not confirmed from an official statement."
+  },
+  "restricted_destinations": {
+    "countries": [],
+    "source": "https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf",
+    "verified": false,
+    "note": "No negative list exists in the Law or Transfer Regulation; SDAIA may suspend transfers to listed countries (Transfer Regulation Art. 3(3)). No suspensions found."
+  },
+  "sensitive_data": {
+    "categories": [
+      "racial or ethnic origin",
+      "religious, intellectual or political belief",
+      "security criminal convictions and offences",
+      "biometric data for the purpose of identifying the person",
+      "genetic data for the purpose of identifying the person",
+      "health data",
+      "data indicating that one or both of the individual's parents are unknown"
+    ],
+    "scanner_categories": [
+      "ethnic",
+      "religion",
+      "political",
+      "criminal",
+      "biometric",
+      "genetic",
+      "health"
+    ],
+    "article": "Law Art. 1(11)",
+    "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf",
+    "verified": true,
+    "note": "Credit Data (Art. 1(15)) and Health Data have their own special processing rules (Implementing Regulation Arts. 26-27) but credit data is not in the sensitive-data definition. 'Parents unknown' has no scanner category."
+  },
+  "identifiers": [
+    {
+      "kind": "national_id",
+      "label": "Saudi National ID (first digit 1, citizens)",
+      "format": "10 digits",
+      "rules": "Digit 1 = type: 1 Saudi citizen, 2 foreign resident (Iqama), 3 or 5 visitors/GCC citizens, 6 pilgrims, 7 government entities; digits 2-9 serial; digit 10 verification digit derived from the other nine. Official text does not name the algorithm; Luhn (mod 10) is used by common validators (unverified).",
+      "source": "https://rulebook.sama.gov.sa/en/node/2420",
+      "verified": true,
+      "note": "SAMA Rulebook Appendix C 'Explanation of the Combination of the Ten-Digit Computer Number of the Ministry of Interior'. The Luhn check-digit algorithm is NOT confirmed by an official source."
+    },
+    {
+      "kind": "iqama",
+      "label": "Iqama (first digit 2, residents)",
+      "format": "10 digits",
+      "rules": "Digit 1 = type: 1 Saudi citizen, 2 foreign resident (Iqama), 3 or 5 visitors/GCC citizens, 6 pilgrims, 7 government entities; digits 2-9 serial; digit 10 verification digit derived from the other nine. Official text does not name the algorithm; Luhn (mod 10) is used by common validators (unverified).",
+      "source": "https://rulebook.sama.gov.sa/en/node/2420",
+      "verified": true,
+      "note": "SAMA Rulebook Appendix C 'Explanation of the Combination of the Ten-Digit Computer Number of the Ministry of Interior'. The Luhn check-digit algorithm is NOT confirmed by an official source."
+    },
+    {
+      "kind": "sa_iban",
+      "label": "Saudi IBAN",
+      "format": "SA + 2 check digits + 2-digit bank code + 18-character account number (24 characters)",
+      "rules": "ISO 13616 mod-97 check",
+      "source": "https://rulebook.sama.gov.sa/en/node/7566",
+      "verified": false,
+      "note": "SAMA Rulebook 'Printed IBAN Account Formats' shows the example SA39 1500 0999 1031 4343 0001 (24 chars) but refers to the 'IBAN Standards in Saudi Arabia' document for the component structure; the bank-code/account breakdown is from secondary sources."
+    },
+    {
+      "kind": "sa_mobile",
+      "label": "Saudi mobile number",
+      "format": "+966 5X XXX XXXX (domestic 05X XXX XXXX)",
+      "rules": "9 national significant digits starting with 5",
+      "source": "https://www.cst.gov.sa/en/about/Numbering",
+      "verified": false,
+      "note": "Format from secondary sources; the CST National Numbering Plan page was not read."
+    },
+    {
+      "kind": "sa_visitor_id",
+      "label": "Saudi visitor / GCC citizen number (first digit 3 or 5)",
+      "format": "10 digits",
+      "rules": "First digit 3 or 5: visitors on temporary (non-residence) visits such as Umrah, special or business visits, and GCC citizens visiting the Kingdom. Digit 1 = type of Ministry of Interior computer number; digits 2-9 serial; digit 10 verification digit derived from the other nine. The formula is provided by the National Information Center on request (not published); the scanner reuses the Luhn-style check used for National ID / Iqama numbers (heuristic, unverified).",
+      "source": "https://rulebook.sama.gov.sa/en/node/2420",
+      "verified": true,
+      "note": "Type digits verified in SAMA Rulebook Appendix C (read 2026-10-14). Check-digit algorithm not confirmed by an official source; the scanner only reports these numbers on lines that mention identity, visitors, GCC, Hajj/Umrah or similar."
+    },
+    {
+      "kind": "sa_pilgrim_id",
+      "label": "Saudi pilgrim number (first digit 6)",
+      "format": "10 digits",
+      "rules": "First digit 6: pilgrims, assigned on arrival to perform Hajj. Digit 1 = type of Ministry of Interior computer number; digits 2-9 serial; digit 10 verification digit derived from the other nine. The formula is provided by the National Information Center on request (not published); the scanner reuses the Luhn-style check used for National ID / Iqama numbers (heuristic, unverified).",
+      "source": "https://rulebook.sama.gov.sa/en/node/2420",
+      "verified": true,
+      "note": "Type digit verified in SAMA Rulebook Appendix C (read 2026-10-14). Check-digit algorithm not confirmed by an official source; reported only on lines that mention identity, pilgrims, Hajj or similar. First digit 7 (government entities, companies and other bodies) identifies an entity, not a person, and is not detected."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Personal Data Protection Law (English, SDAIA)",
+      "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"
+    },
+    {
+      "title": "Implementing Regulation of the Personal Data Protection Law (SDAIA)",
+      "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf"
+    },
+    {
+      "title": "Regulation on Personal Data Transfer Outside the Kingdom, v2.0 Aug 2024 (SDAIA)",
+      "url": "https://sdaia.gov.sa/Documents/RegulationonPersonalDataEN.pdf"
+    },
+    {
+      "title": "Personal Data Breach Incidents Procedural Guide, Oct 2024 (SDAIA)",
+      "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataBreachIncidents.pdf"
+    },
+    {
+      "title": "SDAIA Laws & Regulations page",
+      "url": "https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx"
+    },
+    {
+      "title": "Standard Contractual Clauses for Personal Data Transfers (SDAIA)",
+      "url": "https://sdaia.gov.sa/Documents/StandardContractualClausesForPersonalDataTransferEN.pdf"
+    },
+    {
+      "title": "Binding Common Rules guideline (SDAIA)",
+      "url": "https://sdaia.gov.sa/Documents/CommonRulesBCRForPersonalDataTransferEN.pdf"
+    },
+    {
+      "title": "Risk Assessment Guideline for Transferring Personal Data Outside the Kingdom (SDAIA)",
+      "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/RisksTransferringDataOutsideKingdomEn.pdf"
+    },
+    {
+      "title": "SAMA Rulebook - Ten-Digit Computer Number (MOI)",
+      "url": "https://rulebook.sama.gov.sa/en/node/2420"
+    }
+  ],
+  "notes": [
+    "English texts are SDAIA translations; the Arabic text published in Umm Al-Qura prevails. laws.boe.gov.sa was not consulted.",
+    "The Implementing Regulation PDF on SDAIA's site has metadata dated July 2025; SDAIA consulted on draft amendments in 2025 and again from 6 Oct to 5 Nov 2026 (draft would remove the harm condition for notifying SDAIA) - check for amended versions.",
+    "Law Art. 32 is marked Repealed in the amended English text published by SDAIA.",
+    "Enforcement became effective 14 Sep 2024 after a one-year grace period (from secondary sources, not verified here)."
+  ]
+}

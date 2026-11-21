@@ -1,0 +1,426 @@
+{
+ "cases": [
+  {
+   "fn": "is_valid_saudi_id",
+   "args": [
+    "1٠٠٠٠٠٠٠٠٨"
+   ],
+   "transformed_args": [
+    "1000000008"
+   ],
+   "out": true
+  },
+  {
+   "fn": "saudi_id_kind",
+   "args": [
+    "1٠٠٠٠٠٠٠٠٨"
+   ],
+   "transformed_args": [
+    "1000000008"
+   ],
+   "out": "national_id"
+  },
+  {
+   "fn": "saudi_moi_number_kind",
+   "args": [
+    "1٠٠٠٠٠٠٠٠٨"
+   ],
+   "transformed_args": [
+    "1000000008"
+   ],
+   "out": "national_id"
+  },
+  {
+   "fn": "is_valid_saudi_id",
+   "args": [
+    "١٠٠٠٠٠٠٠٠٨"
+   ],
+   "transformed_args": [
+    "1000000008"
+   ],
+   "out": true
+  },
+  {
+   "fn": "saudi_id_kind",
+   "args": [
+    "١٠٠٠٠٠٠٠٠٨"
+   ],
+   "transformed_args": [
+    "1000000008"
+   ],
+   "out": "national_id"
+  },
+  {
+   "fn": "saudi_moi_number_kind",
+   "args": [
+    "١٠٠٠٠٠٠٠٠٨"
+   ],
+   "transformed_args": [
+    "1000000008"
+   ],
+   "out": "national_id"
+  },
+  {
+   "fn": "is_valid_saudi_id",
+   "args": [
+    "1𝟎𝟎𝟎𝟎𝟎𝟎𝟎𝟎𝟖"
+   ],
+   "transformed_args": [
+    "1XXXXXXXXX"
+   ],
+   "out": false
+  },
+  {
+   "fn": "saudi_id_kind",
+   "args": [
+    "1𝟎𝟎𝟎𝟎𝟎𝟎𝟎𝟎𝟖"
+   ],
+   "transformed_args": [
+    "1XXXXXXXXX"
+   ],
+   "out": null
+  },
+  {
+   "fn": "saudi_moi_number_kind",
+   "args": [
+    "1𝟎𝟎𝟎𝟎𝟎𝟎𝟎𝟎𝟖"
+   ],
+   "transformed_args": [
+    "1XXXXXXXXX"
+   ],
+   "out": null
+  },
+  {
+   "fn": "is_valid_saudi_id",
+   "args": [
+    "١٠٠٠٠٠٠٠٠٨"
+   ],
+   "transformed_args": [
+    "1000000008"
+   ],
+   "out": true
+  },
+  {
+   "fn": "saudi_id_kind",
+   "args": [
+    "١٠٠٠٠٠٠٠٠٨"
+   ],
+   "transformed_args": [
+    "1000000008"
+   ],
+   "out": "national_id"
+  },
+  {
+   "fn": "saudi_moi_number_kind",
+   "args": [
+    "١٠٠٠٠٠٠٠٠٨"
+   ],
+   "transformed_args": [
+    "1000000008"
+   ],
+   "out": "national_id"
+  },
+  {
+   "fn": "saudi_id_check_digit",
+   "args": [
+    "1٠٠٠٠٠٠٠٠"
+   ],
+   "transformed_args": [
+    "100000000"
+   ],
+   "out": 8
+  },
+  {
+   "fn": "saudi_id_check_digit",
+   "args": [
+    "١٠٠٠٠٠٠٠٠"
+   ],
+   "transformed_args": [
+    "100000000"
+   ],
+   "out": 8
+  },
+  {
+   "fn": "saudi_id_check_digit",
+   "args": [
+    "1𝟎𝟎𝟎𝟎𝟎𝟎𝟎𝟎"
+   ],
+   "transformed_args": [
+    "1XXXXXXXX"
+   ],
+   "error": "ValueError"
+  },
+  {
+   "fn": "saudi_id_check_digit",
+   "args": [
+    "١٠٠٠٠٠٠٠٠"
+   ],
+   "transformed_args": [
+    "100000000"
+   ],
+   "out": 8
+  },
+  {
+   "fn": "saudi_id_check_digit",
+   "args": [
+    "١٢٣٤٥٦٧٨٩"
+   ],
+   "transformed_args": [
+    "123456789"
+   ],
+   "out": 7
+  },
+  {
+   "fn": "saudi_id_check_digit",
+   "args": [
+    "²23456789"
+   ],
+   "transformed_args": [
+    "X23456789"
+   ],
+   "error": "ValueError"
+  },
+  {
+   "fn": "iban_country",
+   "args": [
+    "GB٨٢WEST12345698765432"
+   ],
+   "transformed_args": [
+    "GB82WEST12345698765432"
+   ],
+   "out": "GB"
+  },
+  {
+   "fn": "is_valid_sa_iban",
+   "args": [
+    "GB٨٢WEST12345698765432"
+   ],
+   "transformed_args": [
+    "GB82WEST12345698765432"
+   ],
+   "out": false
+  },
+  {
+   "fn": "iban_check_digits",
+   "args": [
+    "SA",
+    "٨0000000608010167519"
+   ],
+   "transformed_args": [
+    "SA",
+    "80000000608010167519"
+   ],
+   "out": "03"
+  },
+  {
+   "fn": "sa_iban_check_digits",
+   "args": [
+    "٨0000000608010167519"
+   ],
+   "transformed_args": [
+    "80000000608010167519"
+   ],
+   "out": "03"
+  },
+  {
+   "fn": "is_valid_aadhaar",
+   "args": [
+    "٦٨٤٥٥٠٧٩٤٨٤٤"
+   ],
+   "transformed_args": [
+    "684550794844"
+   ],
+   "out": true
+  },
+  {
+   "fn": "is_valid_aadhaar",
+   "args": [
+    "٤٧٢٤٢٨٨٧١٩٧٨"
+   ],
+   "transformed_args": [
+    "472428871978"
+   ],
+   "out": true
+  },
+  {
+   "fn": "is_valid_aadhaar",
+   "args": [
+    "٨٤٢٢٨١٢٤٦٩٤٥"
+   ],
+   "transformed_args": [
+    "842281246945"
+   ],
+   "out": true
+  },
+  {
+   "fn": "is_valid_aadhaar",
+   "args": [
+    "٤٨٠٨٣٢٩٨١٨١٣"
+   ],
+   "transformed_args": [
+    "480832981813"
+   ],
+   "out": true
+  },
+  {
+   "fn": "is_valid_aadhaar",
+   "args": [
+    "٢٨٤٧٨٤٤٢٧١٣٠"
+   ],
+   "transformed_args": [
+    "284784427130"
+   ],
+   "out": true
+  },
+  {
+   "fn": "verhoeff_check_digit",
+   "args": [
+    "١٢٣"
+   ],
+   "transformed_args": [
+    "123"
+   ],
+   "out": 3
+  },
+  {
+   "fn": "is_valid_nino",
+   "args": [
+    "AB١٢٣٤٥٦C"
+   ],
+   "transformed_args": [
+    "AB123456C"
+   ],
+   "out": true
+  },
+  {
+   "fn": "is_valid_ssn",
+   "args": [
+    "١٢٣-٤٥-٦٧٨٩"
+   ],
+   "transformed_args": [
+    "123-45-6789"
+   ],
+   "out": true
+  },
+  {
+   "fn": "is_valid_ssn",
+   "args": [
+    "٩٠٠-12-3456"
+   ],
+   "transformed_args": [
+    "900-12-3456"
+   ],
+   "out": false
+  },
+  {
+   "fn": "is_valid_emirates_id",
+   "args": [
+    "٧٨٤١٩٣٨٨٧٠٨٥٠١٢"
+   ],
+   "transformed_args": [
+    "784193887085012"
+   ],
+   "out": true
+  },
+  {
+   "fn": "is_valid_emirates_id",
+   "args": [
+    "٧٨٤٢٠٤٧٨٩٦٨٤٨٣٤"
+   ],
+   "transformed_args": [
+    "784204789684834"
+   ],
+   "out": true
+  },
+  {
+   "fn": "is_valid_emirates_id",
+   "args": [
+    "٧٨٤١٩٤٦٠٢٦٨١٣٢٥"
+   ],
+   "transformed_args": [
+    "784194602681325"
+   ],
+   "out": true
+  },
+  {
+   "fn": "is_valid_emirates_id",
+   "args": [
+    "78419388708501𝟐"
+   ],
+   "transformed_args": [
+    "78419388708501X"
+   ],
+   "out": false
+  },
+  {
+   "fn": "is_valid_emirates_id",
+   "args": [
+    "78420478968483𝟒"
+   ],
+   "transformed_args": [
+    "78420478968483X"
+   ],
+   "out": false
+  },
+  {
+   "fn": "is_valid_emirates_id",
+   "args": [
+    "78419460268132𝟓"
+   ],
+   "transformed_args": [
+    "78419460268132X"
+   ],
+   "out": false
+  },
+  {
+   "fn": "luhn_check_digit",
+   "args": [
+    "١٢"
+   ],
+   "transformed_args": [
+    "12"
+   ],
+   "out": 5
+  },
+  {
+   "fn": "normalize_sa_mobile",
+   "args": [
+    "٠٥٠١٢٣٤٥٦٧"
+   ],
+   "transformed_args": [
+    "0501234567"
+   ],
+   "out": "+966501234567"
+  },
+  {
+   "fn": "normalize_sa_mobile",
+   "args": [
+    "05٠١٢٣٤٥٦٧"
+   ],
+   "transformed_args": [
+    "0501234567"
+   ],
+   "out": "+966501234567"
+  },
+  {
+   "fn": "is_valid_pan",
+   "args": [
+    "ABCPE١٢٣٤F"
+   ],
+   "transformed_args": [
+    "ABCPE1234F"
+   ],
+   "out": true
+  },
+  {
+   "fn": "pan_holder_type",
+   "args": [
+    "ABCPE١٢٣٤F"
+   ],
+   "transformed_args": [
+    "ABCPE1234F"
+   ],
+   "out": "individual"
+  }
+ ]
+}

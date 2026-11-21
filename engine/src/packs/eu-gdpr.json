@@ -1,0 +1,292 @@
+{
+  "disclaimer": "Engineering aid, not legal advice. Summarises official sources as of the dates noted; claims marked verified=false were not confirmed from a primary source. Confirm obligations with qualified counsel.",
+  "id": "eu-gdpr",
+  "name": "General Data Protection Regulation",
+  "short_name": "EU GDPR",
+  "jurisdiction": "EU",
+  "jurisdiction_name": "the EU/EEA",
+  "instrument": "Regulation (EU) 2016/679",
+  "territory": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO"
+  ],
+  "territory_note": "27 EU Member States plus the EEA EFTA States Iceland, Liechtenstein and Norway. The GDPR was incorporated into the EEA Agreement (Annex XI, point 5e) by Decision of the EEA Joint Committee No 154/2018 of 6 July 2018, which provides that 'Member State(s)' and 'supervisory authorities' in the Regulation are to be understood to include the EFTA States and their supervisory authorities. Greece uses ISO code GR (EU protocol code 'EL'). EU outermost regions are covered as part of their Member State; overseas countries and territories (e.g. Greenland, which is part of DK) and the Faroe Islands are not part of the Union (the Faroe Islands have their own adequacy decision). Scanner note: GDPR also reaches non-EU controllers/processors via Art. 3(2). Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:22018D1022 (verified). EEA JCD 154/2018 text read on EUR-Lex (incorporation and 'Member State(s)' reading rule verified). Its entry-into-force date (generally reported as 20 July 2018) was NOT verified: the EUR-Lex text only says it enters into force on the day following the last Art. 103(1) notification. Greenland/OCT exclusion is general EU-law knowledge, not verified for this pack.",
+  "triggers": {
+    "establishment": {
+      "applies": true,
+      "summary": "Applies to the processing of personal data in the context of the activities of an establishment of a controller or a processor in the Union, regardless of whether the processing takes place in the Union or not.",
+      "article": "Art. 3(1)",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "verified": true
+    },
+    "data_subjects_in_territory": {
+      "applies": true,
+      "summary": "Applies to processing of personal data of data subjects who are in the Union by a controller or processor not established in the Union, where the processing relates to (a) offering goods or services (paid or free) to such data subjects in the Union, or (b) monitoring their behaviour as far as it takes place within the Union. Art. 3(3) also covers controllers in places where Member State law applies by virtue of public international law.",
+      "article": "Art. 3(2)",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "verified": true
+    },
+    "processing_in_territory": {
+      "applies": true,
+      "summary": "There is no standalone 'processing located in the EU' trigger; physical location matters only via establishment. Using an EU cloud region usually means engaging a processor established in the Union, and that EU-established processor is subject to the GDPR's processor obligations under Art. 3(1) (Art. 28(2)-(6), 29, 30(2), 31, 32, 33(2), 37-38, Chapter V). But per EDPB Guidelines 3/2018, a non-EU controller does NOT become subject to GDPR controller obligations 'simply because it chooses to use a processor in the Union'; the controller is caught only via its own EU establishment or Art. 3(2) targeting. Data exported back out of the EU by the EU processor is subject to Chapter V.",
+      "article": "Art. 3(1)",
+      "source": "https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_3_2018_territorial_scope_after_public_consultation_en_1.pdf",
+      "verified": true,
+      "note": "Verified in EDPB Guidelines 3/2018 v2.1 (12 Nov 2019), section 1(c)(ii) and Example 7. Whether a given cloud region's provider entity is itself 'established in the Union' is a factual question per provider (usually yes for major hyperscalers' EU entities) and was not verified.",
+      "hosting_only": {
+        "why": "Hosting or processing in an EU region creates EU processor obligations for the EU-established processor (Art. 3(1); EDPB Guidelines 3/2018, section 1(c)(ii)). It creates controller obligations only if the controller is established in the EU (Art. 3(1)) or targets data subjects in the EU (Art. 3(2)); a non-EU controller is not caught simply because it uses a processor in the Union. Data sent back out of the EU by that processor is subject to Chapter V.",
+        "article": "Art. 3(1); Art. 3(2)",
+        "source": "https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_3_2018_territorial_scope_after_public_consultation_en_1.pdf",
+        "verified": true,
+        "note": "Applied by the resolver only when the GDPR applies solely because of EU hosting or an EU endpoint (no EU market or EU controller declared)."
+      }
+    }
+  },
+  "regulator": {
+    "name": "European Data Protection Board (EDPB) - coordinating body; enforcement is by national supervisory authorities",
+    "url": "https://www.edpb.europa.eu/",
+    "source": "https://www.edpb.europa.eu/about-edpb/about-edpb/members_en",
+    "verified": true,
+    "note": "There is no single EU regulator. The EDPB is composed of representatives of the EU national data protection authorities and the EDPS; the supervisory authorities of IS, LI and NO are members for GDPR matters without voting rights. The competent/lead supervisory authority is national (Arts. 51, 55-56, one-stop-shop); breach notifications go to the authority competent under Art. 55 (Art. 33(1))."
+  },
+  "breach_notification": {
+    "regulator": {
+      "deadline": "Without undue delay and, where feasible, not later than 72 hours after having become aware of it; if later than 72 hours, accompanied by reasons for the delay. Processors must notify the controller without undue delay (Art. 33(2)).",
+      "hours": 72,
+      "article": "Art. 33(1)",
+      "condition": "Unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons. Notify the supervisory authority competent under Art. 55.",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "verified": true
+    },
+    "individuals": {
+      "deadline": "without undue delay",
+      "hours": null,
+      "article": "Art. 34(1)",
+      "condition": "Breach likely to result in a high risk to the rights and freedoms of natural persons; exemptions in Art. 34(3) (e.g. data rendered unintelligible such as by encryption, subsequent measures, disproportionate effort -> public communication).",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "verified": true
+    }
+  },
+  "cross_border": {
+    "default_status": "needs-mechanism",
+    "summary": "Transfers to third countries or international organisations are allowed only under Chapter V: an adequacy decision (Art. 45), appropriate safeguards (Art. 46, incl. SCCs and BCRs), or a derogation for specific situations (Art. 49). Transfers within the EU/EEA are not restricted transfers.",
+    "article": "Chapter V (Arts. 44-50)",
+    "mechanisms": [
+      {
+        "id": "adequacy",
+        "name": "Adequacy decision (Commission)",
+        "article": "Art. 45",
+        "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "verified": true
+      },
+      {
+        "id": "public_authority_instrument",
+        "name": "Legally binding and enforceable instrument between public authorities or bodies",
+        "article": "Art. 46(2)(a)",
+        "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "verified": true
+      },
+      {
+        "id": "bcrs",
+        "name": "Binding corporate rules",
+        "article": "Art. 46(2)(b) and Art. 47",
+        "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "verified": true
+      },
+      {
+        "id": "sccs",
+        "name": "Standard data protection clauses adopted by the Commission",
+        "article": "Art. 46(2)(c)",
+        "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "verified": true
+      },
+      {
+        "id": "sa_sccs",
+        "name": "Standard data protection clauses adopted by a supervisory authority and approved by the Commission",
+        "article": "Art. 46(2)(d)",
+        "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "verified": true
+      },
+      {
+        "id": "code_of_conduct",
+        "name": "Approved code of conduct with binding and enforceable commitments of the importer",
+        "article": "Art. 46(2)(e)",
+        "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "verified": true
+      },
+      {
+        "id": "certification",
+        "name": "Approved certification mechanism with binding and enforceable commitments of the importer",
+        "article": "Art. 46(2)(f)",
+        "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "verified": true
+      },
+      {
+        "id": "ad_hoc_clauses",
+        "name": "Ad hoc contractual clauses / administrative arrangements authorised by the competent supervisory authority",
+        "article": "Art. 46(3)",
+        "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "verified": true
+      },
+      {
+        "id": "derogations",
+        "name": "Derogations for specific situations: explicit consent, contract performance, contract in data subject's interest, important public interest, legal claims, vital interests, public register; residual 'compelling legitimate interests' for non-repetitive limited transfers (with SA and data subject information)",
+        "article": "Art. 49(1)",
+        "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+        "verified": true
+      }
+    ],
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "verified": true,
+    "note": "Commission SCCs currently in use are Implementing Decision (EU) 2021/914 (not re-read for this pack). After Schrems II (C-311/18) a transfer impact assessment is expected for Art. 46 tools; this is case-law/EDPB Recommendations 01/2020, not verified here."
+  },
+  "adequacy": {
+    "countries": [
+      "AD",
+      "AR",
+      "BR",
+      "CA",
+      "FO",
+      "GG",
+      "IL",
+      "IM",
+      "JP",
+      "JE",
+      "NZ",
+      "KR",
+      "CH",
+      "GB",
+      "US",
+      "UY"
+    ],
+    "partial": [
+      {
+        "country": "CA",
+        "scope": "commercial organisations only (Commission wording: 'Canada (commercial organisations)'; i.e. recipients subject to PIPEDA)"
+      },
+      {
+        "country": "US",
+        "scope": "only commercial organisations participating in (certified under) the EU-US Data Privacy Framework"
+      }
+    ],
+    "international_organisations": [
+      "European Patent Organisation"
+    ],
+    "as_of": "2026-10",
+    "source": "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en",
+    "verified": true,
+    "note": "List read on the Commission page on 2026-10-13: Andorra, Argentina, Brazil, Canada (commercial organisations), Faroe Islands, Guernsey, Israel, Isle of Man, Japan, Jersey, New Zealand, Republic of Korea, Switzerland, the United Kingdom (GDPR and LED, renewed by decisions of 19 December 2025), the United States (commercial organisations participating in the EU-US DPF), Uruguay, and the European Patent Organisation. Brazil: mutual adequacy decisions adopted (Commission document 'Adequacy Decision for Brazil' dated 26 January 2026; press release 10 February 2026). Korea: first review concluded 23 July 2026, adequacy continues. Japan's decision covers private-sector recipients under APPI (scope detail not re-verified on the Commission page, which lists Japan without qualifier). Scanner must check DPF certification of a US recipient (dataprivacyframework.gov list) before treating US as adequate."
+  },
+  "restricted_destinations": {
+    "countries": [],
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "verified": true,
+    "note": "GDPR has no blacklist; every third country without adequacy simply needs an Art. 46 safeguard or Art. 49 derogation. Union or Member State law may set limits on transfers of specific categories of data for important reasons of public interest (Art. 49(5)) - not modelled."
+  },
+  "sensitive_data": {
+    "categories": [
+      "racial or ethnic origin",
+      "political opinions",
+      "religious or philosophical beliefs",
+      "trade union membership",
+      "genetic data",
+      "biometric data for the purpose of uniquely identifying a natural person",
+      "data concerning health",
+      "data concerning a natural person's sex life or sexual orientation"
+    ],
+    "scanner_categories": [
+      "ethnic",
+      "political",
+      "religion",
+      "trade_union",
+      "genetic",
+      "biometric",
+      "health",
+      "sex_life",
+      "criminal"
+    ],
+    "article": "Art. 9(1)",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "verified": true,
+    "criminal_data": {
+      "summary": "Personal data relating to criminal convictions and offences or related security measures may be processed only under the control of official authority or when authorised by Union or Member State law providing appropriate safeguards; any comprehensive register of criminal convictions only under official authority. Not an Art. 9 special category but separately restricted.",
+      "article": "Art. 10",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "verified": true
+    },
+    "note": "'criminal' included in scanner_categories because of Art. 10 (separate regime). Children's data (Art. 8 consent age 13-16), financial/credit data and national identification numbers (Art. 87 lets Member States set conditions) are NOT special categories under Art. 9."
+  },
+  "identifiers": [
+    {
+      "kind": "iban",
+      "label": "International Bank Account Number (EU/EEA IBAN)",
+      "format": "2-letter ISO country code + 2 check digits + country-specific BBAN (up to 34 alphanumerics total; e.g. DE 22 chars, FR 27 chars); validate with ISO 7064 mod-97 = 1",
+      "rules": "Optional scanner hint only - GDPR mandates no identifier format. Financial data is ordinary personal data under GDPR (not Art. 9).",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0260",
+      "verified": false,
+      "note": "IBAN structure is defined by ISO 13616 (referenced in Regulation (EU) No 260/2012, SEPA); format details not read on an official page for this pack."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Regulation (EU) 2016/679 (GDPR), EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    {
+      "title": "GDPR consolidated HTML text read (EUR-Lex CELEX 32016R0679)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+    },
+    {
+      "title": "Decision of the EEA Joint Committee No 154/2018 incorporating the GDPR into the EEA Agreement",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:22018D1022"
+    },
+    {
+      "title": "European Commission - Adequacy decisions",
+      "url": "https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en"
+    },
+    {
+      "title": "EDPB Guidelines 3/2018 on the territorial scope of the GDPR (Article 3), v2.1",
+      "url": "https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_3_2018_territorial_scope_after_public_consultation_en_1.pdf"
+    },
+    {
+      "title": "EDPB - Members",
+      "url": "https://www.edpb.europa.eu/about-edpb/about-edpb/members_en"
+    }
+  ],
+  "notes": [
+    "Engineering aid, not legal advice. Facts checked 2026-10-13.",
+    "Brazil adequacy adopted in 2026 (Commission document dated 26 Jan 2026; mutual decisions announced 10 Feb 2026) - include BR as adequate.",
+    "UK adequacy renewed by Commission decisions of 19 December 2025 (GDPR and LED), after a technical extension in June 2025. Expiry date of the renewed decision not verified.",
+    "EU-US DPF adequacy remains listed on the Commission page; litigation (Latombe v Commission) status as of 2026-10 not verified - re-check periodically.",
+    "Member State law adds specifics (e.g. Art. 8 age of consent, Art. 87 national ID numbers, Art. 88 employment, Art. 9(4) genetic/biometric/health conditions) - not modelled in this pack.",
+    "Any proposed EU 'Digital Omnibus' amendments to the GDPR were not checked for adoption status as of 2026-10."
+  ]
+}

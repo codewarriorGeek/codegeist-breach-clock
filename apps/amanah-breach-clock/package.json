@@ -1,0 +1,24 @@
+{
+  "name": "amanah-breach-clock",
+  "version": "0.1.0",
+  "description": "Amanah Breach Clock: privacy breach notification clocks for Jira Service Management",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "engine": "npm --prefix ../../engine run build",
+    "lint": "forge lint",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@amanah/engine": "file:../../engine",
+    "@forge/bridge": "latest",
+    "@forge/kvs": "latest",
+    "@forge/api": "latest",
+    "@forge/react": "latest",
+    "@forge/resolver": "latest",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.0"
+  }
+}
