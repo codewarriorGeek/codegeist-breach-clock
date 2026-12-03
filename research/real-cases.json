@@ -1,0 +1,587 @@
+[
+  {
+    "id": "twitter-dpc-2020",
+    "organisation": "Twitter International Company",
+    "regulator": "Data Protection Commission (Ireland)",
+    "country": "IE",
+    "law_article": "GDPR Art. 33(1), 33(5)",
+    "decision_date": "2020-12-09",
+    "fine": {
+      "amount": 450000,
+      "currency": "EUR",
+      "note": "decision states USD 500,000, estimated at EUR 450,000"
+    },
+    "awareness_time": "3 January 2019 (date the DPC says TIC ought to have been aware, at the latest); actual awareness claimed by TIC: 7 January 2019",
+    "notification_time": "8 January 2019",
+    "regulator_finding": "late: DPC used constructive awareness (3 Jan 2019) instead of actual awareness (7 Jan 2019); notified 8 Jan, so roughly 2 days past the 72 h deadline",
+    "outcome": "late",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": true,
+    "sources": [
+      "https://www.dataprotection.ie/sites/default/files/uploads/2021-02/Inquiry%20Twitter_0.pdf",
+      "https://www.dataprotection.ie/en/dpc-guidance/law/decisions/twitter-december-2020",
+      "https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_bindingdecision01_2020_en.pdf"
+    ],
+    "quote": "TIC ought to have been aware of the Breach at an earlier point",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Key test of constructive awareness: an engine fed the controller's actual awareness (7 Jan) would say on time (1 day). Delay arose at processor Twitter Inc. (DPO not added to incident ticket; holiday gap 29 Dec to 2 Jan). Bug report first received 26 Dec 2018 by an external contractor. No hour stated. Source is the DPC's published decision summary; full decision also exists."
+  },
+  {
+    "id": "booking-ap-2020",
+    "organisation": "Booking.com B.V.",
+    "regulator": "Autoriteit Persoonsgegevens (Netherlands)",
+    "country": "NL",
+    "law_article": "GDPR Art. 33(1)",
+    "decision_date": "2020-12-10",
+    "fine": {
+      "amount": 475000,
+      "currency": "EUR",
+      "note": "announced 31 March 2021; not appealed"
+    },
+    "awareness_time": "13 January 2019 (AP: 'in ieder geval'; triggering hotel e-mail timestamped 13 January 2019 10:18, no timezone stated)",
+    "notification_time": "7 February 2019",
+    "regulator_finding": "notified 22 days late (deadline 16 January 2019); alternative awareness 20 January 2019 would still be 15 days late",
+    "outcome": "late",
+    "days_late_stated": 22,
+    "days_stated_basis": "days_after_deadline",
+    "processor_delay": false,
+    "sources": [
+      "https://autoriteitpersoonsgegevens.nl/uploads/imported/besluit_boete_booking.pdf",
+      "https://autoriteitpersoonsgegevens.nl/en/current/bookingcom-fined-for-delay-in-reporting-data-breach"
+    ],
+    "quote": "deze melding pas op 7 februari 2019 heeft gedaan, derhalve 22 dagen te laat",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Booking's own form said discovered 10 January 2019; its Privacy Team only concluded on 6 February 2019 that it was a breach. AP counts the infringement as 16 January to 6 February 2019 inclusive. Good test: AP counts days late from the deadline, not from awareness."
+  },
+  {
+    "id": "uber-ap-2018",
+    "organisation": "Uber B.V. and Uber Technologies, Inc. (joint controllers)",
+    "regulator": "Autoriteit Persoonsgegevens (Netherlands)",
+    "country": "NL",
+    "law_article": "Wbp Art. 34a(1) (pre-GDPR Dutch breach notification law; AP policy rules apply a 72 h benchmark)",
+    "decision_date": "2018-11-06",
+    "fine": {
+      "amount": 600000,
+      "currency": "EUR",
+      "note": null
+    },
+    "awareness_time": "14 November 2016 (Monday), when UTI was informed of the breach",
+    "notification_time": "21 November 2017",
+    "regulator_finding": "notified 371 days after discovery; 72 h limit far exceeded",
+    "outcome": "late",
+    "days_late_stated": 371,
+    "days_stated_basis": "days_after_awareness",
+    "processor_delay": false,
+    "sources": [
+      "https://autoriteitpersoonsgegevens.nl/uploads/imported/boetebesluit_uber.pdf",
+      "https://nltimes.nl/2018/11/27/dutch-privacy-watchdog-fines-uber-eu600000-data-leak"
+    ],
+    "quote": "eerst gedaan op 21 november 2017 en daarmee 371 dagen na de ontdekking ervan",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Not GDPR: the breach and notification fell under the old Wbp ('onverwijld'), but the AP measured it against a 72 h benchmark. Use as a 72 h test only with that caveat."
+  },
+  {
+    "id": "aireuropa-aepd-2021",
+    "organisation": "Air Europa Lineas Aereas, S.A.",
+    "regulator": "Agencia Espanola de Proteccion de Datos (AEPD)",
+    "country": "ES",
+    "law_article": "GDPR Art. 33 (also Art. 32.1)",
+    "decision_date": "2021-03-15",
+    "fine": {
+      "amount": 100000,
+      "currency": "EUR",
+      "note": "Art. 33 fine; plus EUR 500,000 for Art. 32.1 (EUR 600,000 total); appeal for reversal (RR/00245/2021) dismissed"
+    },
+    "awareness_time": "16 October 2018 (notice from Banco Popular/VISA, date unredacted in the reversal decision); incident response plan activated 17 October 2018",
+    "notification_time": "28 November 2018 (in person; online attempt failed 27 November 2018); complete notification January 2019",
+    "regulator_finding": "notified 41 days after the breach became known (AEPD: extemporaneous)",
+    "outcome": "late",
+    "days_late_stated": 41,
+    "days_stated_basis": "days_after_awareness",
+    "processor_delay": false,
+    "sources": [
+      "https://www.aepd.es/documento/ps-00179-2020.pdf",
+      "https://www.aepd.es/documento/reposicion-ps-00179-2020.pdf",
+      "https://www.enforcementtracker.com/ETid-609"
+    ],
+    "quote": "esta se realizó de manera extemporánea 41 días después de que fuera conocida",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Day count is ambiguous: 16 Oct to 28 Nov is 43 days, 17 Oct to 27 Nov is 41 days, so AEPD apparently counted from PRI activation to the attempted filing. The main resolution redacts the awareness date (***FECHA.1); the reversal decision gives 16/10/2018. Allow +/-2 days tolerance."
+  },
+  {
+    "id": "boi-dpc-2022-bn-18-11-134",
+    "organisation": "Bank of Ireland Group plc",
+    "parent_case": "boi-dpc-2022",
+    "incident_ref": "BN-18-11-134",
+    "regulator": "Data Protection Commission (Ireland)",
+    "country": "IE",
+    "law_article": "GDPR Art. 33(1)",
+    "decision_date": "2022-03-14",
+    "fine": {
+      "amount": 463000,
+      "currency": "EUR",
+      "note": "total for the whole BOI decision (Arts 32, 33, 34), not per incident"
+    },
+    "awareness_time": "24 October 2018",
+    "notification_time": "9 November 2018",
+    "regulator_finding": "infringed Art. 33(1): notified 16 days after awareness",
+    "outcome": "late",
+    "days_late_stated": 16,
+    "days_stated_basis": "days_after_awareness",
+    "processor_delay": false,
+    "sources": [
+      "https://www.dataprotection.ie/sites/default/files/uploads/2022-04/Final%20Decision%20in%20Inquiry%20IN-19-9-5%20(31.03.2022).pdf",
+      "https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-bank-ireland-group-plc"
+    ],
+    "quote": "This was 16 days after BOI became aware of the breach.",
+    "confidence": "primary-confirmed",
+    "confidence_note": "BOI blamed inadequate organisational measures (RADAR recording process not followed)."
+  },
+  {
+    "id": "boi-dpc-2022-bn-19-1-25",
+    "organisation": "Bank of Ireland Group plc",
+    "parent_case": "boi-dpc-2022",
+    "incident_ref": "BN-19-1-25",
+    "regulator": "Data Protection Commission (Ireland)",
+    "country": "IE",
+    "law_article": "GDPR Art. 33(1)",
+    "decision_date": "2022-03-14",
+    "fine": {
+      "amount": 463000,
+      "currency": "EUR",
+      "note": "total for the whole BOI decision (Arts 32, 33, 34), not per incident"
+    },
+    "awareness_time": "12 December 2018 (detected)",
+    "notification_time": "4 January 2019",
+    "regulator_finding": "infringed Art. 33(1): notified 23 days after awareness",
+    "outcome": "late",
+    "days_late_stated": 23,
+    "days_stated_basis": "days_after_awareness",
+    "processor_delay": false,
+    "sources": [
+      "https://www.dataprotection.ie/sites/default/files/uploads/2022-04/Final%20Decision%20in%20Inquiry%20IN-19-9-5%20(31.03.2022).pdf",
+      "https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-bank-ireland-group-plc"
+    ],
+    "quote": "which was 23 days after the controller became aware of the breach",
+    "confidence": "primary-confirmed",
+    "confidence_note": "BOI first thought only company accounts were affected; DPC said personal data impact should have been apparent."
+  },
+  {
+    "id": "boi-dpc-2022-bn-19-4-302",
+    "organisation": "Bank of Ireland Group plc",
+    "parent_case": "boi-dpc-2022",
+    "incident_ref": "BN-19-4-302",
+    "regulator": "Data Protection Commission (Ireland)",
+    "country": "IE",
+    "law_article": "GDPR Art. 33(1)",
+    "decision_date": "2022-03-14",
+    "fine": {
+      "amount": 463000,
+      "currency": "EUR",
+      "note": "total for the whole BOI decision (Arts 32, 33, 34), not per incident"
+    },
+    "awareness_time": "20 December 2018",
+    "notification_time": "12 April 2019",
+    "regulator_finding": "infringed Art. 33(1): notified 113 days after awareness",
+    "outcome": "late",
+    "days_late_stated": 113,
+    "days_stated_basis": "days_after_awareness",
+    "processor_delay": false,
+    "sources": [
+      "https://www.dataprotection.ie/sites/default/files/uploads/2022-04/Final%20Decision%20in%20Inquiry%20IN-19-9-5%20(31.03.2022).pdf",
+      "https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-bank-ireland-group-plc"
+    ],
+    "quote": "which was 113 days after BOI became aware of the breach",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Long-delay control case."
+  },
+  {
+    "id": "boi-dpc-2022-bn-19-6-495",
+    "organisation": "Bank of Ireland Group plc",
+    "parent_case": "boi-dpc-2022",
+    "incident_ref": "BN-19-6-495",
+    "regulator": "Data Protection Commission (Ireland)",
+    "country": "IE",
+    "law_article": "GDPR Art. 33(1)",
+    "decision_date": "2022-03-14",
+    "fine": {
+      "amount": 463000,
+      "currency": "EUR",
+      "note": "total for the whole BOI decision (Arts 32, 33, 34), not per incident"
+    },
+    "awareness_time": "21 June 2019",
+    "notification_time": "27 June 2019",
+    "regulator_finding": "infringed Art. 33(1): notified 6 days after awareness",
+    "outcome": "late",
+    "days_late_stated": 6,
+    "days_stated_basis": "days_after_awareness",
+    "processor_delay": false,
+    "sources": [
+      "https://www.dataprotection.ie/sites/default/files/uploads/2022-04/Final%20Decision%20in%20Inquiry%20IN-19-9-5%20(31.03.2022).pdf",
+      "https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-bank-ireland-group-plc"
+    ],
+    "quote": "which was 6 days after BOI became aware of the breach",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Short-delay case: about 3 days past the 72 h deadline."
+  },
+  {
+    "id": "boi-dpc-2022-bn-18-12-240",
+    "organisation": "Bank of Ireland Group plc",
+    "parent_case": "boi-dpc-2022",
+    "incident_ref": "BN-18-12-240",
+    "regulator": "Data Protection Commission (Ireland)",
+    "country": "IE",
+    "law_article": "GDPR Art. 33(1)",
+    "decision_date": "2022-03-14",
+    "fine": {
+      "amount": 463000,
+      "currency": "EUR",
+      "note": "total for the whole BOI decision (Arts 32, 33, 34), not per incident"
+    },
+    "awareness_time": "12 December 2018",
+    "notification_time": "14 December 2018",
+    "regulator_finding": "NOT infringed: reported within 72 h and awareness date reasonable",
+    "outcome": "on_time",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": false,
+    "sources": [
+      "https://www.dataprotection.ie/sites/default/files/uploads/2022-04/Final%20Decision%20in%20Inquiry%20IN-19-9-5%20(31.03.2022).pdf",
+      "https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-bank-ireland-group-plc"
+    ],
+    "quote": "It reported the breach within 72 hours after becoming aware of the breach",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Negative control. Breach occurred 9 November 2018; about 2,450 data subjects."
+  },
+  {
+    "id": "boi-dpc-2022-bn-19-1-203",
+    "organisation": "Bank of Ireland Group plc",
+    "parent_case": "boi-dpc-2022",
+    "incident_ref": "BN-19-1-203",
+    "regulator": "Data Protection Commission (Ireland)",
+    "country": "IE",
+    "law_article": "GDPR Art. 33(1)",
+    "decision_date": "2022-03-14",
+    "fine": {
+      "amount": 463000,
+      "currency": "EUR",
+      "note": "total for the whole BOI decision (Arts 32, 33, 34), not per incident"
+    },
+    "awareness_time": "15 January 2019",
+    "notification_time": "18 January 2019",
+    "regulator_finding": "NOT infringed: appeared to be within 72 h",
+    "outcome": "on_time",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": false,
+    "sources": [
+      "https://www.dataprotection.ie/sites/default/files/uploads/2022-04/Final%20Decision%20in%20Inquiry%20IN-19-9-5%20(31.03.2022).pdf",
+      "https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-bank-ireland-group-plc"
+    ],
+    "quote": "BOI appeared to have reported the breach within 72 hours of becoming aware",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Negative control on the boundary: 15 to 18 January is exactly 3 calendar days and no hours are given, so the DPC said 'appeared to be within'. An engine should flag this as borderline, not confidently late."
+  },
+  {
+    "id": "boi-dpc-2022-bn-19-3-416",
+    "organisation": "Bank of Ireland Group plc",
+    "parent_case": "boi-dpc-2022",
+    "incident_ref": "BN-19-3-416",
+    "regulator": "Data Protection Commission (Ireland)",
+    "country": "IE",
+    "law_article": "GDPR Art. 33(1)",
+    "decision_date": "2022-03-14",
+    "fine": {
+      "amount": 463000,
+      "currency": "EUR",
+      "note": "total for the whole BOI decision (Arts 32, 33, 34), not per incident"
+    },
+    "awareness_time": "22 March 2019 (BOI's stated awareness; DPC held BOI ought to have been aware earlier)",
+    "notification_time": "25 March 2019",
+    "regulator_finding": "infringed Art. 33(1) despite notifying within 72 h of stated awareness: breach undetected for 301 days, so constructive awareness was much earlier",
+    "outcome": "late",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": false,
+    "sources": [
+      "https://www.dataprotection.ie/sites/default/files/uploads/2022-04/Final%20Decision%20in%20Inquiry%20IN-19-9-5%20(31.03.2022).pdf",
+      "https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-bank-ireland-group-plc"
+    ],
+    "quote": "A period of 301 days is an inordinate period of time to discover",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Trap case: a deadline engine fed the stated awareness date says on time, but the regulator found a breach of Art. 33(1). The DPC did not fix a constructive awareness date. Same pattern for BN-19-4-130 and BN-19-4-152 in the same decision."
+  },
+  {
+    "id": "meta-tokens-dpc-2024",
+    "organisation": "Meta Platforms Ireland Limited (then Facebook Ireland Ltd)",
+    "regulator": "Data Protection Commission (Ireland)",
+    "country": "IE",
+    "law_article": "GDPR Art. 33(1) (no infringement); infringements found of Art. 33(3), 33(5), 25(1), 25(2)",
+    "decision_date": "2024-12-12",
+    "fine": {
+      "amount": 251000000,
+      "currency": "EUR",
+      "note": "total of two decisions; Art. 33(3) EUR 8m and Art. 33(5) EUR 3m in IN-18-10-1; timing itself not fined"
+    },
+    "awareness_time": "processor Meta (Facebook Inc.) determined the breach after 20:00 IST on 25 September 2018; MPIL (controller) told on the IRP call at about 18:00 IST on 26 September 2018 (IST = UTC+1)",
+    "notification_time": "05:07 IST on 28 September 2018",
+    "regulator_finding": "NOT late: notified about 57 h after Meta's discovery and about 35 h after MPIL was told; Art. 33(1) timing met (but notification content and documentation deficient)",
+    "outcome": "on_time",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": false,
+    "sources": [
+      "https://www.dataprotection.ie/sites/default/files/uploads/241212_IN-18-10-1_Redacted.pdf",
+      "https://www.dataprotection.ie/en/dpc-guidance/decisions/inquiries-meta-platforms-ireland-limited-token-breach",
+      "https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-meta-eu251-million"
+    ],
+    "quote": "the DPC finds that MPIL has met its ‘without undue delay’ obligations",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Negative control with exact times and timezone. The decision PDF is a scan; text was read by OCR (pages 19 to 21), so the quote may have minor OCR differences. The breach window was 14 to 28 September 2018. The 251m headline fine is not for lateness."
+  },
+  {
+    "id": "toyotabank-uodo-2024",
+    "organisation": "Toyota Bank Polska S.A. (name redacted in the decision as '(...) Polska S.A.')",
+    "regulator": "Prezes Urzedu Ochrony Danych Osobowych (UODO, Poland)",
+    "country": "PL",
+    "law_article": "GDPR Art. 33(1)",
+    "decision_date": "2024-03-12",
+    "fine": {
+      "amount": 78575.4,
+      "currency": "PLN",
+      "note": "decision DKN.5131.28.2023; upheld by the Warsaw administrative court (WSA) per UODO"
+    },
+    "awareness_time": "31 March 2021 (date of discovery stated by the bank in its notification form)",
+    "notification_time": "7 September 2022",
+    "regulator_finding": "notified almost 1.5 years after discovery, only after UODO asked about a complaint",
+    "outcome": "late",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": false,
+    "sources": [
+      "https://orzeczenia.uodo.gov.pl/document/urn:ndoc:gov:pl:uodo:2023:dkn_5131_28/content",
+      "https://www.prawo.pl/prawo/kara-dla-banku-od-uodo-przesylka-z-danymi-klientow-lezala-na-ulicy,526270.html"
+    ],
+    "quote": "zgłoszenia zaś dokonał dopiero 7 września 2022 r.",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Bank name is redacted in the published decision; identification as Toyota Bank comes from press coverage (amount and facts match). Cause: misaddressed loan contract with PESEL number; the bank rated the risk low and did not notify."
+  },
+  {
+    "id": "millennium-uodo-2021",
+    "organisation": "Bank Millennium S.A. (name redacted in the published text)",
+    "regulator": "Prezes Urzedu Ochrony Danych Osobowych (UODO, Poland)",
+    "country": "PL",
+    "law_article": "GDPR Art. 33(1), 34(1)",
+    "decision_date": "2021-10-14",
+    "fine": {
+      "amount": 363832,
+      "currency": "PLN",
+      "note": "about EUR 80,000; upheld by WSA Warsaw (2022) and the Supreme Administrative Court (III OSK 2416/22)"
+    },
+    "awareness_time": null,
+    "notification_time": "not notified",
+    "regulator_finding": "failed to notify: bank rated a lost courier parcel (names, PESEL, account numbers) as medium risk and never notified UODO",
+    "outcome": "not_notified",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": false,
+    "sources": [
+      "https://orzeczenia.uodo.gov.pl/document/urn:ndoc:gov:pl:uodo:2021:dkn_5131_16/content",
+      "https://bip.uodo.gov.pl/en/553/2094",
+      "https://edpb.europa.eu/news/national-news/2021/polish-dpa-bank-millennium-fined-failure-notify-breach-and-data-subjects_sl"
+    ],
+    "quote": "Bank nie zgłosił ww. naruszenia do Prezesa Urzędu Ochrony Danych Osobowych",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Awareness date not published: the decision redacts day numbers. Courier reported the parcel as lost in April 2019 and ended the search in May 2019. The courier was not treated as the controller's processor; the court held the bank remained controller."
+  },
+  {
+    "id": "aslroma3-garante-2024",
+    "organisation": "Azienda Sanitaria Locale Roma 3",
+    "regulator": "Garante per la protezione dei dati personali (Italy)",
+    "country": "IT",
+    "law_article": "GDPR Art. 33(1), 33(5)",
+    "decision_date": "2024-03-21",
+    "fine": {
+      "amount": 10000,
+      "currency": "EUR",
+      "note": "docweb 10002533"
+    },
+    "awareness_time": null,
+    "notification_time": "not notified",
+    "regulator_finding": "failed to notify a ransomware breach at its processor LAZIOcrea and failed to document it",
+    "outcome": "not_notified",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": true,
+    "sources": [
+      "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10002533"
+    ],
+    "quote": "quest’ultima non ha provveduto a notificare la violazione dei dati personali all’Autorità",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Controller's awareness date redacted ('XX'). Processor LAZIOcrea became aware at about 05:00 on 1 August 2021; attack began 31 July 2021 15:05. Garante noted the ASL was informed late and only partially by the processor (mitigating factor). Many dates in the decision are redacted."
+  },
+  {
+    "id": "dpplaw-ico-2025",
+    "organisation": "DPP Law Ltd",
+    "regulator": "Information Commissioner's Office (UK)",
+    "country": "GB",
+    "law_article": "UK GDPR Art. 33(1) (also Art. 5(1)(f), 32(1), 32(2))",
+    "decision_date": "2025-04-14",
+    "fine": {
+      "amount": 60000,
+      "currency": "GBP",
+      "note": "total penalty; late notification treated as aggravating"
+    },
+    "awareness_time": "4 June 2022 (email server stopped at approximately 11:30; ICO: 72 hours ran from becoming aware on 4 June 2022)",
+    "notification_time": "17 July 2022",
+    "regulator_finding": "notified 43 days after the cyber incident; infringement ran from 7 June 2022 to 17 July 2022",
+    "outcome": "late",
+    "days_late_stated": 43,
+    "days_stated_basis": "days_after_awareness",
+    "processor_delay": false,
+    "sources": [
+      "https://ico.org.uk/media2/pr4bg5hq/dpp-law-ltd-monetary-penalty-notice.pdf",
+      "https://ico.org.uk/action-weve-taken/enforcement/2025/04/dpp-law-ltd/"
+    ],
+    "quote": "DPP did not notify the Commissioner until 43 days after the Cyber Incident",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Loss of availability (ransomware) counted as a notifiable breach; DPP only notified after the National Crime Agency told it on 15 July 2022 that data was on the dark web. Good test: ICO states the deadline date (7 June 2022) explicitly."
+  },
+  {
+    "id": "birthlink-ico-2025",
+    "organisation": "Birthlink",
+    "regulator": "Information Commissioner's Office (UK)",
+    "country": "GB",
+    "law_article": "UK GDPR Art. 33(1) (also Art. 5(1)(f), 5(2), 32(1)-(2))",
+    "decision_date": "2025-06-24",
+    "fine": {
+      "amount": 18000,
+      "currency": "GBP",
+      "note": "total penalty (reduced from GBP 45,000 proposed)"
+    },
+    "awareness_time": "15 April 2021 (date the records were destroyed; ICO counts 72 h from this 'Relevant Processing')",
+    "notification_time": "8 September 2023",
+    "regulator_finding": "notified two years and five months late; infringement ran 18 April 2021 to 8 September 2023",
+    "outcome": "late",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": false,
+    "sources": [
+      "https://ico.org.uk/media2/bvljtpy2/birthlink-mpn.pdf"
+    ],
+    "quote": "A delay of two years and five months represents a marked departure",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Self-inflicted breach (controller destroyed about 4,800 adoption-linked records), so awareness equals the day of the act. Notified only after a Care Inspectorate report dated 5 September 2023."
+  },
+  {
+    "id": "carnival-nydfs-2022",
+    "organisation": "Carnival Corporation and subsidiaries (Carnival, Princess, Holland America, Seabourn)",
+    "regulator": "New York State Department of Financial Services (NYDFS)",
+    "country": "US-NY",
+    "law_article": "23 NYCRR 500.17(a) (72 h from determination of a cybersecurity event)",
+    "decision_date": "2022-06-23",
+    "fine": {
+      "amount": 5000000,
+      "currency": "USD",
+      "note": "covers several violations (MFA, training, certifications, late notice)"
+    },
+    "awareness_time": "22 May 2019 (became aware of suspicious email activity via a service desk ticket)",
+    "notification_time": "20 April 2020",
+    "regulator_finding": "late: aware May 2019 but did not notify DFS until April 2020 because the DFS notice step was missing from the incident response plan",
+    "outcome": "late",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": false,
+    "sources": [
+      "https://www.dfs.ny.gov/system/files/documents/2022/06/ea20220623_carnival_co.pdf",
+      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202206241"
+    ],
+    "quote": "Though the Carnival Companies became aware of the First Cyber Event in May 2019",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Not personal-data-breach law in the GDPR sense: NYDFS cybersecurity rule, 72 h from determination that a reportable event occurred. Order signed 22 and 23 June 2022; press release 24 June 2022."
+  },
+  {
+    "id": "presence-hhs-2017",
+    "organisation": "Presence Health (Presence St. Joseph Medical Center)",
+    "regulator": "US HHS Office for Civil Rights",
+    "country": "US",
+    "law_article": "HIPAA Breach Notification Rule, 45 C.F.R. 164.408 (notice to HHS within 60 calendar days of discovery for breaches of 500 or more)",
+    "decision_date": "2017-01-09",
+    "fine": {
+      "amount": 475000,
+      "currency": "USD",
+      "note": "resolution agreement (settlement), announced 9 January 2017"
+    },
+    "awareness_time": "22 October 2013 (date of discovery)",
+    "notification_time": "31 January 2014",
+    "regulator_finding": "notified HHS 101 calendar days after discovery, past the 60-day limit (about 41 days late); first HIPAA enforcement action for untimely breach notice",
+    "outcome": "late",
+    "days_late_stated": 101,
+    "days_stated_basis": "days_after_awareness",
+    "processor_delay": false,
+    "sources": [
+      "https://web.archive.org/web/2017id_/https://www.hhs.gov/sites/default/files/presence-ra-cap.pdf",
+      "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/presence/index.html"
+    ],
+    "quote": "did not notify HHS until January 31, 2014, which was 101 calendar days",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Some secondary sources say 104 days to OCR; the resolution agreement says 101 for HHS (individuals 101, media 106). 60-day regime, not 72 h: useful only if the engine supports configurable windows. Settlement, not an adjudicated finding."
+  },
+  {
+    "id": "carrefour-cnil-2020",
+    "organisation": "Carrefour France",
+    "regulator": "CNIL (France)",
+    "country": "FR",
+    "law_article": "GDPR Art. 33",
+    "decision_date": "2020-11-18",
+    "fine": {
+      "amount": 2250000,
+      "currency": "EUR",
+      "note": "total for many infringements (Arts 5, 12, 13, 15, 17, 21, 32, 33); not split by article. Deliberation SAN-2020-008"
+    },
+    "awareness_time": "1 July 2019 (credential-stuffing attack identified and logged internally; text reads '1  juillet 2019', likely 1er)",
+    "notification_time": "19 July 2020 (only after the sanction procedure began; not notified at the time)",
+    "regulator_finding": "failed to notify: breach (275 accounts accessed, 4,000 successful logins) was not notified; company argued low risk, CNIL rejected this",
+    "outcome": "not_notified",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": false,
+    "sources": [
+      "https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000042563756",
+      "https://www.dalloz-actualite.fr/document/cnil-18-nov-2020-delib-n-san-2020-008",
+      "https://www.enforcementtracker.com/ETid-457"
+    ],
+    "quote": "Cette violation n’a pas été notifiée à la CNIL.",
+    "confidence": "primary-confirmed",
+    "confidence_note": "Full deliberation text read via the Dalloz reproduction (Legifrance blocked automated access). CNIL frames it as non-notification, though a late notification was eventually filed on 19 July 2020, about one year after awareness."
+  },
+  {
+    "id": "mistertango-vdai-2019",
+    "organisation": "UAB MisterTango (later Secure Nordic Payments)",
+    "regulator": "State Data Protection Inspectorate (VDAI, Lithuania)",
+    "country": "LT",
+    "law_article": "GDPR Art. 33 (also Arts 5, 32)",
+    "decision_date": "2019-05-16",
+    "fine": {
+      "amount": 61500,
+      "currency": "EUR",
+      "note": "upheld by the Supreme Administrative Court of Lithuania"
+    },
+    "awareness_time": null,
+    "notification_time": "not notified",
+    "regulator_finding": "failed to notify the Inspectorate of a breach (payment list and over 9,000 screenshots publicly visible for more than 2 days, reportedly 9 to 10 July 2018)",
+    "outcome": "not_notified",
+    "days_late_stated": null,
+    "days_stated_basis": null,
+    "processor_delay": false,
+    "sources": [
+      "https://vdai.lrv.lt/en/news/first-significant-fine-was-imposed-for-the-breaches-of-the-general-data-protection-regulation-in-lithuania",
+      "https://www.scl.org/10554-first-significant-gdpr-fine-imposed-by-lithuanian-dpa/",
+      "https://www.enforcementtracker.com/ETid-40"
+    ],
+    "quote": "As MisterTango UAB had failed to notify the Inspectorate of the breach",
+    "confidence": "secondary-only",
+    "confidence_note": "VDAI and EDPB pages blocked automated access; quote is from SCL relaying the EDPB/VDAI release. Incident dates (9 to 10 July 2018) and decision date come from secondary sources (enforcementtracker, PwC); awareness date not published."
+  }
+]

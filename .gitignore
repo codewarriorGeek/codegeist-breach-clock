@@ -15,3 +15,6 @@ build-session/*.wav
 build-session/slides/
 build-session/transcript.txt
 build-session/chat-log.txt
+
+# Forge Remote Agents webinar capture (Atlassian material, other people's messages)
+remote-agents-session/

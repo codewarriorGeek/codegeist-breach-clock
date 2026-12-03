@@ -1,0 +1,38 @@
+{
+  "about": "Pre-registered inputs and expected verdicts for the real-cases validation. Written on 2026-12-04 from research/real-cases.json (regulator decisions), and committed BEFORE any runner exists, so the git history shows the order. Expected verdicts are the regulator's findings, not what we think the engine will say. Do not edit an input or an expectation to make a run pass: a mismatch is reported as a miss in CLAIMS.md.",
+  "scoring": {
+    "inputs": "awareUtc is the awareness time the REGULATOR used (constructive awareness where the regulator said so). A date-only time is written as the date with precision 'day'.",
+    "law": "The engine must put the right law in scope from the country alone (market and controller in that country): eu-gdpr for EU member states, uk-gdpr for the UK, with a fixed 72-hour regulator clock.",
+    "verdict_timed": "With hour precision: notified <= deadline is on_time, otherwise late. With day precision: notified day before the deadline day is on_time, after it is late, the same day is borderline.",
+    "borderline": "A borderline verdict scores as correct only when the regulator itself was uncertain (finding says 'appeared to be within' or similar: field regulatorUncertain true). Otherwise it is a miss.",
+    "not_notified": "Never-notified cases are reported separately: any running clock flags them, so they are not counted in the timed N of N.",
+    "out_of_scope": "Cases under regimes the engine has no pack for (pre-GDPR Dutch law, NYDFS, HIPAA) are listed but not scored."
+  },
+  "cases": [
+    { "id": "twitter-dpc-2020", "country": "IE", "law": "eu-gdpr", "awareUtc": "2019-01-03", "precision": "day", "notified": "2019-01-08", "expect": "late",
+      "alt": { "label": "controller's own awareness date (7 Jan)", "awareUtc": "2019-01-07", "note": "regulator used constructive awareness; with the controller's date any clock says on time" } },
+    { "id": "booking-ap-2020", "country": "NL", "law": "eu-gdpr", "awareUtc": "2019-01-13T09:18:00Z", "precision": "hour", "notified": "2019-02-07", "expect": "late" },
+    { "id": "aireuropa-aepd-2021", "country": "ES", "law": "eu-gdpr", "awareUtc": "2018-10-16", "precision": "day", "notified": "2018-11-28", "expect": "late" },
+    { "id": "boi-dpc-2022-bn-18-11-134", "country": "IE", "law": "eu-gdpr", "awareUtc": "2018-10-24", "precision": "day", "notified": "2018-11-09", "expect": "late" },
+    { "id": "boi-dpc-2022-bn-19-1-25", "country": "IE", "law": "eu-gdpr", "awareUtc": "2018-12-12", "precision": "day", "notified": "2019-01-04", "expect": "late" },
+    { "id": "boi-dpc-2022-bn-19-4-302", "country": "IE", "law": "eu-gdpr", "awareUtc": "2018-12-20", "precision": "day", "notified": "2019-04-12", "expect": "late" },
+    { "id": "boi-dpc-2022-bn-19-6-495", "country": "IE", "law": "eu-gdpr", "awareUtc": "2019-06-21", "precision": "day", "notified": "2019-06-27", "expect": "late" },
+    { "id": "boi-dpc-2022-bn-18-12-240", "country": "IE", "law": "eu-gdpr", "awareUtc": "2018-12-12", "precision": "day", "notified": "2018-12-14", "expect": "on_time" },
+    { "id": "boi-dpc-2022-bn-19-1-203", "country": "IE", "law": "eu-gdpr", "awareUtc": "2019-01-15", "precision": "day", "notified": "2019-01-18", "expect": "on_time", "regulatorUncertain": true },
+    { "id": "boi-dpc-2022-bn-19-3-416", "country": "IE", "law": "eu-gdpr", "awareUtc": "2019-03-22", "precision": "day", "notified": "2019-03-25", "expect": "late",
+      "note": "regulator found late because the breach should have been detected earlier (301 days); the decision states no earlier awareness date, so the stated date is used" },
+    { "id": "meta-tokens-dpc-2024", "country": "IE", "law": "eu-gdpr", "awareUtc": "2018-09-25T19:00:00Z", "precision": "hour", "notified": "2018-09-28T04:07:00Z", "expect": "on_time" },
+    { "id": "toyotabank-uodo-2024", "country": "PL", "law": "eu-gdpr", "awareUtc": "2021-03-31", "precision": "day", "notified": "2022-09-07", "expect": "late" },
+    { "id": "dpplaw-ico-2025", "country": "GB", "law": "uk-gdpr", "awareUtc": "2022-06-04T10:30:00Z", "precision": "hour", "notified": "2022-07-17", "expect": "late" },
+    { "id": "birthlink-ico-2025", "country": "GB", "law": "uk-gdpr", "awareUtc": "2021-04-15", "precision": "day", "notified": "2023-09-08", "expect": "late" },
+
+    { "id": "millennium-uodo-2021", "country": "PL", "law": "eu-gdpr", "awareUtc": null, "notified": null, "expect": "not_notified" },
+    { "id": "aslroma3-garante-2024", "country": "IT", "law": "eu-gdpr", "awareUtc": null, "notified": null, "expect": "not_notified" },
+    { "id": "carrefour-cnil-2020", "country": "FR", "law": "eu-gdpr", "awareUtc": "2019-07-01", "precision": "day", "notified": null, "expect": "not_notified" },
+    { "id": "mistertango-vdai-2019", "country": "LT", "law": "eu-gdpr", "awareUtc": null, "notified": null, "expect": "not_notified" },
+
+    { "id": "uber-ap-2018", "outOfScope": "pre-GDPR Dutch Wbp" },
+    { "id": "carnival-nydfs-2022", "outOfScope": "NYDFS 23 NYCRR 500.17 (no New York pack)" },
+    { "id": "presence-hhs-2017", "outOfScope": "HIPAA 60-day rule (no HIPAA pack)" }
+  ]
+}
