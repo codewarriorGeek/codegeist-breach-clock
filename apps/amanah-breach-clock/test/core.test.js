@@ -198,3 +198,16 @@ describe("facts the Rovo agent may repeat", () => {
     expect(boardText([])).toMatch(/No open breach clocks/);
   });
 });
+
+describe("judge mode demo incidents", () => {
+  it("shows every clock state at once", async () => {
+    const { DEMO_INCIDENTS, demoIncidentRecord } = await import("../src/core.js");
+    const now = new Date("2026-12-10T12:00:00Z");
+    const states = DEMO_INCIDENTS.map((d) => {
+      const v = assessIncident(demo, demoIncidentRecord(d, now), now);
+      const fixed = v.clocks.filter((c) => c.deadlineUtc);
+      return fixed.length ? fixed[0].state : (v.clocks.length ? "open-ended" : "no-clock");
+    });
+    expect(states).toEqual(["due-24h", "due-6h", "overdue", "running", "no-clock"]);
+  });
+});

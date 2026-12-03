@@ -19,6 +19,8 @@ function App() {
   const [draft, setDraft] = useState(EMPTY_SYSTEM);
   const [message, setMessage] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [projects, setProjects] = useState(null);
+  const [demoProject, setDemoProject] = useState(null);
 
   useEffect(() => {
     invoke("getSettings").then((d) => { setData(d); setSettings(d.settings); })
@@ -68,6 +70,24 @@ function App() {
 
   const controllerOptions = data.countries.map((c) => ({ label: c.name, value: c.code }));
 
+  const loadProjects = async () => {
+    try { setProjects(await invoke("listProjects")); } catch (e) { setMessage({ appearance: "error", text: e.message }); }
+  };
+
+  const createDemo = async () => {
+    setBusy(true);
+    setMessage(null);
+    try {
+      const res = await invoke("createDemoIncidents", { projectKey: demoProject?.value });
+      setSettings(res.settings);
+      setMessage({ appearance: "success", text: `Created ${res.created.join(", ")}. Open any of them: the Breach Clock sidebar shows its clocks. Every clock state is covered: due in 24 hours, due in 6 hours, overdue, waiting for confirmation, and no personal data.` });
+    } catch (e) {
+      setMessage({ appearance: "error", text: e.message });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <Stack space="space.300">
       <Heading size="large">Amanah Breach Clock settings</Heading>
@@ -88,6 +108,23 @@ function App() {
             Load demo scenario</Button>
         </ButtonGroup>
       </Box>
+
+      <SectionMessage appearance="discovery" title="Judge mode: try it in one minute">
+        <Stack space="space.100">
+          <Text>Creates five fictional incidents in a project you choose, with clocks already running in every state, and loads the demo company (a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany).</Text>
+          {projects === null ? (
+            <Box><Button onClick={loadProjects}>Choose a project</Button></Box>
+          ) : (
+            <Inline space="space.100" alignBlock="end">
+              <Select inputId="demoProject" placeholder="Project"
+                options={projects.map((p) => ({ label: `${p.name} (${p.key})`, value: p.key }))}
+                value={demoProject} onChange={setDemoProject} />
+              <Button appearance="primary" isDisabled={busy || !demoProject} onClick={createDemo}>
+                Create demo incidents</Button>
+            </Inline>
+          )}
+        </Stack>
+      </SectionMessage>
 
       <Stack space="space.100">
         <Heading size="small">Markets (where your data subjects are)</Heading>

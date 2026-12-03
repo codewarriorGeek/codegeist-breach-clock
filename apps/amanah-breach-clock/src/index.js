@@ -14,7 +14,7 @@ import Resolver from "@forge/resolver";
 import api, { route } from "@forge/api";
 import { WhereConditions, kvs } from "@forge/kvs";
 import {
-  COUNTRIES, DEFAULT_SETTINGS, DEMO_SETTINGS, assessIncident, autoIncident, hasIncidentLabel,
+  COUNTRIES, DEFAULT_SETTINGS, DEMO_INCIDENTS, DEMO_SETTINGS, assessIncident, demoIncidentRecord, autoIncident, hasIncidentLabel,
   normaliseSettings, remindersDue, startCommentText, utcToZoned, zonedToUtc,
 } from "./core.js";
 import { createNoticeDraft } from "./service.js";
@@ -140,6 +140,54 @@ resolver.define("resetIncident", async ({ context }) => {
   await requireEditPermission(issue.key);
   await kvs.delete(`incident:${issue.id}`);
   return { incident: null, view: null };
+});
+
+/** Projects the admin can pick for demo incidents (as the user, so only ones they can see). */
+resolver.define("listProjects", async ({ context }) => {
+  requireAdminModule(context);
+  const res = await api.asUser().requestJira(route`/rest/api/3/project/search?maxResults=50&orderBy=name`,
+    { headers: { Accept: "application/json" } });
+  if (!res.ok) throw new Error(`Could not list projects (${res.status})`);
+  return (await res.json()).values.map((p) => ({ key: p.key, name: p.name }));
+});
+
+/**
+ * Judge mode: load the demo settings, then create the five demo incidents in a project the
+ * admin picks, with clocks already running in every state. Issues are created as the admin.
+ */
+resolver.define("createDemoIncidents", async ({ payload, context }) => {
+  requireAdminModule(context);
+  const projectKey = String(payload.projectKey || "").trim();
+  if (!projectKey) throw new Error("Pick a project for the demo incidents");
+  const settings = normaliseSettings({ ...DEMO_SETTINGS, ...(await kvs.get("settings") || {}),
+    markets: DEMO_SETTINGS.markets, controllerCountry: DEMO_SETTINGS.controllerCountry,
+    systems: DEMO_SETTINGS.systems });
+  await kvs.set("settings", settings);
+  const meta = await api.asUser().requestJira(route`/rest/api/3/issue/createmeta/${projectKey}/issuetypes`,
+    { headers: { Accept: "application/json" } });
+  if (!meta.ok) throw new Error(`Cannot create issues in ${projectKey} (${meta.status})`);
+  const types = (await meta.json()).issueTypes || [];
+  const type = types.find((t) => !t.subtask && /incident/i.test(t.name))
+    || types.find((t) => !t.subtask && /task/i.test(t.name)) || types.find((t) => !t.subtask);
+  if (!type) throw new Error(`No usable issue type in ${projectKey}`);
+  const created = [];
+  const now = new Date();
+  for (const d of DEMO_INCIDENTS) {
+    const res = await api.asUser().requestJira(route`/rest/api/3/issue`, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: {
+        project: { key: projectKey }, issuetype: { id: type.id }, summary: d.summary,
+        labels: d.personalData ? [settings.incidentLabel, "breach-clock-demo"] : ["breach-clock-demo"],
+        description: { type: "doc", version: 1, content: [{ type: "paragraph", content: [{ type: "text", text: d.description }] }] },
+      } }),
+    });
+    if (!res.ok) throw new Error(`Creating a demo issue failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
+    const issue = await res.json();
+    await kvs.set(`incident:${issue.id}`, demoIncidentRecord(d, now));
+    created.push(issue.key);
+  }
+  return { settings, created };
 });
 
 resolver.define("draftNotice", async ({ payload, context }) => {
