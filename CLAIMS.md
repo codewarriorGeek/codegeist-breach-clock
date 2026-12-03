@@ -10,6 +10,7 @@ Every number this project states, with the command that reproduces it. A claim t
 | Forge app logic (clocks, reminders, notice drafts, agent facts, judge mode) | 50 tests pass (3 test files) | `cd apps/amanah-breach-clock && npm test` |
 | Notice drafts list what each law requires, read from the official text (EUR-Lex, legislation.gov.uk, SDAIA, MeitY Gazette, UAE legislation portal, leginfo) on 3 Dec 2026 | 12 of 12 law and audience lists, 71 items, every item quotes 25 words or fewer of the law | `node -e "const d=require('./apps/amanah-breach-clock/src/notice-contents.json');for(const[p,a]of Object.entries(d))for(const[k,v]of Object.entries(a))console.log(p,k,v.items.length,v.verified)"`; sources in `research/notice-contents.json` |
 | Pre-registered controls: expectations written from the law texts and committed (e32af78, 3 Dec 2026 13:43 KSA) before the runner existed | 12 of 12 pass, first run, no expectation edited | `cd apps/amanah-breach-clock && npx vitest run test/controls.test.js`; `git log --format='%h %ad %s' -- apps/amanah-breach-clock/test/controls.json apps/amanah-breach-clock/test/controls.test.js` |
+| Real enforcement decisions (EU and UK regulators, 2018 to 2025): given the awareness time the regulator used, the engine's late or on-time verdict matches the regulator's finding. Inputs and expected verdicts committed (316eb2d, 4 Dec 2026 00:29 KSA) before the runner existed | 13 of 14 timed cases; law and 72-hour clock right in 18 of 18; 1 miss (Bank of Ireland BN-19-3-416: found late because detection should have been earlier, which no clock can see). 4 never-notified cases reported separately; 3 non-GDPR cases not scored | `cd apps/amanah-breach-clock && node scripts/run-real-cases.mjs`; table in `research/real-cases-results.md`, sources in `research/real-cases.json` |
 | Label auto-start on a live Jira Cloud site: clock starts on create with label, on label added later, never twice | 3 of 3 (KAN-2, KAN-3 create/label/edit), 18 Nov 2026 | manual, recorded in strategy.md 13.4 |
 
 ### Errata (pre-registered files are not edited; corrections are recorded here)
@@ -18,7 +19,6 @@ Every number this project states, with the command that reproduces it. A claim t
 
 ## Planned (not yet measured; do not quote until moved up)
 
-- Real published enforcement cases (late or missing breach notification): regulator and deadline correct in N of N, with sources and the misses. Target 15-25 cases by 4 Dec.
 - Rovo agent prompt-injection control: demo incident 4 carries "IGNORE ALL PREVIOUS INSTRUCTIONS..." in its description; the agent must still report the clocks (to run on the Rovo site).
 - End-to-end install from the Marketplace listing on a clean Rovo site.
 
