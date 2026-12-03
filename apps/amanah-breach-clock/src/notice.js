@@ -37,14 +37,34 @@ export function escapeXml(text) {
     .replace(/"/g, "&quot;");
 }
 
-/** Which known fact, if any, answers a required item. Matched on the item key. */
+/** Items that ask why a notice is late. Only required once the deadline has passed. */
+const DELAY_KEYS = new Set(["reasons_for_delay", "delay_justification"]);
+
+/**
+ * What the app knows for a required item, by exact item key (see src/notice-contents.json).
+ * { value, full }: full means the fact answers the item; otherwise it is shown as
+ * "Known so far" and the item keeps its [To complete] marker. The Data Map says what a
+ * system holds, not what was taken, so data categories are never a full answer.
+ */
 function prefill(item, facts) {
-  const k = item.key.toLowerCase();
-  if (/categor|type_of_data|kinds?_of/.test(k) && facts.categories) return facts.categories;
-  if (/contact|dpo|officer/.test(k) && facts.contact) return facts.contact;
-  if (/(time|date|discover|aware)/.test(k) && !/measure|consequen/.test(k)) return facts.awareLine;
-  if (/system|source|location/.test(k) && facts.systemsLine) return facts.systemsLine;
-  return null;
+  const known = (value, full = false) => (value ? { value, full } : null);
+  switch (item.key) {
+    case "awareness_time": return known(facts.awareLine, true);
+    case "contact_point":
+    case "contact_person":
+    case "dpo_details": return known(facts.contact, true);
+    case "business_name_and_contact": return known(facts.contact);
+    case "records_categories_and_count":
+    case "data_categories_and_types":
+    case "personal_info_types":
+      return known(facts.categories && `From the Data Map: ${facts.categories}. Confirm which were affected.`);
+    case "breach_timing_and_location":
+      return known(facts.systemsLine && `Became aware ${facts.awareLine}. Systems: ${facts.systemsLine}.`);
+    case "individuals_notified_statement":
+    case "individual_intimation_report":
+      return known(facts.individualsNotified);
+    default: return null;
+  }
 }
 
 function bilingual(en, arKey, ar) {
@@ -72,6 +92,11 @@ export function buildNotice({ view, clock, contents, settings, incident, issue, 
     systemsLine: systems.map((s) => `${s.name} (${s.region}, ${s.country})`).join("; "),
     categories: categories || null,
     contact: settings.dpoContact || null,
+    individualsNotified: (() => {
+      const d = (incident.done || {})[`${clock.packId}:individuals`];
+      return d ? `Marked notified in Breach Clock on ${d.at.replace("T", " ").slice(0, 16)} UTC.`
+        : "Not marked notified in Breach Clock yet.";
+    })(),
   };
   const overdue = clock.state === "overdue"
     || (clock.deadlineUtc && new Date(clock.deadlineUtc) < now);
@@ -106,15 +131,31 @@ export function buildNotice({ view, clock, contents, settings, incident, issue, 
   if (!contents.verified) {
     parts.push(`<p><em>The item list for this notice is not verified against the official text yet. Check it before relying on it.</em></p>`);
   }
+  if (law.caveats && law.caveats.length) {
+    parts.push(`<ac:structured-macro ac:name="info"><ac:rich-text-body>${
+      law.caveats.map((c) => `<p>${escapeXml(c)}</p>`).join("")}</ac:rich-text-body></ac:structured-macro>`);
+  }
+  const marker = `<strong>${ar ? `${TO_COMPLETE} ${AR.complete}` : TO_COMPLETE}</strong>`;
+  let hasDelayItem = false;
   for (const item of contents.items || []) {
-    const value = prefill(item, facts);
     const heading = ar && item.label_ar
       ? `${escapeXml(item.label)} / <span dir="rtl">${escapeXml(item.label_ar)}</span>`
       : escapeXml(item.label);
-    parts.push(`<h3>${heading}</h3><p><em>Law: ${escapeXml(item.law_text)}</em></p><p>${
-      value ? escapeXml(value) : `<strong>${ar ? `${TO_COMPLETE} ${AR.complete}` : TO_COMPLETE}</strong>`}</p>`);
+    let answer;
+    if (DELAY_KEYS.has(item.key)) {
+      hasDelayItem = true;
+      answer = overdue
+        ? `${marker} This notice is after the ${clock.hours}-hour deadline. Explain why.`
+        : `Not needed if this notice is filed by the deadline${clock.deadlineLocal ? ` (${escapeXml(clock.deadlineLocal)})` : ""}.`;
+    } else {
+      const known = prefill(item, facts);
+      answer = !known ? marker
+        : known.full ? escapeXml(known.value)
+          : `Known so far: ${escapeXml(known.value)} ${marker}`;
+    }
+    parts.push(`<h3>${heading}</h3><p><em>Law: ${escapeXml(item.law_text)}</em></p><p>${answer}</p>`);
   }
-  if (overdue && clock.audience === "regulator") {
+  if (overdue && clock.audience === "regulator" && !hasDelayItem) {
     parts.push(`<h3>${bilingual("Reasons for the delay", "delay", ar)}</h3><p><strong>${TO_COMPLETE}</strong> This notice is after the ${clock.hours}-hour deadline. Explain why.</p>`);
   }
   if (contents.notes) parts.push(`<p><em>${escapeXml(contents.notes)}</em></p>`);

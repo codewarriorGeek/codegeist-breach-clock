@@ -1,1 +1,481 @@
-{}
+{
+ "eu-gdpr": {
+  "regulator": {
+   "article": "GDPR Art. 33(3) (with Art. 33(1) for the delay reasons; Art. 33(4) phasing)",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "verified": true,
+   "items": [
+    {
+     "key": "nature_of_breach",
+     "label": "Nature of the breach",
+     "law_text": "describe the nature of the personal data breach"
+    },
+    {
+     "key": "data_subjects_categories_and_count",
+     "label": "Categories and approx. number of people affected",
+     "law_text": "where possible, the categories and approximate number of data subjects concerned"
+    },
+    {
+     "key": "records_categories_and_count",
+     "label": "Categories and approx. number of records",
+     "law_text": "the categories and approximate number of personal data records concerned"
+    },
+    {
+     "key": "contact_point",
+     "label": "DPO or other contact point",
+     "law_text": "communicate the name and contact details of the data protection officer or other contact point where more information can be obtained"
+    },
+    {
+     "key": "likely_consequences",
+     "label": "Likely consequences",
+     "law_text": "describe the likely consequences of the personal data breach"
+    },
+    {
+     "key": "measures_taken_or_proposed",
+     "label": "Measures taken or proposed, incl. mitigation",
+     "law_text": "measures taken or proposed to be taken by the controller to address the personal data breach, including... measures to mitigate its possible adverse effects"
+    },
+    {
+     "key": "reasons_for_delay",
+     "label": "Reasons for delay (only if later than 72 hours)",
+     "law_text": "Where the notification to the supervisory authority is not made within 72 hours, it shall be accompanied by reasons for the delay."
+    }
+   ],
+   "notes": "Read in the EUR-Lex text on 2026-12-03 (the CELEX link serves the original OJ L 119 text; Arts 33 and 34 have not been amended). Art. 33(3) says the notification 'shall at least' contain items (a) to (d); item (a) is split here into three keys. Deadline: without undue delay and, where feasible, within 72 hours of becoming aware, to the supervisory authority competent under Art. 55 (lead authority for cross-border processing). Threshold: required unless the breach is unlikely to result in a risk to the rights and freedoms of natural persons. Phasing (Art. 33(4)): where it is not possible to provide the information at the same time, it may be provided in phases without undue further delay. Processor must notify the controller without undue delay (Art. 33(2)). Controller must document every breach, including non-notified ones: facts, effects, remedial action (Art. 33(5)). No language or form rule in the Regulation; each national authority sets its own portal/form and accepts its own language(s). Pending change (not verified in an official source, from secondary reporting only): the Commission's Digital Omnibus proposal of 19 Nov 2025, procedure 2025/0360(COD), would raise the threshold to high risk, extend the deadline to 96 hours, add an EDPB common template and a single EU entry point; it was still a proposal in the latest sources found. Re-check before release."
+  },
+  "individuals": {
+   "article": "GDPR Art. 34(2) (cross-referencing Art. 33(3)(b), (c), (d))",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "verified": true,
+   "items": [
+    {
+     "key": "nature_of_breach",
+     "label": "Nature of the breach, in plain language",
+     "law_text": "describe in clear and plain language the nature of the personal data breach"
+    },
+    {
+     "key": "contact_point",
+     "label": "DPO or other contact point",
+     "law_text": "the information and measures referred to in points (b)... of Article 33(3): name and contact details of the DPO or other contact point"
+    },
+    {
+     "key": "likely_consequences",
+     "label": "Likely consequences",
+     "law_text": "point (c) of Article 33(3): describe the likely consequences of the personal data breach"
+    },
+    {
+     "key": "measures_taken_or_proposed",
+     "label": "Measures taken or proposed, incl. mitigation",
+     "law_text": "point (d) of Article 33(3): measures taken or proposed to address the breach, including measures to mitigate its possible adverse effects"
+    }
+   ],
+   "notes": "Art. 34(2): describe in clear and plain language the nature of the breach and contain at least the information and measures in Art. 33(3)(b), (c) and (d). Counts of data subjects/records (Art. 33(3)(a)) are NOT required for individuals. Threshold: only when the breach is likely to result in a HIGH risk (Art. 34(1)); timing: without undue delay (no 72-hour figure). Exemptions (Art. 34(3)): (a) data rendered unintelligible, e.g. encryption; (b) subsequent measures mean the high risk is no longer likely to materialise; (c) disproportionate effort, in which case a public communication or similar equally effective measure is required instead. The supervisory authority may order the communication or decide an exemption applies (Art. 34(4)). No language or channel rule in the text beyond clear and plain language."
+  }
+ },
+ "uk-gdpr": {
+  "regulator": {
+   "article": "UK GDPR Art. 33(3) (with Art. 33(1) delay reasons; Art. 33(4) phasing)",
+   "source": "https://www.legislation.gov.uk/eur/2016/679/article/33",
+   "verified": true,
+   "items": [
+    {
+     "key": "nature_of_breach",
+     "label": "Nature of the breach",
+     "law_text": "describe the nature of the personal data breach"
+    },
+    {
+     "key": "data_subjects_categories_and_count",
+     "label": "Categories and approx. number of people affected",
+     "law_text": "where possible, the categories and approximate number of data subjects concerned"
+    },
+    {
+     "key": "records_categories_and_count",
+     "label": "Categories and approx. number of records",
+     "law_text": "the categories and approximate number of personal data records concerned"
+    },
+    {
+     "key": "contact_point",
+     "label": "DPO or other contact point",
+     "law_text": "communicate the name and contact details of the data protection officer or other contact point where more information can be obtained"
+    },
+    {
+     "key": "likely_consequences",
+     "label": "Likely consequences",
+     "law_text": "describe the likely consequences of the personal data breach"
+    },
+    {
+     "key": "measures_taken_or_proposed",
+     "label": "Measures taken or proposed, incl. mitigation",
+     "law_text": "measures taken or proposed to be taken by the controller to address the personal data breach, including... measures to mitigate its possible adverse effects"
+    },
+    {
+     "key": "reasons_for_delay",
+     "label": "Reasons for delay (only if later than 72 hours)",
+     "law_text": "Where the notification to the Commission is not made within 72 hours, it shall be accompanied by reasons for the delay."
+    }
+   ],
+   "notes": "Read on legislation.gov.uk (latest revised version, 'no known outstanding effects') on 2026-12-03. Item list is word-for-word the same as EU GDPR Art. 33(3). UK differences are only in who is notified: 'supervisory authority competent in accordance with Article 55' was replaced in 2020 by 'the Commissioner', and from 30.9.2026 the text reads 'the Commission' (the Information Commission, which replaced the Information Commissioner under the Data (Use and Access) Act 2025; substituted by S.I. 2026/386). Templates should therefore name the Information Commission, not the ICO/Information Commissioner, for breaches after 30 Sep 2026. Delay sentence reads 'Where the notification under this paragraph is not made within 72 hours'. Same 72-hour deadline, same 'unlikely to result in a risk' threshold, same phasing rule (Art. 33(4)) and documentation duty (Art. 33(5)). No form or language rule in the text; the regulator's own reporting form was not checked. Separate PECR breach rules for telecoms providers were not reviewed."
+  },
+  "individuals": {
+   "article": "UK GDPR Art. 34(2)",
+   "source": "https://www.legislation.gov.uk/eur/2016/679/article/34",
+   "verified": true,
+   "items": [
+    {
+     "key": "nature_of_breach",
+     "label": "Nature of the breach, in plain language",
+     "law_text": "describe in clear and plain language the nature of the personal data breach"
+    },
+    {
+     "key": "contact_point",
+     "label": "DPO or other contact point",
+     "law_text": "the information and measures referred to in points (b)... of Article 33(3): name and contact details of the DPO or other contact point"
+    },
+    {
+     "key": "likely_consequences",
+     "label": "Likely consequences",
+     "law_text": "point (c) of Article 33(3): describe the likely consequences of the personal data breach"
+    },
+    {
+     "key": "measures_taken_or_proposed",
+     "label": "Measures taken or proposed, incl. mitigation",
+     "law_text": "point (d) of Article 33(3): measures taken or proposed to address the breach, including measures to mitigate its possible adverse effects"
+    }
+   ],
+   "notes": "Read on legislation.gov.uk on 2026-12-03. Art. 34(1) to (3) are identical to the EU text: high-risk threshold, without undue delay, clear and plain language, same three exemptions incl. public communication on disproportionate effort. Only Art. 34(4) differs: the power to require communication sits with 'the Commission' (Information Commission, from 30.9.2026) instead of the supervisory authority."
+  }
+ },
+ "sa-pdpl": {
+  "regulator": {
+   "article": "PDPL Implementing Regulation Art. 24(1) (with Art. 24(2) to (4))",
+   "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf",
+   "verified": true,
+   "items": [
+    {
+     "key": "breach_description",
+     "label": "Description and circumstances of the breach",
+     "law_text": "A description of the Personal Data Breach incident, including the time, date, and circumstances of the breach",
+     "label_ar": "وصف الحادثة وملابساتها"
+    },
+    {
+     "key": "breach_date_time",
+     "label": "Date and time of the breach",
+     "law_text": "including the time, date, and circumstances of the breach",
+     "label_ar": "تاريخ الحادثة ووقتها"
+    },
+    {
+     "key": "awareness_time",
+     "label": "When the controller became aware",
+     "law_text": "the time when the Controller became aware of it",
+     "label_ar": "وقت علم جهة التحكم بالحادثة"
+    },
+    {
+     "key": "data_categories_and_types",
+     "label": "Data categories and types of personal data",
+     "law_text": "Data categories... and the type of Personal Data.",
+     "label_ar": "فئات البيانات وأنواع البيانات الشخصية"
+    },
+    {
+     "key": "data_subject_count",
+     "label": "Actual or approx. number of people affected",
+     "law_text": "actual or approximate numbers of impacted Data Subjects",
+     "label_ar": "العدد الفعلي أو التقريبي لأصحاب البيانات المتأثرين"
+    },
+    {
+     "key": "risks_and_impact",
+     "label": "Risks and actual or potential impact",
+     "law_text": "Description of the risks of the Personal Data Breach, including the actual or potential impact on Personal Data and Data Subjects",
+     "label_ar": "المخاطر والأثر الفعلي أو المحتمل"
+    },
+    {
+     "key": "mitigation_measures_taken",
+     "label": "Measures taken to prevent or limit impact",
+     "law_text": "the actions and measures taken by the Controller to prevent or limit the impact of those risks and mitigate them",
+     "label_ar": "الإجراءات المتخذة لمنع الأثر أو الحد منه"
+    },
+    {
+     "key": "recurrence_prevention",
+     "label": "Future measures to avoid recurrence",
+     "law_text": "the future measures that will be taken to avoid a recurrence of the breach",
+     "label_ar": "الإجراءات المستقبلية لمنع تكرار الحادثة"
+    },
+    {
+     "key": "individuals_notified_statement",
+     "label": "Whether data subjects were notified",
+     "law_text": "A Statement if the Data Subject has been notified of the breach of their Personal Data",
+     "label_ar": "بيان بإشعار أصحاب البيانات من عدمه"
+    },
+    {
+     "key": "contact_point",
+     "label": "Controller, DPO or other official contact",
+     "law_text": "Contact details of the Controller or its data protection officer, if any, or any other official having information regarding the reported incident.",
+     "label_ar": "بيانات التواصل مع جهة التحكم أو مسؤول حماية البيانات"
+    },
+    {
+     "key": "delay_justification",
+     "label": "Justification for late information (if any)",
+     "law_text": "shall provide it as soon as possible, along with justifications for the delay",
+     "label_ar": "مبررات التأخير، إن وجد"
+    }
+   ],
+   "notes": "Read in the SDAIA English PDF of the Implementing Regulation (file dated Jul 2025) and the SDAIA Personal Data Breach Incidents Procedural Guide (Issue 1.0, Oct 2024), both on 2026-12-03. Regulator: the Competent Authority, i.e. SDAIA. Deadline and threshold: within 72 hours of becoming aware, if the incident potentially causes harm to the personal data or data subject or conflicts with their rights or interests. Art. 24(1)(a) to (e) is the list; (a) and (c) are split here. Phasing (Art. 24(2)): information not available within 72 hours must be provided as soon as possible with justifications for the delay. Record keeping (Art. 24(3)): keep a copy of reports to SDAIA, document corrective measures and evidence. Art. 24(4): separate National Cybersecurity Authority (NCA) and sector reporting duties still apply. Form/portal (Guide, Stage One): notify via the personal data breach notification service on the National Data Governance Platform; registration on the platform is required. Wording differences: the Guide says 'Category of Data Subjects' where the Regulation says 'Data categories', and asks whether data subjects 'has been or will be notified'; capture both. The Guide also says processors under subcontracting (PDPL Art. 8) follow the same notice requirements in coordination with the controller. Language: the English PDF is SDAIA's translation; the Arabic text is the official one (general Saudi practice, not stated in the PDF). Arabic headings are our translation; the Arabic text of the regulation governs."
+  },
+  "individuals": {
+   "article": "PDPL Implementing Regulation Art. 24(5)",
+   "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf",
+   "verified": true,
+   "items": [
+    {
+     "key": "breach_description",
+     "label": "Description of the breach",
+     "law_text": "Description of the Personal Data Breach.",
+     "label_ar": "وصف الحادثة"
+    },
+    {
+     "key": "potential_risks",
+     "label": "Potential risks",
+     "law_text": "Description of the potential risks arising from the Personal Data Breach",
+     "label_ar": "المخاطر المحتملة"
+    },
+    {
+     "key": "measures_taken",
+     "label": "Measures taken to prevent or limit the risks",
+     "law_text": "the measures taken to prevent or limit those risks and limit their impact",
+     "label_ar": "الإجراءات المتخذة"
+    },
+    {
+     "key": "contact_point",
+     "label": "Controller name, contact and DPO",
+     "law_text": "Name and contact details of the Controller and its data protection officer, if any, or any other appropriate means of communication",
+     "label_ar": "بيانات التواصل"
+    },
+    {
+     "key": "recommendations_for_individual",
+     "label": "Advice to help the person protect themselves",
+     "law_text": "Any recommendations or advice that may assist the Data Subject in taking appropriate measures to avoid the identified risks or limit their impact.",
+     "label_ar": "توصيات لصاحب البيانات"
+    }
+   ],
+   "notes": "Art. 24(5): without undue delay, if the breach may cause damage to their data or conflict with their rights or interests; must be in simple and clear language. Item (b) is split here into risks and measures. The Guide (Stage Two, B) restates the same four items but asks for a 'detailed explanation' of the incident and gives examples of advice for economic damage such as fraud or identity theft; it lists examples of harm (damage to exercising rights, physical harm such as stalking and assault, economic damage). Channels (Guide, Stage Two, A): any appropriate means matching the data subject's preferred communication method, e.g. SMS or email; where damage extends to a large group at national level, also website, official social media accounts or media. No exemption list like GDPR Art. 34(3). Arabic headings are our translation; the Arabic text of the regulation governs."
+  }
+ },
+ "in-dpdp": {
+  "regulator": {
+   "article": "DPDP Rules 2025, Rule 7(2) (G.S.R. 846(E), 13 Nov 2025), under DPDP Act 2023 s. 8(6)",
+   "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+   "verified": true,
+   "items": [
+    {
+     "key": "breach_nature_and_extent",
+     "label": "Initial report: nature and extent",
+     "law_text": "without delay, a description of the breach, including its nature, extent"
+    },
+    {
+     "key": "breach_timing_and_location",
+     "label": "Initial report: timing and location",
+     "law_text": "timing and location of occurrence"
+    },
+    {
+     "key": "likely_impact",
+     "label": "Initial report: likely impact",
+     "law_text": "and the likely impact"
+    },
+    {
+     "key": "updated_description",
+     "label": "72h report: updated detailed information",
+     "law_text": "updated and detailed information in respect of such description"
+    },
+    {
+     "key": "facts_and_causes",
+     "label": "72h report: events, circumstances and reasons",
+     "law_text": "the broad facts related to the events, circumstances and reasons leading to the breach"
+    },
+    {
+     "key": "mitigation_measures",
+     "label": "72h report: mitigation measures",
+     "law_text": "measures implemented or proposed, if any, to mitigate risk"
+    },
+    {
+     "key": "findings_on_perpetrator",
+     "label": "72h report: findings on who caused it",
+     "law_text": "any findings regarding the person who caused the breach"
+    },
+    {
+     "key": "recurrence_prevention",
+     "label": "72h report: remedial measures against recurrence",
+     "law_text": "remedial measures taken to prevent recurrence of such breach"
+    },
+    {
+     "key": "individual_intimation_report",
+     "label": "72h report: report on notices to individuals",
+     "law_text": "a report regarding the intimations given to affected Data Principals"
+    }
+   ],
+   "notes": "Read in the Gazette PDF of the DPDP Rules 2025 on meity.gov.in (G.S.R. 846(E), dated 13 Nov 2025) on 2026-12-03; also checked corrigendum G.S.R. 892(E) of 10 Dec 2025, which does not touch Rule 7 (it changes 'of this Gazette' to 'in the Official Gazette' in the commencement rule and fixes typos elsewhere). Two-stage report to the Data Protection Board of India: (a) without delay, a description (nature, extent, timing, location, likely impact); (b) within 72 hours of becoming aware, or a longer period the Board allows on a written request, the six items (i) to (vi). Labels prefix 'Initial report' and '72h report' so the app can phase the draft. No risk threshold: every personal data breach is reportable. Commencement: Rule 1(4) says Rule 7 comes into force eighteen months after publication, i.e. about 13 May 2027; it is NOT yet in force on 2026-12-03 (MeitY notification G.S.R. 843(E) of 13 Nov 2025 likewise brings Act ss. 7 to 10, which include the s. 8(6) breach duty, and the s. 33 penalties into force eighteen months after publication). Rule 7(2) prescribes no form or portal; the Board is meant to operate as a digital office (Rule 20), but no breach form was found."
+  },
+  "individuals": {
+   "article": "DPDP Rules 2025, Rule 7(1)",
+   "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+   "verified": true,
+   "items": [
+    {
+     "key": "breach_description",
+     "label": "Description: nature, extent and timing",
+     "law_text": "a description of the breach, including its nature, extent and the timing of its occurrence"
+    },
+    {
+     "key": "likely_consequences",
+     "label": "Consequences relevant to the person",
+     "law_text": "the consequences relevant to her, that are likely to arise from the breach"
+    },
+    {
+     "key": "mitigation_measures",
+     "label": "Measures implemented to mitigate risk",
+     "law_text": "the measures implemented and being implemented by the Data Fiduciary, if any, to mitigate risk"
+    },
+    {
+     "key": "safety_measures_for_individual",
+     "label": "Steps the person can take",
+     "law_text": "the safety measures that she may take to protect her interests"
+    },
+    {
+     "key": "contact_person",
+     "label": "Business contact who can answer queries",
+     "law_text": "business contact information of a person who is able to respond on behalf of the Data Fiduciary, to queries"
+    }
+   ],
+   "notes": "Rule 7(1): to each affected Data Principal, to the best of its knowledge, in a concise, clear and plain manner and without delay, through her user account or any mode of communication registered by her with the Data Fiduciary. No risk threshold and no exemption (unlike GDPR Art. 34). Same commencement as Rule 7(2): in force about 13 May 2027, not yet in force on 2026-12-03. Language: Rule 7 sets no language rule (the Eighth Schedule language option in the Act applies to consent notices, not breach intimations)."
+  }
+ },
+ "ae-pdpl": {
+  "regulator": {
+   "article": "Federal Decree-Law No. 45 of 2021, Art. 9(1)",
+   "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+   "verified": true,
+   "items": [
+    {
+     "key": "breach_nature_and_form",
+     "label": "Nature and form of the breach",
+     "law_text": "A description of the nature of the breach or violation, its form"
+    },
+    {
+     "key": "breach_causes",
+     "label": "Causes of the breach",
+     "law_text": "causes"
+    },
+    {
+     "key": "affected_count_and_records",
+     "label": "Approximate number affected and records",
+     "law_text": "approximate number and records"
+    },
+    {
+     "key": "dpo_details",
+     "label": "Data Protection Officer details",
+     "law_text": "Details of the appointed Data Protection Officer."
+    },
+    {
+     "key": "likely_effects",
+     "label": "Potential and expected effects",
+     "law_text": "Potential and expected effects of the breach or violation."
+    },
+    {
+     "key": "corrective_measures",
+     "label": "Corrective measures taken or suggested",
+     "law_text": "Corrective measures and actions taken or suggested by it to confront such violation and reduce its negative impacts."
+    },
+    {
+     "key": "supporting_documents",
+     "label": "Documents of the breach and corrective actions",
+     "law_text": "Documents of the violation and corrective actions taken by it."
+    },
+    {
+     "key": "other_office_requirements",
+     "label": "Any other items the Data Office requires",
+     "law_text": "Any other requirements required by the Bureau"
+    }
+   ],
+   "notes": "Read in the official English text on the UAE Legislation portal (uaelegislation.gov.ae, legislation 1972) on 2026-12-03; the u.ae page offers the law in Arabic only, and Arabic is the authoritative text. The English translation calls the UAE Data Office 'the Bureau'. Item (a) is split here into three keys. Trigger: at the time the controller becomes aware of a breach that would prejudice the privacy, confidentiality and security of data; timing, measures and requirements are left to the Executive Regulations. No 72-hour figure appears in the Decree-Law. Executive Regulations: secondary sources (mid-2026) say they have not been published, and none is listed on the official portal entry; not verified in an official source. Processor must notify the controller as soon as it becomes aware (Art. 9(3)); the Bureau verifies causes and may impose Art. 26 penalties (Art. 9(4)). Scope exclusions (government data, health and banking data under their own laws, DIFC/ADGM free zones) come from Art. 2, not re-read here. Secondary reporting (June 2026) says a new Federal Authority for Artificial Intelligence and Data was created and may take over this role; unverified."
+  },
+  "individuals": {
+   "article": "Federal Decree-Law No. 45 of 2021, Art. 9(2)",
+   "source": "https://uaelegislation.gov.ae/en/legislations/1972",
+   "verified": true,
+   "items": [
+    {
+     "key": "breach_notice",
+     "label": "Notice that a breach occurred",
+     "law_text": "the Controller shall notify the Data Subject in the event that the violation or breach would prejudice the privacy and confidentiality"
+    },
+    {
+     "key": "measures_taken",
+     "label": "Measures taken by the controller",
+     "law_text": "It shall inform him/her of the measures taken by it."
+    }
+   ],
+   "notes": "The Decree-Law itself names only the fact of the breach and the measures taken; period, measures and requirements are left to the Executive Regulations, which do not appear to have been issued (secondary sources, not verified). Trigger: 'in all cases' where the breach would prejudice the privacy and confidentiality of the security of the data subject's personal data. Suggested practice (not law): mirror the regulator items (nature, likely effects, measures, DPO contact) until regulations appear."
+  }
+ },
+ "us-ca-ccpa": {
+  "regulator": {
+   "article": "Cal. Civ. Code 1798.82(f)",
+   "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82",
+   "verified": true,
+   "items": [
+    {
+     "key": "sample_notice_copy",
+     "label": "Sample copy of the consumer notice, no personal data",
+     "law_text": "electronically submit a single sample copy of that security breach notification, excluding any personally identifiable information, to the Attorney General"
+    }
+   ],
+   "notes": "Read on leginfo.legislature.ca.gov on 2026-12-03 (as amended by Stats. 2025, Ch. 319, SB 446, effective 1 Jan 2026). There is no separate regulator report with its own content list: only when one breach requires notice to more than 500 California residents, the business must electronically submit one sample copy of the consumer notice (without personal information) to the Attorney General within 15 calendar days of notifying affected consumers. So the regulator 'content' is the consumer notice itself. The AG's online submission form may ask extra questions; not checked. Pack id note: 1798.82 is the general breach-notification statute (Title 1.81), not the CCPA (Title 1.81.5, 1798.100 ff.); the CCPA adds a private right of action for certain breaches (1798.150). State agencies follow the parallel section 1798.29, not covered here."
+  },
+  "individuals": {
+   "article": "Cal. Civ. Code 1798.82(d)(1) and (d)(2)",
+   "source": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82",
+   "verified": true,
+   "items": [
+    {
+     "key": "business_name_and_contact",
+     "label": "Name and contact of the notifying business",
+     "law_text": "The name and contact information of the reporting individual or business subject to this section."
+    },
+    {
+     "key": "personal_info_types",
+     "label": "Types of personal information involved",
+     "law_text": "A list of the types of personal information that were or are reasonably believed to have been the subject of a breach."
+    },
+    {
+     "key": "breach_date",
+     "label": "Date, estimated date or date range of breach",
+     "law_text": "the date of the breach, (ii) the estimated date of the breach, or (iii) the date range within which the breach occurred"
+    },
+    {
+     "key": "notice_date",
+     "label": "Date of the notice",
+     "law_text": "The notification shall also include the date of the notice."
+    },
+    {
+     "key": "law_enforcement_delay",
+     "label": "Whether notice was delayed for law enforcement",
+     "law_text": "Whether notification was delayed as a result of a law enforcement investigation, if that information is possible to determine"
+    },
+    {
+     "key": "incident_description",
+     "label": "General description of the incident",
+     "law_text": "A general description of the breach incident, if that information is possible to determine at the time the notice is provided."
+    },
+    {
+     "key": "credit_bureau_contacts",
+     "label": "Credit bureau phone numbers and addresses (if SSN, DL or CA ID)",
+     "law_text": "toll-free telephone numbers and addresses of the major credit reporting agencies if the breach exposed a social security number or a driver's license"
+    },
+    {
+     "key": "identity_theft_services_offer",
+     "label": "Free identity theft services for 12+ months (if source of breach and SSN, DL or ID exposed)",
+     "law_text": "offer to provide appropriate identity theft prevention and mitigation services... at no cost... for not less than 12 months"
+    }
+   ],
+   "notes": "Format rules (1798.82(d)(1)): plain language; title 'Notice of Data Breach'; information presented under the headings 'What Happened?', 'What Information Was Involved?', 'What We Are Doing', 'What You Can Do', and 'For More Information'; title and headings clearly and conspicuously displayed; format designed to call attention to the notice; text no smaller than 10-point type. The statutory model form adds '[Name of institution / logo]', 'Date:' and an 'Other Important Information' section, and gives 'For More Information' as 'Call [telephone number] or go to [internet website]'; using the model form or the headings is deemed compliant. Conditional items: date and law-enforcement-delay and description only 'if possible to determine'; credit bureau contacts only if SSN, driver's license or California ID number exposed; identity theft services only if the notifier was the source of the breach and SSN or ID numbers under (h)(1)(A)/(B) were exposed. Optional content (d)(3): what the business has done to protect individuals, advice on self-protection steps, and for biometric breaches instructions on notifying other entities that use the same biometric data. Timing: within 30 calendar days of discovery or notification (new since SB 446, 1 Jan 2026), subject to law-enforcement delay or time to determine scope and restore integrity. Methods (j): written, electronic (E-SIGN), or substitute notice (email + 30-day conspicuous website posting + statewide media) if cost over $250,000, over 500,000 people or insufficient contact info; credential-only breaches may use an electronic notice directing a password change (j)(4), but not to the compromised email account (j)(5). HIPAA covered entities complying with HITECH 13402(f) are deemed compliant with (d). Heading-to-item mapping is our interpretation, not in the statute: What Happened -> incident_description, breach_date, law_enforcement_delay; What Information Was Involved -> personal_info_types; What We Are Doing -> identity_theft_services_offer and optional protective steps; What You Can Do -> credit_bureau_contacts and optional advice; For More Information -> business_name_and_contact."
+  }
+ }
+}

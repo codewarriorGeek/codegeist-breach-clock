@@ -7,9 +7,14 @@ Every number this project states, with the command that reproduces it. A claim t
 | Claim | Result | Reproduce |
 |---|---|---|
 | Engine matches the original Amanah engine on golden fixtures (laws, clocks, regions, validators, packs) | 5,316 tests pass (6 files) | `cd engine && npm test` |
-| Forge app logic (clocks, reminders, notice drafts, agent facts, judge mode) | 45 tests pass (4 files) | `cd apps/amanah-breach-clock && npm test` |
+| Forge app logic (clocks, reminders, notice drafts, agent facts, judge mode) | 50 tests pass (3 test files) | `cd apps/amanah-breach-clock && npm test` |
+| Notice drafts list what each law requires, read from the official text (EUR-Lex, legislation.gov.uk, SDAIA, MeitY Gazette, UAE legislation portal, leginfo) on 3 Dec 2026 | 12 of 12 law and audience lists, 71 items, every item quotes 25 words or fewer of the law | `node -e "const d=require('./apps/amanah-breach-clock/src/notice-contents.json');for(const[p,a]of Object.entries(d))for(const[k,v]of Object.entries(a))console.log(p,k,v.items.length,v.verified)"`; sources in `research/notice-contents.json` |
 | Pre-registered controls: expectations written from the law texts and committed (e32af78, 3 Dec 2026 13:43 KSA) before the runner existed | 12 of 12 pass, first run, no expectation edited | `cd apps/amanah-breach-clock && npx vitest run test/controls.test.js`; `git log --format='%h %ad %s' -- apps/amanah-breach-clock/test/controls.json apps/amanah-breach-clock/test/controls.test.js` |
 | Label auto-start on a live Jira Cloud site: clock starts on create with label, on label added later, never twice | 3 of 3 (KAN-2, KAN-3 create/label/edit), 18 Nov 2026 | manual, recorded in strategy.md 13.4 |
+
+### Errata (pre-registered files are not edited; corrections are recorded here)
+
+- C06 story text says California has "no fixed hours". That holds for the regulator, which is all the control checks (the Attorney General gets a sample notice 15 days after the consumer notice). Since SB 446 (1 Jan 2026) individuals must be told within 30 calendar days of discovery, and the engine already has that as a 720-hour individuals clock. The expectation and its pass are unaffected.
 
 ## Planned (not yet measured; do not quote until moved up)
 
