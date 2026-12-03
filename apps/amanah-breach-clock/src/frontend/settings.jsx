@@ -112,6 +112,16 @@ function App() {
             onChange={(e) => setSettings({ ...settings, timeZone: e.target.value })} />
         </Stack>
         <Stack space="space.050">
+          <Label labelFor="dpo">Contact point for notices (name, role, email)</Label>
+          <Textfield id="dpo" value={settings.dpoContact || ""}
+            onChange={(e) => setSettings({ ...settings, dpoContact: e.target.value })} />
+        </Stack>
+        <Stack space="space.050">
+          <Label labelFor="space">Confluence space key for notice drafts</Label>
+          <Textfield id="space" value={settings.noticeSpaceKey || ""}
+            onChange={(e) => setSettings({ ...settings, noticeSpaceKey: e.target.value })} />
+        </Stack>
+        <Stack space="space.050">
           <Label labelFor="label">Incident label (starts clocks automatically)</Label>
           <Textfield id="label" value={settings.incidentLabel}
             onChange={(e) => setSettings({ ...settings, incidentLabel: e.target.value })} />

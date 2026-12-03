@@ -22,6 +22,7 @@ function App() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [editing, setEditing] = useState(false);
+  const [busy, setBusy] = useState(false);
   useEffect(() => {
     invoke("getIncident").then(setData).catch((e) => setError(e.message));
   }, []);
@@ -40,8 +41,17 @@ function App() {
         onCancel={() => setEditing(false)} />
     );
   }
-  const fixed = data.view.clocks.filter((c) => c.deadlineUtc);
-  const next = fixed.find((c) => c.state !== "overdue") || fixed[0];
+  const fixed = data.view.clocks.filter((c) => c.deadlineUtc && c.state !== "notified");
+  const sent = data.view.clocks.filter((c) => c.state === "notified");
+  const next = fixed.find((c) => c.state === "overdue") || fixed[0];
+  const markNext = async () => {
+    setBusy(true);
+    try {
+      for (const c of fixed.filter((k) => k.deadlineUtc === next.deadlineUtc)) {
+        setData({ ...data, ...(await invoke("markNotified", { packId: c.packId, audience: c.audience })) });
+      }
+    } finally { setBusy(false); }
+  };
   const laws = fixed.filter((c) => c.deadlineUtc === next?.deadlineUtc).map((c) => c.law);
   const [appearance, label] = LOZENGE[next?.state] || LOZENGE.running;
   return (
@@ -60,10 +70,19 @@ function App() {
           <Strong>{next.remaining}</Strong>
           <Text>{`Next: notify the regulator by ${next.deadlineLocal}`}</Text>
           <Text>{laws.join(", ")}</Text>
+          <Button spacing="compact" isDisabled={busy} onClick={markNext}>
+            {laws.length > 1 ? "Mark these notified" : "Mark notified"}
+          </Button>
+        </Stack>
+      ) : sent.length ? (
+        <Stack space="space.050">
+          <Lozenge appearance="success">Notified</Lozenge>
+          <Text>All fixed-deadline notices are recorded as sent. Open-ended duties are in the panel.</Text>
         </Stack>
       ) : (
         <Text>No law in scope sets a fixed number of hours. Duties still apply without undue delay.</Text>
       )}
+      {sent.length > 0 && next && <Text>{`Already sent: ${sent.map((k) => k.law).join(", ")}`}</Text>}
       <Text>{`Systems: ${data.view.systems.map((s) => s.name).join(", ") || "none ticked yet"}`}</Text>
       {fixed.length > laws.length && (
         <Text>{`${fixed.length - laws.length} more fixed deadline(s) in the panel.`}</Text>

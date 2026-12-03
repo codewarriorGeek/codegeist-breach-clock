@@ -29,6 +29,8 @@ export const DEFAULT_SETTINGS = {
   controllerCountry: null,
   timeZone: "Asia/Riyadh",
   incidentLabel: "privacy-incident",
+  dpoContact: "",
+  noticeSpaceKey: "",
   systems: [],
 };
 
@@ -41,6 +43,8 @@ export const DEMO_SETTINGS = {
   controllerCountry: "SA",
   timeZone: "Asia/Riyadh",
   incidentLabel: "privacy-incident",
+  dpoContact: "Layla Al-Harbi, Data Protection Officer, dpo@example.com (fictional)",
+  noticeSpaceKey: "",
   systems: [
     { id: "support-transcripts", name: "Support transcripts (S3)", region: "eu-central-1",
       categories: ["contact details", "support conversations"] },
@@ -85,7 +89,13 @@ export function normaliseSettings(input) {
     const categories = (sys.categories || []).map((c) => String(c).trim()).filter(Boolean);
     return { id, name, region, categories };
   });
-  return { markets, controllerCountry: controller, timeZone, incidentLabel, systems };
+  const dpoContact = String(s.dpoContact || "").trim().slice(0, 300);
+  const noticeSpaceKey = String(s.noticeSpaceKey || "").trim();
+  if (noticeSpaceKey && !/^[A-Za-z0-9~]{1,255}$/.test(noticeSpaceKey)) {
+    throw new Error("The Confluence space key can contain only letters and numbers");
+  }
+  return { markets, controllerCountry: controller, timeZone, incidentLabel, dpoContact,
+    noticeSpaceKey, systems };
 }
 
 function slug(text) {
@@ -217,6 +227,7 @@ export function assessIncident(settings, incident, now = new Date()) {
     clocks = clocksForResolution(resolution, incident.awareAt, { timeZone: settings.timeZone })
       .map((c) => {
         const st = clockState(c, now);
+        const done = (incident.done || {})[`${c.pack_id}:${c.audience}`] || null;
         return {
           packId: c.pack_id,
           law: c.law,
@@ -233,8 +244,9 @@ export function assessIncident(settings, incident, now = new Date()) {
           condition: c.condition,
           source: c.source,
           note: c.note || null,
-          state: st.state,
-          remaining: formatRemaining(st.remaining_ms),
+          state: done ? "notified" : st.state,
+          remaining: done ? null : formatRemaining(st.remaining_ms),
+          notified: done,
         };
       });
     // Fixed deadlines first, soonest first; open-ended duties after them.
@@ -303,4 +315,95 @@ export function startCommentText(view, settings) {
   lines.push("Counted from when this issue was created. Use Breach Clock in the issue sidebar to confirm the affected systems and the time you became aware.");
   lines.push("Breach Clock never contacts a regulator. " + view.disclaimer);
   return lines.join("\n");
+}
+
+const REMINDER_ORDER = ["due-24h", "due-6h", "overdue"];
+
+/**
+ * Reminder comments now due for one incident. Each clock gets at most one reminder per stage
+ * (24 hours left, 6 hours left, overdue); if a clock skips a stage (started late, or the
+ * check ran late) only the most urgent stage is posted and the skipped ones are marked sent.
+ * Returns { posts: [{ text }], sent: [keys to record] }. Notified clocks get nothing.
+ */
+export function remindersDue(view, incident) {
+  const already = new Set(incident.reminded || []);
+  const posts = [];
+  const sent = [];
+  for (const c of view.clocks) {
+    if (!c.deadlineUtc || c.state === "notified") continue;
+    const stage = REMINDER_ORDER.indexOf(c.state);
+    if (stage < 0) continue;
+    const key = `${c.packId}:${c.audience}:${c.state}`;
+    if (already.has(key)) continue;
+    for (let i = 0; i <= stage; i += 1) {
+      const k = `${c.packId}:${c.audience}:${REMINDER_ORDER[i]}`;
+      if (!already.has(k)) sent.push(k);
+    }
+    posts.push({ text: reminderText(c) });
+  }
+  return { posts, sent };
+}
+
+function reminderText(c) {
+  const who = c.audience === "regulator" ? "notice to the regulator" : "notice to the individuals";
+  const head = c.state === "overdue"
+    ? `Breach Clock: the ${c.law} ${who} (${c.article}) is OVERDUE. It was due ${c.deadlineLocal}.`
+    : `Breach Clock reminder: the ${c.law} ${who} (${c.article}) is due in ${c.remaining.replace(" left", "")}, by ${c.deadlineLocal}.`;
+  const lines = [head];
+  if (c.state === "overdue") lines.push("If you notify now, record the reasons for the delay: late notices are generally expected to explain it.");
+  if (c.condition) lines.push(`Applies if: ${c.condition}`);
+  if (c.source) lines.push(`Source: ${c.source}`);
+  lines.push("When the notice is sent, use Mark notified in the Breach Clock sidebar so the reminders stop and the time is recorded.");
+  return lines.join("\n");
+}
+
+/**
+ * Plain-text facts the Rovo agent may repeat. The agent is told to use only these lines for
+ * laws and deadlines, so every date it states comes from the engine, never from the model.
+ */
+export function clockFactsText(issue, incident, view) {
+  if (!incident) {
+    return `${issue.key} (${issue.summary}): no breach clock is running. A clock starts when the issue gets the incident label or when someone starts it in the Breach Clock panel.`;
+  }
+  const lines = [`${issue.key} (${issue.summary}), status ${issue.status || "unknown"}.`];
+  lines.push(`Became aware: ${incident.awareAt.replace("T", " ").slice(0, 16)} UTC. Personal data involved: ${incident.personalData ? "yes" : "no"}.${
+    incident.auto && !incident.confirmed ? " Started automatically and NOT YET CONFIRMED by a person (fail-safe assumptions)." : ""}`);
+  lines.push(`Affected systems: ${view.systems.map((s) => `${s.name} (${s.region}, ${s.country})`).join("; ") || "none ticked"}.`);
+  lines.push("Laws in scope:");
+  for (const l of view.laws) {
+    lines.push(`- ${l.name} (notify: ${l.regulator}). Why: ${l.why.map((w) => (w.effect ? `${w.cause}; ${w.effect} (${w.cite})` : w.cause)).join(" | ")}`);
+  }
+  lines.push(`Not in scope: ${view.notInScope.map((l) => l.name).join(", ") || "none"}.`);
+  lines.push("Clocks:");
+  for (const c of view.clocks) {
+    const who = c.audience === "regulator" ? "regulator" : "individuals";
+    const when = c.deadlineUtc ? `due ${c.deadlineLocal} (UTC ${c.deadlineUtc})` : `no fixed hours: ${c.rule}`;
+    const state = c.state === "notified" ? `NOTIFIED at ${c.notified.at}`
+      : c.remaining ? `${c.state}, ${c.remaining}` : c.state;
+    lines.push(`- ${c.law} ${c.article}, notice to the ${who}: ${when}; ${state}. Applies if: ${c.condition || "always"}. Source: ${c.source}`);
+  }
+  if (incident.drafts) {
+    for (const [k, d] of Object.entries(incident.drafts)) lines.push(`Notice draft for ${k}: ${d.url}`);
+  }
+  lines.push(view.disclaimer);
+  return lines.join("\n");
+}
+
+/** One line per open incident for the agent's board answer, soonest fixed deadline first. */
+export function boardText(rows) {
+  if (rows.length === 0) return "No open breach clocks on issues you can see.";
+  const next = (v) => v.clocks.find((c) => c.deadlineUtc && c.state !== "notified");
+  const sorted = [...rows].sort((a, b) => {
+    const na = next(a.view);
+    const nb = next(b.view);
+    if (na && nb) return na.deadlineUtc.localeCompare(nb.deadlineUtc);
+    return na ? -1 : nb ? 1 : 0;
+  });
+  return sorted.map(({ issue, view, incident }) => {
+    const n = next(view);
+    const what = n ? `next: ${n.law} ${n.article} to the ${n.audience}, due ${n.deadlineLocal} (${n.state}, ${n.remaining})`
+      : "all fixed-deadline notices marked notified or none apply";
+    const flag = incident.auto && !incident.confirmed ? " [needs confirmation]" : "";
+    return `- ${issue.key} ${issue.summary}${flag}: ${what}. Laws: ${view.laws.map((l) => l.name).join(", ")}.`;
+  }).join("\n");
 }

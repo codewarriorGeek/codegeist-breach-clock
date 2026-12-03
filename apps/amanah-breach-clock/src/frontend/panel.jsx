@@ -8,7 +8,7 @@
 import React, { useEffect, useState } from "react";
 import ForgeReconciler, {
   Box, Button, ButtonGroup, DynamicTable, Heading, Inline, Link, Lozenge, SectionMessage, Spinner,
-  Stack, Strong, Text,
+  Stack, Strong, Text, User,
 } from "@forge/react";
 import { invoke } from "@forge/bridge";
 import { StartForm } from "./start-form.jsx";
@@ -19,9 +19,66 @@ const STATE_LOZENGE = {
   "due-24h": { appearance: "moved", text: "Due in 24h" },
   running: { appearance: "inprogress", text: "Running" },
   "no-fixed-deadline": { appearance: "default", text: "No fixed hours" },
+  notified: { appearance: "success", text: "Notified" },
 };
 
-function ClockTable({ clocks }) {
+/** "2026-12-06 13:00" in the settings zone, for audit lines. */
+function localStamp(iso, timeZone) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit",
+  }).formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+}
+
+function DraftButton({ clock, drafts }) {
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState(null);
+  const existing = (drafts || {})[`${clock.packId}:${clock.audience}`];
+  const make = async () => {
+    setBusy(true);
+    try {
+      setResult(await invoke("draftNotice", { packId: clock.packId, audience: clock.audience }));
+    } catch (e) {
+      setResult({ error: e.message });
+    } finally { setBusy(false); }
+  };
+  const link = result?.url || existing?.url;
+  return (
+    <Stack>
+      {link && <Link href={link} openNewTab>Open notice draft</Link>}
+      {result?.toComplete !== undefined && <Text>{`${result.toComplete} items to complete`}</Text>}
+      {result?.error && <Text>{result.error}</Text>}
+      <Button spacing="compact" appearance="subtle" isDisabled={busy} onClick={make}>
+        {busy ? "Drafting..." : link ? "Draft again" : "Draft notice"}
+      </Button>
+    </Stack>
+  );
+}
+
+function NotifyButton({ clock, timeZone, onUpdated }) {
+  const [busy, setBusy] = useState(false);
+  const act = async (undo) => {
+    setBusy(true);
+    try {
+      onUpdated(await invoke("markNotified", { packId: clock.packId, audience: clock.audience, undo }));
+    } finally { setBusy(false); }
+  };
+  if (clock.notified) {
+    return (
+      <Stack>
+        <Text>{`Sent ${localStamp(clock.notified.at, timeZone)}`}</Text>
+        <User accountId={clock.notified.by} />
+        <Button appearance="subtle" spacing="compact" isDisabled={busy} onClick={() => act(true)}>Undo</Button>
+      </Stack>
+    );
+  }
+  return (
+    <Button spacing="compact" isDisabled={busy} onClick={() => act(false)}>Mark notified</Button>
+  );
+}
+
+function ClockTable({ clocks, timeZone, onUpdated, drafts }) {
   const rows = clocks.map((c, i) => {
     const lz = STATE_LOZENGE[c.state] || STATE_LOZENGE.running;
     return {
@@ -55,6 +112,8 @@ function ClockTable({ clocks }) {
               <Lozenge appearance={lz.appearance}>{lz.text}</Lozenge>
               {c.remaining && <Text>{c.remaining}</Text>}
               {!c.verified && <Lozenge appearance="moved">Unverified</Lozenge>}
+              <NotifyButton clock={c} timeZone={timeZone} onUpdated={onUpdated} />
+              <DraftButton clock={c} drafts={drafts} />
             </Stack>
           ),
         },
@@ -99,7 +158,10 @@ function Result({ incident, view, aware, settings, onReset, onUpdated }) {
           <Text>No breach clocks run unless personal data is involved.</Text>
         </SectionMessage>
       )}
-      {view.clocks.length > 0 && <ClockTable clocks={view.clocks} />}
+      {view.clocks.length > 0 && (
+        <ClockTable clocks={view.clocks} timeZone={settings.timeZone} onUpdated={onUpdated}
+          drafts={incident.drafts} />
+      )}
       <Heading size="small">Laws in scope</Heading>
       {view.laws.length === 0 && <Text>No law in the packs applies with these settings.</Text>}
       {view.laws.map((l) => (

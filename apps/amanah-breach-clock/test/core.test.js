@@ -126,3 +126,75 @@ describe("automatic start from the incident label", () => {
     expect(utcToZoned("2026-12-05T00:10:00.000Z", "Asia/Riyadh")).toEqual({ date: "2026-12-05", time: "03:10" });
   });
 });
+
+describe("reminders and notified clocks", () => {
+  const base = { personalData: true, systemIds: ["support-transcripts"], awareAt: "2026-12-05T00:10:00.000Z" };
+  it("posts nothing while more than 24 hours remain", async () => {
+    const { remindersDue } = await import("../src/core.js");
+    const v = assessIncident(demo, base, new Date("2026-12-06T00:10:00Z"));
+    expect(remindersDue(v, base).posts).toEqual([]);
+  });
+  it("posts one 24-hour reminder per fixed clock, once", async () => {
+    const { remindersDue } = await import("../src/core.js");
+    const now = new Date("2026-12-07T02:10:00Z");
+    const v = assessIncident(demo, base, now);
+    const r = remindersDue(v, base);
+    expect(r.posts.length).toBe(2);
+    expect(r.posts[0].text).toMatch(/EU GDPR notice to the regulator \(Art\. 33\(1\)\) is due in 22h 0m, by 08 December 2026, 03:10/);
+    expect(r.posts[0].text).toMatch(/Source: https:/);
+    const again = remindersDue(v, { ...base, reminded: r.sent });
+    expect(again.posts).toEqual([]);
+  });
+  it("skips straight to overdue without posting the missed stages", async () => {
+    const { remindersDue } = await import("../src/core.js");
+    const v = assessIncident(demo, base, new Date("2026-12-09T00:00:00Z"));
+    const r = remindersDue(v, base);
+    expect(r.posts.length).toBe(2);
+    expect(r.posts[0].text).toMatch(/OVERDUE/);
+    expect(r.sent).toContain("eu-gdpr:regulator:due-24h");
+    expect(r.sent).toContain("eu-gdpr:regulator:overdue");
+  });
+  it("a clock marked notified shows who and when, and gets no reminders", async () => {
+    const { remindersDue } = await import("../src/core.js");
+    const inc = { ...base, done: { "eu-gdpr:regulator": { by: "acc-1", at: "2026-12-06T10:00:00Z" } } };
+    const v = assessIncident(demo, inc, new Date("2026-12-09T00:00:00Z"));
+    const gdpr = v.clocks.find((c) => c.packId === "eu-gdpr" && c.audience === "regulator");
+    expect(gdpr.state).toBe("notified");
+    expect(gdpr.notified.at).toBe("2026-12-06T10:00:00Z");
+    const r = remindersDue(v, inc);
+    expect(r.posts.length).toBe(1);
+    expect(r.posts[0].text).toMatch(/Saudi PDPL/);
+  });
+});
+
+describe("facts the Rovo agent may repeat", () => {
+  const inc = { personalData: true, systemIds: ["support-transcripts"], awareAt: "2026-12-05T00:10:00.000Z",
+    auto: true, confirmed: false };
+  const issue = { key: "KAN-9", summary: "Transcripts exposed", status: "To Do" };
+  it("lists every deadline with article, source and the unconfirmed flag", async () => {
+    const { clockFactsText } = await import("../src/core.js");
+    const v = assessIncident(demo, inc, new Date("2026-12-06T00:10:00Z"));
+    const t = clockFactsText(issue, inc, v);
+    expect(t).toMatch(/NOT YET CONFIRMED/);
+    expect(t).toMatch(/EU GDPR Art\. 33\(1\), notice to the regulator: due 08 December 2026, 03:10 Asia\/Riyadh \(UTC\+3\) \(UTC 2026-12-08T00:10:00Z\); running, 2d 0h left/);
+    expect(t).toMatch(/Source: https:\/\/eur-lex/);
+    expect(t).toMatch(/Engineering aid, not legal advice/);
+  });
+  it("says plainly when no clock runs", async () => {
+    const { clockFactsText } = await import("../src/core.js");
+    expect(clockFactsText(issue, null, null)).toMatch(/no breach clock is running/);
+  });
+  it("orders the board by the soonest open deadline and flags unconfirmed clocks", async () => {
+    const { boardText } = await import("../src/core.js");
+    const now = new Date("2026-12-06T00:10:00Z");
+    const early = { ...inc, awareAt: "2026-12-04T00:10:00.000Z", confirmed: true };
+    const rows = [
+      { issue: { key: "KAN-2", summary: "later" }, incident: inc, view: assessIncident(demo, inc, now) },
+      { issue: { key: "KAN-3", summary: "sooner" }, incident: early, view: assessIncident(demo, early, now) },
+    ];
+    const t = boardText(rows).split("\n");
+    expect(t[0]).toMatch(/^- KAN-3 sooner: next: EU GDPR/);
+    expect(t[1]).toMatch(/KAN-2 later \[needs confirmation\]/);
+    expect(boardText([])).toMatch(/No open breach clocks/);
+  });
+});

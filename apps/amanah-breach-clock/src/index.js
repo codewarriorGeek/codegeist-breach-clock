@@ -4,18 +4,20 @@
  * Storage (Forge KVS, app-owned):
  *   "settings"            the org's markets, controller country, time zone and Data Map
  *   "incident:<issueId>"  { personalData, systemIds, awareAt, startedBy, startedAt,
- *                           auto, confirmed }
+ *                           auto, confirmed, done: { "<pack>:<audience>": { by, at } },
+ *                           reminded: ["<pack>:<audience>:<stage>"] }
  *
  * Clocks start either from the issue panel or automatically when an issue gets the incident
  * label (default "privacy-incident"); see onIssueEvent.
  */
 import Resolver from "@forge/resolver";
 import api, { route } from "@forge/api";
-import { kvs } from "@forge/kvs";
+import { WhereConditions, kvs } from "@forge/kvs";
 import {
   COUNTRIES, DEFAULT_SETTINGS, DEMO_SETTINGS, assessIncident, autoIncident, hasIncidentLabel,
-  normaliseSettings, startCommentText, utcToZoned, zonedToUtc,
+  normaliseSettings, remindersDue, startCommentText, utcToZoned, zonedToUtc,
 } from "./core.js";
+import { createNoticeDraft } from "./service.js";
 
 const resolver = new Resolver();
 const ADMIN_MODULE = "breach-clock-settings";
@@ -107,9 +109,30 @@ resolver.define("saveIncident", async ({ payload, context }) => {
     incident.auto = true;
     incident.autoStartedAt = previous.startedAt;
   }
+  if (previous?.done) incident.done = previous.done;
+  // Keep the record of reminders already posted unless the awareness time moved.
+  if (previous?.reminded && previous.awareAt === incident.awareAt) incident.reminded = previous.reminded;
   await kvs.set(`incident:${issue.id}`, incident);
   return { incident, view: assessIncident(settings, incident),
     aware: utcToZoned(incident.awareAt, settings.timeZone) };
+});
+
+/** Record (or undo) that a notice was sent: who and when. Stops reminders for that clock. */
+resolver.define("markNotified", async ({ payload, context }) => {
+  const issue = issueFrom(context);
+  await requireEditPermission(issue.key);
+  const key = `incident:${issue.id}`;
+  const incident = await kvs.get(key);
+  if (!incident) throw new Error("No breach clock on this issue");
+  const clockKey = `${payload.packId}:${payload.audience}`;
+  const done = { ...(incident.done || {}) };
+  if (payload.undo) delete done[clockKey];
+  else done[clockKey] = { by: context.accountId, at: new Date().toISOString() };
+  const next = { ...incident, done };
+  await kvs.set(key, next);
+  const settings = await loadSettings();
+  return { incident: next, view: assessIncident(settings, next),
+    aware: utcToZoned(next.awareAt, settings.timeZone) };
 });
 
 resolver.define("resetIncident", async ({ context }) => {
@@ -119,7 +142,15 @@ resolver.define("resetIncident", async ({ context }) => {
   return { incident: null, view: null };
 });
 
+resolver.define("draftNotice", async ({ payload, context }) => {
+  const issue = issueFrom(context);
+  await requireEditPermission(issue.key);
+  return createNoticeDraft({ issueKeyOrId: issue.id, law: payload.packId, audience: payload.audience });
+});
+
 export const handler = resolver.getDefinitions();
+
+export { draftBreachNotice, getBreachClock, listBreachClocks } from "./agent.js";
 
 /** Atlassian Document Format body: one paragraph per line of text. */
 function adf(text) {
@@ -161,10 +192,60 @@ export async function onIssueEvent(event) {
   const incident = autoIncident(created);
   await kvs.set(key, incident);
   const view = assessIncident(settings, incident);
+  await postComment(issueId, startCommentText(view, settings));
+}
+
+async function postComment(issueId, text) {
   const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}/comment`, {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify({ body: adf(startCommentText(view, settings)) }),
+    body: JSON.stringify({ body: adf(text) }),
   });
   if (!res.ok) console.error(`Breach Clock comment failed on ${issueId}: ${res.status}`);
+  return res.ok;
+}
+
+/** Issue status category key ("new", "indeterminate", "done"), or null if the issue is gone. */
+async function statusCategory(issueId) {
+  const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}?fields=status`,
+    { headers: { Accept: "application/json" } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Could not read issue ${issueId} (${res.status})`);
+  const body = await res.json();
+  return body.fields?.status?.statusCategory?.key || "new";
+}
+
+/**
+ * Hourly scheduled trigger: post the reminders now due on every open incident. Resolved
+ * issues are skipped; deleted issues have their record removed. One failing issue does not
+ * stop the others.
+ */
+export async function onSchedule() {
+  const settings = await loadSettings();
+  let cursor;
+  let checked = 0;
+  let posted = 0;
+  do {
+    let q = kvs.query().where("key", WhereConditions.beginsWith("incident:")).limit(50);
+    if (cursor) q = q.cursor(cursor);
+    const page = await q.getMany();
+    for (const { key, value: incident } of page.results) {
+      const issueId = key.slice("incident:".length);
+      try {
+        checked += 1;
+        const view = assessIncident(settings, incident);
+        const due = remindersDue(view, incident);
+        if (due.posts.length === 0) continue;
+        const category = await statusCategory(issueId);
+        if (category === null) { await kvs.delete(key); continue; }
+        if (category === "done") continue;
+        for (const p of due.posts) if (await postComment(issueId, p.text)) posted += 1;
+        await kvs.set(key, { ...incident, reminded: [...(incident.reminded || []), ...due.sent] });
+      } catch (e) {
+        console.error(`Breach Clock reminder check failed for issue ${issueId}: ${e.message}`);
+      }
+    }
+    cursor = page.nextCursor;
+  } while (cursor);
+  console.log(`Breach Clock reminders: ${checked} incidents checked, ${posted} comments posted`);
 }
