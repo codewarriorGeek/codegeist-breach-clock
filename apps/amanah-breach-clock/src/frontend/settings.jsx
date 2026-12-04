@@ -7,11 +7,13 @@
 import React, { useEffect, useState } from "react";
 import ForgeReconciler, {
   Box, Button, ButtonGroup, Checkbox, DynamicTable, Heading, Inline, Label, SectionMessage,
-  Select, Spinner, Stack, Strong, Text, Textfield,
+  Select, Spinner, Stack, Strong, Text, Textfield, xcss,
 } from "@forge/react";
 import { invoke } from "@forge/bridge";
 
 const EMPTY_SYSTEM = { name: "", region: "", categories: "" };
+// Wide enough for "Project name (KEY)" on one line.
+const PROJECT_PICKER = xcss({ width: "280px" });
 
 function App() {
   const [data, setData] = useState(null);
@@ -21,9 +23,15 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [projects, setProjects] = useState(null);
   const [demoProject, setDemoProject] = useState(null);
+  // Text fields are uncontrolled (defaultValue): a controlled UI Kit field round-trips every
+  // keystroke through the bridge and drops characters when typing fast. formKey remounts the
+  // fields whenever settings are replaced from the server; draftKey clears the add-system row.
+  const [formKey, setFormKey] = useState(0);
+  const [draftKey, setDraftKey] = useState(0);
+  const loaded = (next) => { setSettings(next); setFormKey((k) => k + 1); };
 
   useEffect(() => {
-    invoke("getSettings").then((d) => { setData(d); setSettings(d.settings); })
+    invoke("getSettings").then((d) => { setData(d); loaded(d.settings); })
       .catch((e) => setMessage({ appearance: "error", text: e.message }));
   }, []);
 
@@ -37,7 +45,7 @@ function App() {
     setMessage(null);
     try {
       const res = await invoke(name, payload);
-      setSettings(res.settings);
+      loaded(res.settings);
       setMessage({ appearance: "success", text: okText });
     } catch (e) {
       setMessage({ appearance: "error", text: e.message });
@@ -46,27 +54,28 @@ function App() {
     }
   };
 
-  const toggleMarket = (code) => setSettings({
-    ...settings,
-    markets: settings.markets.includes(code)
-      ? settings.markets.filter((m) => m !== code) : [...settings.markets, code],
-  });
+  const toggleMarket = (code) => setSettings((cur) => ({
+    ...cur,
+    markets: cur.markets.includes(code)
+      ? cur.markets.filter((m) => m !== code) : [...cur.markets, code],
+  }));
 
   const addSystem = () => {
     if (!draft.name.trim() || !draft.region.trim()) {
       setMessage({ appearance: "warning", text: "A system needs a name and a cloud region" });
       return;
     }
-    setSettings({ ...settings, systems: [...settings.systems, {
+    setSettings((cur) => ({ ...cur, systems: [...cur.systems, {
       name: draft.name.trim(), region: draft.region.trim(),
       categories: draft.categories.split(",").map((c) => c.trim()).filter(Boolean),
-    }] });
+    }] }));
     setDraft(EMPTY_SYSTEM);
+    setDraftKey((k) => k + 1);
   };
 
-  const removeSystem = (index) => setSettings({
-    ...settings, systems: settings.systems.filter((_, i) => i !== index),
-  });
+  const removeSystem = (index) => setSettings((cur) => ({
+    ...cur, systems: cur.systems.filter((_, i) => i !== index),
+  }));
 
   const controllerOptions = data.countries.map((c) => ({ label: c.name, value: c.code }));
 
@@ -79,7 +88,7 @@ function App() {
     setMessage(null);
     try {
       const res = await invoke("createDemoIncidents", { projectKey: demoProject?.value });
-      setSettings(res.settings);
+      loaded(res.settings);
       setMessage({ appearance: "success", text: `Created ${res.created.join(", ")}. Open any of them: the Breach Clock sidebar shows its clocks. Every clock state is covered: due in 24 hours, due in 6 hours, overdue, waiting for confirmation, and no personal data.` });
     } catch (e) {
       setMessage({ appearance: "error", text: e.message });
@@ -116,9 +125,11 @@ function App() {
             <Box><Button onClick={loadProjects}>Choose a project</Button></Box>
           ) : (
             <Inline space="space.100" alignBlock="end">
-              <Select inputId="demoProject" placeholder="Project"
-                options={projects.map((p) => ({ label: `${p.name} (${p.key})`, value: p.key }))}
-                value={demoProject} onChange={setDemoProject} />
+              <Box xcss={PROJECT_PICKER}>
+                <Select inputId="demoProject" placeholder="Choose a project"
+                  options={projects.map((p) => ({ label: `${p.name} (${p.key})`, value: p.key }))}
+                  value={demoProject} onChange={setDemoProject} />
+              </Box>
               <Button appearance="primary" isDisabled={busy || !demoProject} onClick={createDemo}>
                 Create demo incidents</Button>
             </Inline>
@@ -141,27 +152,27 @@ function App() {
           <Label labelFor="controller">Controller established in</Label>
           <Select inputId="controller" options={controllerOptions} isClearable
             value={controllerOptions.find((o) => o.value === settings.controllerCountry) || null}
-            onChange={(o) => setSettings({ ...settings, controllerCountry: o ? o.value : null })} />
+            onChange={(o) => setSettings((cur) => ({ ...cur, controllerCountry: o ? o.value : null }))} />
         </Stack>
         <Stack space="space.050">
           <Label labelFor="tz">Time zone for deadlines (IANA)</Label>
-          <Textfield id="tz" value={settings.timeZone}
-            onChange={(e) => setSettings({ ...settings, timeZone: e.target.value })} />
+          <Textfield id="tz" key={`tz-${formKey}`} defaultValue={settings.timeZone}
+            onChange={(e) => { const v = e.target.value; setSettings((cur) => ({ ...cur, timeZone: v })); }} />
         </Stack>
         <Stack space="space.050">
           <Label labelFor="dpo">Contact point for notices (name, role, email)</Label>
-          <Textfield id="dpo" value={settings.dpoContact || ""}
-            onChange={(e) => setSettings({ ...settings, dpoContact: e.target.value })} />
+          <Textfield id="dpo" key={`dpo-${formKey}`} defaultValue={settings.dpoContact || ""}
+            onChange={(e) => { const v = e.target.value; setSettings((cur) => ({ ...cur, dpoContact: v })); }} />
         </Stack>
         <Stack space="space.050">
           <Label labelFor="space">Confluence space key for notice drafts</Label>
-          <Textfield id="space" value={settings.noticeSpaceKey || ""}
-            onChange={(e) => setSettings({ ...settings, noticeSpaceKey: e.target.value })} />
+          <Textfield id="space" key={`space-${formKey}`} defaultValue={settings.noticeSpaceKey || ""}
+            onChange={(e) => { const v = e.target.value; setSettings((cur) => ({ ...cur, noticeSpaceKey: v })); }} />
         </Stack>
         <Stack space="space.050">
           <Label labelFor="label">Incident label (starts clocks automatically)</Label>
-          <Textfield id="label" value={settings.incidentLabel}
-            onChange={(e) => setSettings({ ...settings, incidentLabel: e.target.value })} />
+          <Textfield id="label" key={`label-${formKey}`} defaultValue={settings.incidentLabel}
+            onChange={(e) => { const v = e.target.value; setSettings((cur) => ({ ...cur, incidentLabel: v })); }} />
         </Stack>
       </Inline>
 
@@ -186,12 +197,12 @@ function App() {
         />
         <Strong>Add a system</Strong>
         <Inline space="space.100" shouldWrap alignBlock="end">
-          <Textfield placeholder="Name, e.g. CRM" value={draft.name}
-            onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
-          <Textfield placeholder="Region, e.g. eu-central-1" value={draft.region}
-            onChange={(e) => setDraft({ ...draft, region: e.target.value })} />
-          <Textfield placeholder="Categories, comma separated" value={draft.categories}
-            onChange={(e) => setDraft({ ...draft, categories: e.target.value })} />
+          <Textfield placeholder="Name, e.g. CRM" key={`d-name-${draftKey}`} defaultValue=""
+            onChange={(e) => { const v = e.target.value; setDraft((cur) => ({ ...cur, name: v })); }} />
+          <Textfield placeholder="Region, e.g. eu-central-1" key={`d-region-${draftKey}`} defaultValue=""
+            onChange={(e) => { const v = e.target.value; setDraft((cur) => ({ ...cur, region: v })); }} />
+          <Textfield placeholder="Categories, comma separated" key={`d-categories-${draftKey}`} defaultValue=""
+            onChange={(e) => { const v = e.target.value; setDraft((cur) => ({ ...cur, categories: v })); }} />
           <Button onClick={addSystem}>Add</Button>
         </Inline>
         <Text>Remember to save after adding or removing systems.</Text>
