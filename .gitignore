@@ -17,4 +17,5 @@ build-session/transcript.txt
 build-session/chat-log.txt
 
 # Forge Remote Agents webinar capture (Atlassian material, other people's messages)
-remote-agents-session/
+remote-agents-session/*
+!remote-agents-session/notes.md
