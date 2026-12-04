@@ -107,7 +107,7 @@ export function buildNotice({ view, clock, contents, settings, incident, issue, 
     value ? escapeXml(value) : `<strong>${TO_COMPLETE}</strong>`}</td></tr>`;
 
   const parts = [];
-  parts.push(`<ac:structured-macro ac:name="warning"><ac:rich-text-body><p><strong>${
+  parts.push(`<ac:structured-macro ac:name="note"><ac:rich-text-body><p><strong>${
     bilingual("Draft for review. Not sent.", "draft", ar)}</strong> Prepared by Amanah Breach Clock from ${
     escapeXml(issue.key)} on ${escapeXml(now.toISOString().slice(0, 16).replace("T", " "))} UTC. A person must check every line, complete the marked items and file the notice through the ${
     escapeXml(recipient)} channel. ${escapeXml(view.disclaimer)}</p></ac:rich-text-body></ac:structured-macro>`);
@@ -116,7 +116,7 @@ export function buildNotice({ view, clock, contents, settings, incident, issue, 
     + row("Law and article", "law", `${clock.law} ${clock.article}`)
     + row("Recipient", "recipient", recipient)
     + row("Deadline", "deadline", clock.deadlineLocal
-      ? `${clock.deadlineLocal} (UTC ${clock.deadlineUtc.replace("T", " ").replace("Z", "")})${
+      ? `${clock.deadlineLocal} (UTC ${clock.deadlineUtc.replace("T", " ").slice(0, 16)})${
         clock.hijriEn ? `; ${clock.hijriEn}` : ""}`
       : clock.rule)
     + row("Became aware", "aware", facts.awareLine)

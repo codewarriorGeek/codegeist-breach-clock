@@ -35,6 +35,8 @@ describe("notice drafts", () => {
   it("says it is a draft that was not sent, and fills only known facts", () => {
     const { body } = noticeFor("eu-gdpr");
     expect(body).toMatch(/Draft for review\. Not sent\./);
+    expect(body).toContain('ac:name="note"'); // yellow box: a draft, not an error
+    expect(body).toMatch(/\(UTC \d{4}-\d{2}-\d{2} \d{2}:\d{2}\)/); // minutes, no seconds
     expect(body).toMatch(/Support transcripts \(S3\) \(eu-central-1, DE\)/);
     expect(body).toMatch(/contact details, support conversations/);
     expect(body).toMatch(/Layla Al-Harbi/);
