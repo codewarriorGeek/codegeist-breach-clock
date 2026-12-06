@@ -1,0 +1,29 @@
+[Unit]
+Description=Amanah Breach Clock remote agent (Forge agent connector, A2A)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=breachagent
+Group=breachagent
+WorkingDirectory=/opt/breach-agent/app
+Environment=PORT=3932
+Environment=FORGE_APP_ID=728a1c44-54a2-4909-bd25-e1937d6d1c5e
+Environment=NODE_ENV=production
+ExecStart=/opt/node24/bin/node apps/breach-agent/src/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target

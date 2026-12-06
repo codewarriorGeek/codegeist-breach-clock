@@ -58,6 +58,28 @@ modules:
         - get-breach-clock
         - list-breach-clocks
         - draft-breach-notice
+  rovo:agentConnector:
+    - key: breach-clock-remote-agent
+      name: Breach Clock Agent
+      description: Assign me an incident or attach me to a workflow step. I show which privacy laws apply and when each notice is due, confirm the facts with you, draft the notices for review and never send anything.
+      productContexts:
+        - jira
+      protocols:
+        agent2Agent:
+          version: "1.0"
+          jsonRpcTransport:
+            endpoint: breach-agent-a2a
+            streaming: true
+  endpoint:
+    - key: breach-agent-a2a
+      remote: breach-agent
+      route:
+        path: /a2a/json-rpc
+      auth:
+        appSystemToken:
+          enabled: true
+        appUserToken:
+          enabled: true
   action:
     - key: get-breach-clock
       name: Get the breach clock for an issue
@@ -136,6 +158,11 @@ modules:
       handler: index.handler
     - key: on-issue
       handler: index.onIssueEvent
+remotes:
+  - key: breach-agent
+    baseUrl: ${REMOTE_BASE_URL}
+    operations:
+      - compute
 resources:
   - key: panel
     path: src/frontend/panel.jsx
@@ -150,6 +177,11 @@ permissions:
     - write:jira-work
     - read:space:confluence
     - write:page:confluence
+    - read:app-user-token
+    - read:app-system-token
+environment:
+  variables:
+    - REMOTE_BASE_URL
 app:
   runtime:
     name: nodejs24.x

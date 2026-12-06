@@ -5,7 +5,7 @@
  */
 import api, { route } from "@forge/api";
 import { kvs } from "@forge/kvs";
-import { DEFAULT_SETTINGS, assessIncident, normaliseSettings } from "./core.js";
+import { DEFAULT_SETTINGS, assessIncident, normaliseSettings, pickClock } from "./core.js";
 import { buildNotice, countToComplete } from "./notice.js";
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
 
@@ -42,19 +42,6 @@ export async function clockForIssue(issueKeyOrId) {
   const incident = await kvs.get(`incident:${issue.id}`);
   return { issue, settings, incident: incident || null,
     view: incident ? assessIncident(settings, incident) : null };
-}
-
-/** Pick the clock a notice is for. `law` may be a pack id ("eu-gdpr") or a name ("EU GDPR"). */
-export function pickClock(view, law, audience = "regulator") {
-  const want = String(law || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const matches = view.clocks.filter((c) => c.audience === audience && (
-    !want || c.packId.replace(/-/g, "") === want || c.law.toLowerCase().replace(/[^a-z0-9]/g, "") === want));
-  if (matches.length === 0) {
-    const options = [...new Set(view.clocks.map((c) => c.law))].join(", ");
-    throw new Error(`No ${audience} clock for "${law}" on this issue. Laws with clocks: ${options || "none"}`);
-  }
-  // With no law named, take the soonest fixed deadline that is not yet marked notified.
-  return matches.find((c) => c.deadlineUtc && c.state !== "notified") || matches[0];
 }
 
 async function spaceIdFor(spaceKey) {
