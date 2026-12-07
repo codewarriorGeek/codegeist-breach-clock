@@ -198,7 +198,9 @@ resolver.define("draftNotice", async ({ payload, context }) => {
 
 export const handler = resolver.getDefinitions();
 
-export { draftBreachNotice, getBreachClock, listBreachClocks } from "./agent.js";
+export {
+  confirmBreachFacts, draftBreachNotice, getBreachClock, listBreachClocks, startBreachResponse,
+} from "./agent.js";
 
 /** Atlassian Document Format body: one paragraph per line of text. */
 function adf(text) {

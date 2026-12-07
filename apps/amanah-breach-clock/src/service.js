@@ -54,6 +54,76 @@ async function spaceIdFor(spaceKey) {
   return space.id;
 }
 
+/** Create an unpublished Confluence draft as the user. Returns { id, url }. */
+export async function createConfluenceDraft(spaceKey, title, storageBody) {
+  const spaceId = await spaceIdFor(spaceKey);
+  const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages`, {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify({ spaceId, status: "draft", title,
+      body: { representation: "storage", value: storageBody } }),
+  });
+  if (!res.ok) throw new Error(`Confluence did not accept the draft (${res.status}): ${(await res.text()).slice(0, 200)}`);
+  const page = await res.json();
+  const base = page._links?.base || "";
+  const url = page._links?.editui ? `${base}${page._links.editui}` : `${base}${page._links?.webui || ""}`;
+  return { id: page.id, url };
+}
+
+/** Plain text of an Atlassian Document Format value (for name matching only). */
+function adfText(node) {
+  if (!node) return "";
+  if (typeof node === "string") return node;
+  if (node.text) return node.text;
+  return (node.content || []).map(adfText).join(node.type === "paragraph" ? "\n" : " ");
+}
+
+/**
+ * The Atlassian calls the agent's incident response needs (see respond.js), bound to one issue
+ * the user can see. Reads and drafts run as the user; the team comment is posted as the app.
+ */
+export async function responseIO(issueKeyOrId, invoker) {
+  const res = await api.asUser().requestJira(
+    route`/rest/api/3/issue/${issueKeyOrId}?fields=summary,status,created,description`,
+    { headers: { Accept: "application/json" } },
+  );
+  if (res.status === 404 || res.status === 403) {
+    throw new Error(`Issue ${issueKeyOrId} was not found or you do not have permission to see it`);
+  }
+  if (!res.ok) throw new Error(`Could not read issue ${issueKeyOrId} (${res.status})`);
+  const body = await res.json();
+  const site = body.self ? body.self.split("/rest/")[0] : "";
+  const issue = {
+    id: body.id, key: body.key, summary: body.fields?.summary || "", created: body.fields?.created || null,
+    description: adfText(body.fields?.description).slice(0, 20_000),
+    url: site ? `${site}/browse/${body.key}` : "",
+  };
+  const key = `incident:${issue.id}`;
+  return {
+    issue,
+    invoker: invoker || null,
+    loadSettings,
+    getIncident: async () => (await kvs.get(key)) || null,
+    setIncident: (record) => kvs.set(key, record),
+    canEdit: async () => {
+      const r = await api.asUser().requestJira(
+        route`/rest/api/3/mypermissions?issueKey=${issue.key}&permissions=EDIT_ISSUES`,
+        { headers: { Accept: "application/json" } });
+      if (!r.ok) return false;
+      return Boolean((await r.json()).permissions?.EDIT_ISSUES?.havePermission);
+    },
+    createDraft: createConfluenceDraft,
+    comment: async (adf) => {
+      const r = await api.asApp().requestJira(route`/rest/api/3/issue/${issue.id}/comment`, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ body: adf }),
+      });
+      return r.ok;
+    },
+  };
+}
+
 /**
  * Create the notice as a Confluence DRAFT (status "draft": nobody else sees it until a person
  * publishes it), record it on the incident and post a short comment on the issue.
@@ -69,18 +139,8 @@ export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulat
   const contents = NOTICE_CONTENTS[clock.packId]?.[clock.audience];
   if (!contents) throw new Error(`No notice template for ${clock.law} (${clock.audience}) yet`);
   const { title, body } = buildNotice({ view, clock, contents, settings, incident, issue });
-  const spaceId = await spaceIdFor(settings.noticeSpaceKey);
-  const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages`, {
-    method: "POST",
-    headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify({ spaceId, status: "draft", title,
-      body: { representation: "storage", value: body } }),
-  });
-  if (!res.ok) throw new Error(`Confluence did not accept the draft (${res.status}): ${(await res.text()).slice(0, 200)}`);
-  const page = await res.json();
-  const base = page._links?.base || "";
-  const url = page._links?.editui ? `${base}${page._links.editui}` : `${base}${page._links?.webui || ""}`;
-  const record = { pageId: page.id, title, url, by: null, at: new Date().toISOString() };
+  const { id: pageId, url } = await createConfluenceDraft(settings.noticeSpaceKey, title, body);
+  const record = { pageId, title, url, by: null, at: new Date().toISOString() };
   const key = `incident:${issue.id}`;
   const fresh = (await kvs.get(key)) || incident;
   await kvs.set(key, { ...fresh, drafts: { ...(fresh.drafts || {}), [`${clock.packId}:${clock.audience}`]: record } });

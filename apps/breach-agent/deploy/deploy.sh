@@ -12,7 +12,7 @@ trap 'rm -rf "$STAGE"' EXIT
 npm test
 mkdir -p "$STAGE/apps/breach-agent" "$STAGE/apps/amanah-breach-clock/src"
 cp -r src "$STAGE/apps/breach-agent/"
-cp "$ROOT"/apps/amanah-breach-clock/src/{core.js,notice.js,notice-contents.json} "$STAGE/apps/amanah-breach-clock/src/"
+cp "$ROOT"/apps/amanah-breach-clock/src/{core.js,notice.js,notice-contents.json,reply.js,text.js} "$STAGE/apps/amanah-breach-clock/src/"
 node -e 'const p=require("./package.json"); delete p.dependencies["@amanah/engine"]; delete p.scripts; console.log(JSON.stringify(p,null,2))' > "$STAGE/package.json"
 cp package-lock.json "$STAGE/"
 (cd "$STAGE" && npm install --omit=dev --ignore-scripts --no-audit --no-fund >/dev/null)

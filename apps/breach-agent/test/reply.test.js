@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseReply, suggestSystems } from "../src/reply.js";
+import { parseReply, suggestSystems } from "../../amanah-breach-clock/src/reply.js";
 import { DEMO_SETTINGS, normaliseSettings } from "../../amanah-breach-clock/src/core.js";
 
 const settings = normaliseSettings(DEMO_SETTINGS);

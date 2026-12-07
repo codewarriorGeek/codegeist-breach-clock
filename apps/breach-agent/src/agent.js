@@ -24,10 +24,10 @@ import {
 import { buildNotice, countToComplete } from "../../amanah-breach-clock/src/notice.js";
 import NOTICE_CONTENTS from "../../amanah-breach-clock/src/notice-contents.json" with { type: "json" };
 import { atlassianClient } from "./atlassian.js";
-import { parseReply, suggestSystems } from "./reply.js";
+import { parseReply, suggestSystems } from "../../amanah-breach-clock/src/reply.js";
 import {
   clocksMarkdown, commentAdf, confirmPrompt, lawsMarkdown, nextClock, summaryLines,
-} from "./text.js";
+} from "../../amanah-breach-clock/src/text.js";
 
 const MAX_DRAFTS = 3;
 const MAX_TRIES = 3;

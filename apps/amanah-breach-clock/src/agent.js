@@ -6,7 +6,8 @@
 import api, { route } from "@forge/api";
 import { WhereConditions, kvs } from "@forge/kvs";
 import { assessIncident, boardText, clockFactsText } from "./core.js";
-import { clockForIssue, createNoticeDraft, loadSettings } from "./service.js";
+import { clockForIssue, createNoticeDraft, loadSettings, responseIO } from "./service.js";
+import { confirmResponse, startResponse } from "./respond.js";
 
 function issueKeyFrom(payload) {
   const key = payload.issueKey || payload.context?.jira?.issueKey;
@@ -68,5 +69,28 @@ export function draftBreachNotice(payload) {
     const r = await createNoticeDraft({ issueKeyOrId: issueKeyFrom(payload), law: payload.law,
       audience: payload.audience === "individuals" ? "individuals" : "regulator" });
     return `Created a Confluence DRAFT "${r.title}" with ${r.toComplete} items marked [To complete]. It is not published and nothing was sent to any regulator or person. Link: ${r.url}`;
+  });
+}
+
+function invokerFrom(payload, context) {
+  return context?.principal?.accountId || payload?.context?.accountId || payload?.context?.principal?.accountId || null;
+}
+
+/**
+ * UPDATE, step 1 of the incident response (assignment, workflow trigger or "handle this"):
+ * start the clock fail-safe if needed, show the laws, ask a person to confirm the facts.
+ */
+export function startBreachResponse(payload, context) {
+  return safe(async () => {
+    const io = await responseIO(issueKeyFrom(payload), invokerFrom(payload, context));
+    return (await startResponse(io)).text;
+  });
+}
+
+/** UPDATE, step 2: apply the person's reply, draft the notices, post the team comment. */
+export function confirmBreachFacts(payload, context) {
+  return safe(async () => {
+    const io = await responseIO(issueKeyFrom(payload), invokerFrom(payload, context));
+    return (await confirmResponse(io, String(payload.reply ?? ""))).text;
   });
 }

@@ -4,7 +4,7 @@
  * of the issue text is a whole-word match on system names, so nothing written in a ticket
  * can change what the agent does.
  */
-import { zonedToUtc } from "../../amanah-breach-clock/src/core.js";
+import { zonedToUtc } from "./core.js";
 
 /** Words a system can be recognised by: its full name, the part before "(", and the part inside. */
 function namesFor(system) {
