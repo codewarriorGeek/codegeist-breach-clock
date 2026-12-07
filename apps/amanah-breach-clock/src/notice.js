@@ -37,8 +37,37 @@ export function escapeXml(text) {
     .replace(/"/g, "&quot;");
 }
 
+/**
+ * The same fact is worded differently in each law. Each notice item key maps to one plain fact,
+ * so a person answers it once and the answer fills every notice that needs it.
+ */
+export const FACTS = {
+  what_happened: { label: "What happened (nature of the breach)", keys: ["nature_of_breach", "breach_description", "breach_nature_and_form", "breach_nature_and_extent", "incident_description", "breach_notice", "updated_description"] },
+  people_affected: { label: "Who is affected, and roughly how many people", keys: ["data_subjects_categories_and_count", "data_subject_count", "affected_count_and_records"] },
+  data_affected: { label: "Which personal data, and roughly how many records", keys: ["records_categories_and_count", "data_categories_and_types", "personal_info_types"] },
+  when_happened: { label: "When and where it happened", keys: ["breach_date_time", "breach_timing_and_location", "breach_date"] },
+  awareness: { label: "When the organisation became aware", keys: ["awareness_time"] },
+  consequences: { label: "Likely consequences for the people affected", keys: ["likely_consequences", "risks_and_impact", "potential_risks", "likely_impact", "likely_effects"] },
+  measures: { label: "Measures taken or proposed", keys: ["measures_taken_or_proposed", "mitigation_measures_taken", "measures_taken", "mitigation_measures", "corrective_measures"] },
+  prevention: { label: "Steps to stop it happening again", keys: ["recurrence_prevention"] },
+  causes: { label: "Causes, and who did it if known", keys: ["facts_and_causes", "breach_causes", "findings_on_perpetrator"] },
+  advice: { label: "Advice for the people affected", keys: ["recommendations_for_individual", "safety_measures_for_individual"] },
+  contact: { label: "Contact point (DPO or similar)", keys: ["contact_point", "contact_person", "dpo_details", "business_name_and_contact"] },
+  individuals_told: { label: "Whether and when people were told", keys: ["individuals_notified_statement", "individual_intimation_report", "notice_date"] },
+  delay_reasons: { label: "Reasons for any delay", keys: ["reasons_for_delay", "delay_justification", "law_enforcement_delay"] },
+  documents: { label: "Supporting documents", keys: ["supporting_documents", "sample_notice_copy"] },
+  other: { label: "Other items the regulator asks for", keys: ["other_office_requirements", "credit_bureau_contacts", "identity_theft_services_offer"] },
+};
+
+const FACT_OF = Object.fromEntries(Object.entries(FACTS).flatMap(([fact, f]) => f.keys.map((k) => [k, fact])));
+
+/** The plain fact a notice item belongs to (its own key when unmapped). */
+export function factKey(itemKey) {
+  return FACT_OF[itemKey] || itemKey;
+}
+
 /** Items that ask why a notice is late. Only required once the deadline has passed. */
-const DELAY_KEYS = new Set(["reasons_for_delay", "delay_justification"]);
+export const DELAY_KEYS = new Set(["reasons_for_delay", "delay_justification"]);
 
 /**
  * What the app knows for a required item, by exact item key (see src/notice-contents.json).
@@ -46,8 +75,12 @@ const DELAY_KEYS = new Set(["reasons_for_delay", "delay_justification"]);
  * "Known so far" and the item keeps its [To complete] marker. The Data Map says what a
  * system holds, not what was taken, so data categories are never a full answer.
  */
-function prefill(item, facts) {
+export function prefill(item, facts) {
   const known = (value, full = false) => (value ? { value, full } : null);
+  const answer = (facts.answers || {})[factKey(item.key)] || (facts.answers || {})[item.key];
+  if (answer?.value) {
+    return known(`${answer.value}${answer.sourceKey ? ` (from ${answer.sourceKey})` : ""}`, true);
+  }
   switch (item.key) {
     case "awareness_time": return known(facts.awareLine, true);
     case "contact_point":
@@ -71,6 +104,24 @@ function bilingual(en, arKey, ar) {
   return ar ? `${escapeXml(en)} / <span dir="rtl">${escapeXml(AR[arKey])}</span>` : escapeXml(en);
 }
 
+/** The facts the app holds for one notice (see prefill). */
+export function noticeFacts({ view, clock, settings, incident }) {
+  const systems = view.systems || [];
+  const categories = [...new Set(systems.flatMap((s) => s.categories || []))].join(", ");
+  return {
+    awareLine: `${incident.awareAt.replace("T", " ").slice(0, 16)} UTC`,
+    systemsLine: systems.map((s) => `${s.name} (${s.region}, ${s.country})`).join("; "),
+    categories: categories || null,
+    contact: settings.dpoContact || null,
+    individualsNotified: (() => {
+      const d = (incident.done || {})[`${clock.packId}:individuals`];
+      return d ? `Marked notified in Breach Clock on ${d.at.replace("T", " ").slice(0, 16)} UTC.`
+        : "Not marked notified in Breach Clock yet.";
+    })(),
+    answers: incident.answers || {},
+  };
+}
+
 /**
  * @param o.view       assessIncident() result
  * @param o.clock      one entry of view.clocks
@@ -85,19 +136,7 @@ export function buildNotice({ view, clock, contents, settings, incident, issue, 
   const ar = clock.packId === "sa-pdpl";
   const law = view.laws.find((l) => l.id === clock.packId) || { name: clock.law, regulator: "" };
   const recipient = clock.audience === "regulator" ? law.regulator : "Affected individuals";
-  const systems = view.systems || [];
-  const categories = [...new Set(systems.flatMap((s) => s.categories || []))].join(", ");
-  const facts = {
-    awareLine: `${incident.awareAt.replace("T", " ").slice(0, 16)} UTC`,
-    systemsLine: systems.map((s) => `${s.name} (${s.region}, ${s.country})`).join("; "),
-    categories: categories || null,
-    contact: settings.dpoContact || null,
-    individualsNotified: (() => {
-      const d = (incident.done || {})[`${clock.packId}:individuals`];
-      return d ? `Marked notified in Breach Clock on ${d.at.replace("T", " ").slice(0, 16)} UTC.`
-        : "Not marked notified in Breach Clock yet.";
-    })(),
-  };
+  const facts = noticeFacts({ view, clock, settings, incident });
   const overdue = clock.state === "overdue"
     || (clock.deadlineUtc && new Date(clock.deadlineUtc) < now);
   const audienceWord = clock.audience === "regulator" ? "regulator" : "individuals";

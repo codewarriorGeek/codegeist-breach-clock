@@ -1,0 +1,149 @@
+{
+  "checked_on": "2026-12-07",
+  "rules": [
+    {
+      "pack": "eu-gdpr",
+      "audience": "regulator",
+      "article": "GDPR Art. 33(1)",
+      "quote": "the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach to the supervisory authority ... unless the personal data breach is unlikely to result in a risk ...",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_33",
+      "source_title": "Regulation (EU) 2016/679 (GDPR), OJ L 119, 4.5.2016, Article 33, EUR-Lex HTML",
+      "official_language_note": "English is an authentic language of the Regulation (all EU official languages are equally authentic). EUR-Lex 'ALL' page read today: no amending act; current consolidated version is still 04/05/2016 (only corrigenda R(01)-R(03)). Digital Omnibus 2025/0360(COD) (COM(2025) 837), which proposes to amend the GDPR, shows 'Awaiting committee decision' on the EP Legislative Observatory today, so it is not law.",
+      "checked": "2026-12-07",
+      "ours_matches": "faithful-shortening",
+      "difference": "Not a substantive difference. Ours paraphrases the delay sentence ('if later than 72 hours, accompanied by reasons for the delay'; official: 'Where the notification to the supervisory authority is not made within 72 hours, it shall be accompanied by reasons for the delay.') and appends Art. 33(2) for processors. Hours (72), article, condition (risk threshold, Art. 55 authority) all match."
+    },
+    {
+      "pack": "eu-gdpr",
+      "audience": "individuals",
+      "article": "GDPR Art. 34(1)",
+      "quote": "When the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall communicate the personal data breach to the data subject without undue delay.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_34",
+      "source_title": "Regulation (EU) 2016/679 (GDPR), OJ L 119, 4.5.2016, Article 34, EUR-Lex HTML",
+      "official_language_note": "English is an authentic language; no amendment to Art. 34 in force (same EUR-Lex status check as Art. 33).",
+      "checked": "2026-12-07",
+      "ours_matches": "verbatim",
+      "difference": null
+    },
+    {
+      "pack": "uk-gdpr",
+      "audience": "regulator",
+      "article": "UK GDPR Art. 33(1)",
+      "quote": "the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach to the Commission, unless the personal data breach is unlikely to result in a risk ...",
+      "source_url": "https://www.legislation.gov.uk/eur/2016/679/article/33",
+      "source_title": "UK GDPR (retained Regulation (EU) 2016/679), Article 33, legislation.gov.uk, latest available (revised) version",
+      "official_language_note": "English original. Quote drops legislation.gov.uk's amendment markers ([F3 the [F4 Commission]]); 'the Commission' substituted from 30.9.2026 by S.I. 2026/386. Page states 'no known outstanding effects' for Art. 33.",
+      "checked": "2026-12-07",
+      "ours_matches": "faithful-shortening",
+      "difference": "Not a substantive difference. Ours paraphrases 'Where the notification under this paragraph is not made within 72 hours, it shall be accompanied by reasons for the delay' as 'later notifications must be accompanied by reasons for the delay' and appends Art. 33(2). Hours, article, threshold and recipient (Information Commission) match."
+    },
+    {
+      "pack": "uk-gdpr",
+      "audience": "individuals",
+      "article": "UK GDPR Art. 34(1)",
+      "quote": "When the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall communicate the personal data breach to the data subject without undue delay.",
+      "source_url": "https://www.legislation.gov.uk/eur/2016/679/article/34",
+      "source_title": "UK GDPR (retained Regulation (EU) 2016/679), Article 34, legislation.gov.uk, latest available (revised) version",
+      "official_language_note": "English original. Page states 'no known outstanding effects' for Art. 34.",
+      "checked": "2026-12-07",
+      "ours_matches": "verbatim",
+      "difference": null
+    },
+    {
+      "pack": "sa-pdpl",
+      "audience": "regulator",
+      "article": "PDPL Implementing Regulation Art. 24(1)-(2) (under PDPL Art. 20(1))",
+      "quote": "The Controller shall notify the Competent Authority within a delay not exceeding (72) hours of becoming aware of the incident, if such incident potentially causes harm to the Personal Data, or to Data Subject or conflict with their rights or interests.",
+      "source_url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf#page=16",
+      "source_title": "Implementing Regulation of the Personal Data Protection Law, English, SDAIA (PDF dated 16 Jul 2025), Article 24, p. 16",
+      "official_language_note": "English translation published by SDAIA (the official English version on SDAIA's site); the PDF itself carries no statement on which language prevails; the Arabic text is the authoritative one under general Saudi practice (not stated in the PDF). Parent provision, PDPL Art. 20(1) (SDAIA English PDF, p. 9): 'The Controller shall notify the Competent Authority upon knowing of any breach, damage, or illegal access to personal data, in accordance with the Regulations.' Art. 24(2): if information cannot be provided within (72) hours, 'it shall provide it as soon as possible, along with justifications for the delay.' The PDF served today is still the Jul 2025 file; the Oct-Nov 2026 draft amendments are not reflected in it.",
+      "checked": "2026-12-07",
+      "ours_matches": "faithful-shortening",
+      "difference": "Not a substantive difference. Ours says 'within a period not exceeding 72 hours'; the official English says 'within a delay not exceeding (72) hours'. Do not present ours as a quotation. Hours (72), harm condition and article numbers match; the 24(2) paraphrase is faithful."
+    },
+    {
+      "pack": "sa-pdpl",
+      "audience": "individuals",
+      "article": "PDPL Implementing Regulation Art. 24(5) (under PDPL Art. 20(2))",
+      "quote": "The Controller shall, without undue delay, notify the Data Subject of a Personal Data Breach, if it may cause damage to their data or conflict with their rights or interests, provided that the notification is in simple and clear language ...",
+      "source_url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf#page=16",
+      "source_title": "Implementing Regulation of the Personal Data Protection Law, English, SDAIA (PDF dated 16 Jul 2025), Article 24(5), pp. 16-17",
+      "official_language_note": "English translation published by SDAIA; Arabic is authoritative (general practice, not stated in the PDF). PDPL Art. 20(2) (p. 9) words the trigger as breach 'that would cause damage to their data or cause prejudice to their rights and interests'.",
+      "checked": "2026-12-07",
+      "ours_matches": "verbatim",
+      "difference": null
+    },
+    {
+      "pack": "ae-pdpl",
+      "audience": "regulator",
+      "article": "Federal Decree-Law No. 45 of 2021, Art. 9(1)",
+      "quote": "the Controller shall, at the time it becomes aware of ... any breach or violation of Personal Data ... that would prejudice the privacy, confidentiality and security of data, notify the Bureau ... within the period and in accordance with the measures ... set by the Executive Regulations ...",
+      "source_url": "https://uaelegislation.gov.ae/en/legislations/1972",
+      "source_title": "Federal Decree by Law No. (45) of 2021 Concerning the Protection of Personal Data, Article (9) Reporting Personal Data Breach, UAE Legislation portal (English)",
+      "official_language_note": "Official English translation on uaelegislation.gov.ae; the page's disclaimer says the original Arabic text prevails in case of conflict. The page has no per-article anchor; Art. 9 is in the law text loaded on that page. The portal's 'Related legislations' list (read today) shows no Executive Regulations for this Decree-Law, so no period has been set.",
+      "checked": "2026-12-07",
+      "ours_matches": "faithful-shortening",
+      "difference": "Not a substantive difference. Ours says 'upon becoming aware' (official: 'at the time it becomes aware') and summarises the delegation to the Executive Regulations; 'no fixed number of hours' is correct. hours=null is correct."
+    },
+    {
+      "pack": "ae-pdpl",
+      "audience": "individuals",
+      "article": "Federal Decree-Law No. 45 of 2021, Art. 9(2)",
+      "quote": "the Controller shall notify the Data Subject in the event that the violation or breach would prejudice the privacy and confidentiality of the security of his/her Personal Data within the period and in accordance with the measures and requirements set by the Executive Regulations ...",
+      "source_url": "https://uaelegislation.gov.ae/en/legislations/1972",
+      "source_title": "Federal Decree by Law No. (45) of 2021 Concerning the Protection of Personal Data, Article (9)(2), UAE Legislation portal (English)",
+      "official_language_note": "Official English translation on uaelegislation.gov.ae; Arabic text prevails per the portal disclaimer. No Executive Regulations listed on the portal today.",
+      "checked": "2026-12-07",
+      "ours_matches": "faithful-shortening",
+      "difference": "Not a substantive difference. Ours drops 'and requirements' and the closing duty to 'inform him/her of the measures taken by it' (which is in our condition field)."
+    },
+    {
+      "pack": "in-dpdp",
+      "audience": "regulator",
+      "article": "DPDP Act 2023 s. 8(6); DPDP Rules 2025, Rule 7(2)",
+      "quote": "the Data Fiduciary shall intimate to the Board ... (a) without delay, a description of the breach ... (b) within seventy-two hours of becoming aware of the breach, or within such longer period as the Board may allow on a request made in writing ...",
+      "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf#page=26",
+      "source_title": "Digital Personal Data Protection Rules, 2025, G.S.R. 846(E), Gazette of India Extraordinary, 13 Nov 2025 (MeitY copy), Rule 7(2), p. 26",
+      "official_language_note": "Bilingual Gazette; the English text is an official Gazette text. Parent provision, DPDP Act 2023 s. 8(6) (Gazette, 11 Aug 2023, MeitY copy p. 7): 'In the event of a personal data breach, the Data Fiduciary shall give the Board and each affected Data Principal, intimation of such breach in such form and manner as may be prescribed.' Not in force today: Rule 1(4) brings Rule 7 into force 'eighteen months after the date of publication' (about 13 May 2027).",
+      "checked": "2026-12-07",
+      "ours_matches": "faithful-shortening",
+      "difference": "Not a substantive difference. Ours lists the (a) description items and the six (b)(i)-(vi) items in condensed form; hours (72), the Board's power to allow a longer period, the two-stage structure and 'no risk threshold' all match."
+    },
+    {
+      "pack": "in-dpdp",
+      "audience": "individuals",
+      "article": "DPDP Act 2023 s. 8(6); DPDP Rules 2025, Rule 7(1)",
+      "quote": "On becoming aware of any personal data breach, the Data Fiduciary shall, to the best of its knowledge, intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account ...",
+      "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf#page=26",
+      "source_title": "Digital Personal Data Protection Rules, 2025, G.S.R. 846(E), Gazette of India Extraordinary, 13 Nov 2025 (MeitY copy), Rule 7(1), p. 26",
+      "official_language_note": "Official Gazette English text. Not in force today (Rule 1(4): eighteen months after publication, about 13 May 2027).",
+      "checked": "2026-12-07",
+      "ours_matches": "faithful-shortening",
+      "difference": "Not a substantive difference. Ours says 'concisely and in plain language' (official: 'in a concise, clear and plain manner') and condenses items (a)-(e) faithfully. hours=null is correct."
+    },
+    {
+      "pack": "us-ca-ccpa",
+      "audience": "regulator",
+      "article": "Cal. Civ. Code § 1798.82(f)",
+      "quote": "An individual or business that is required to issue a security breach notification ... to more than 500 California residents as a result of a single breach ... shall electronically submit a single sample copy ... to the Attorney General within 15 calendar days of notifying affected consumers ...",
+      "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82",
+      "source_title": "California Civil Code § 1798.82, California Legislative Information (as amended by Stats. 2025, Ch. 319, SB 446, effective January 1, 2026)",
+      "official_language_note": "English original. The page shows a single version of the section; history line: 'Amended by Stats. 2025, Ch. 319, Sec. 1. (SB 446) Effective January 1, 2026.' No subsection anchors on leginfo.",
+      "checked": "2026-12-07",
+      "ours_matches": "faithful-shortening",
+      "difference": "Not a substantive difference. Ours writes 'one sample copy of the notice (without PII)' for 'a single sample copy of that security breach notification, excluding any personally identifiable information'. Article, 500-resident trigger, 15 calendar days from consumer notice all match."
+    },
+    {
+      "pack": "us-ca-ccpa",
+      "audience": "individuals",
+      "article": "Cal. Civ. Code § 1798.82(a)(2)(A)",
+      "quote": "Subject to subparagraph (B), the disclosure required by this subdivision shall be made within 30 calendar days of discovery or notification of the data breach.",
+      "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82",
+      "source_title": "California Civil Code § 1798.82, California Legislative Information (as amended by SB 446, effective January 1, 2026)",
+      "official_language_note": "English original. Subparagraph (B): 'An individual or business may delay the disclosure required by this subdivision to accommodate the legitimate needs of law enforcement, pursuant to subdivision (c), or as necessary to determine the scope of the breach and restore the reasonable integrity of the data system.'",
+      "checked": "2026-12-07",
+      "ours_matches": "faithful-shortening",
+      "difference": "Not a substantive difference. Ours is word for word except it drops 'Subject to subparagraph (B), the disclosure required by this subdivision shall be made'; the (B) delay allowance is in our condition field. Minor: hours=720 treats 30 calendar days as exactly 720 hours; the statute counts calendar days."
+    }
+  ]
+}

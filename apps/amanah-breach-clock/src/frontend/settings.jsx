@@ -7,7 +7,7 @@
 import React, { useEffect, useState } from "react";
 import ForgeReconciler, {
   Box, Button, ButtonGroup, Checkbox, DynamicTable, Heading, Inline, Label, SectionMessage,
-  Select, Spinner, Stack, Strong, Text, Textfield, xcss,
+  Select, Spinner, Stack, Strong, Text, Textfield, UserPicker, xcss,
 } from "@forge/react";
 import { invoke } from "@forge/bridge";
 
@@ -97,6 +97,20 @@ function App() {
     }
   };
 
+  const startDrill = async () => {
+    setBusy(true);
+    setMessage(null);
+    try {
+      const res = await invoke("startDrill", { projectKey: demoProject?.value });
+      loaded(res.settings);
+      setMessage({ appearance: "success", text: `Practice drill ${res.created} started: its clock is running now. Run the response as if it were real; the Breach Clock panel on ${res.created} scores it out of 100.` });
+    } catch (e) {
+      setMessage({ appearance: "error", text: e.message });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <Stack space="space.300">
       <Heading size="large">Amanah Breach Clock settings</Heading>
@@ -120,7 +134,7 @@ function App() {
 
       <SectionMessage appearance="discovery" title="Judge mode: try it in one minute">
         <Stack space="space.100">
-          <Text>Creates five fictional incidents in a project you choose, with clocks already running in every state, and loads the demo company (a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany).</Text>
+          <Text>Creates five fictional incidents in a project you choose, with clocks already running in every state, and loads the demo company (a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany). Or start a practice drill: one fictional incident whose clock starts now, scored out of 100.</Text>
           {projects === null ? (
             <Box><Button onClick={loadProjects}>Choose a project</Button></Box>
           ) : (
@@ -132,6 +146,8 @@ function App() {
               </Box>
               <Button appearance="primary" isDisabled={busy || !demoProject} onClick={createDemo}>
                 Create demo incidents</Button>
+              <Button isDisabled={busy || !demoProject} onClick={startDrill}>
+                Start a practice drill</Button>
             </Inline>
           )}
         </Stack>
@@ -168,6 +184,11 @@ function App() {
           <Label labelFor="space">Confluence space key for notice drafts</Label>
           <Textfield id="space" key={`space-${formKey}`} defaultValue={settings.noticeSpaceKey || ""}
             onChange={(e) => { const v = e.target.value; setSettings((cur) => ({ ...cur, noticeSpaceKey: v })); }} />
+        </Stack>
+        <Stack space="space.050">
+          <UserPicker label="Fact tasks go to (privacy lead)" name="factOwner" key={`owner-${formKey}`}
+            defaultValue={settings.factOwner || undefined}
+            onChange={(u) => setSettings((cur) => ({ ...cur, factOwner: u?.id || null }))} />
         </Stack>
         <Stack space="space.050">
           <Label labelFor="label">Incident label (starts clocks automatically)</Label>

@@ -7,6 +7,7 @@ import api, { route } from "@forge/api";
 import { kvs } from "@forge/kvs";
 import { DEFAULT_SETTINGS, assessIncident, normaliseSettings, pickClock } from "./core.js";
 import { buildNotice, countToComplete } from "./notice.js";
+import { factsFingerprint, readiness, withAudit } from "./readiness.js";
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
 
 export async function loadSettings() {
@@ -138,6 +139,7 @@ export async function responseIO(issueKeyOrId, invoker) {
       return Boolean((await r.json()).permissions?.EDIT_ISSUES?.havePermission);
     },
     createDraft: createConfluenceDraft,
+    createFactTasks: () => createFactTasks({ issueKeyOrId: issue.id, by: invoker || null }),
     comment: async (adf) => {
       const r = await api.asApp().requestJira(route`/rest/api/3/issue/${issue.id}/comment`, {
         method: "POST",
@@ -154,7 +156,7 @@ export async function responseIO(issueKeyOrId, invoker) {
  * publishes it), record it on the incident and post a short comment on the issue.
  * Returns { title, url, toComplete, packId, audience }.
  */
-export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulator" }) {
+export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulator", by = null }) {
   const { issue, settings, incident, view } = await clockForIssue(issueKeyOrId);
   if (!incident) throw new Error(`No breach clock is running on ${issue.key}`);
   if (!settings.noticeSpaceKey) {
@@ -165,10 +167,12 @@ export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulat
   if (!contents) throw new Error(`No notice template for ${clock.law} (${clock.audience}) yet`);
   const { title, body } = buildNotice({ view, clock, contents, settings, incident, issue });
   const { id: pageId, url } = await createConfluenceDraft(settings.noticeSpaceKey, title, body);
-  const record = { pageId, title, url, by: null, at: new Date().toISOString() };
+  const record = { pageId, title, url, by: by || null, at: new Date().toISOString(),
+    fingerprint: factsFingerprint(incident, settings) };
   const key = `incident:${issue.id}`;
   const fresh = (await kvs.get(key)) || incident;
-  await kvs.set(key, { ...fresh, drafts: { ...(fresh.drafts || {}), [`${clock.packId}:${clock.audience}`]: record } });
+  await kvs.set(key, withAudit({ ...fresh, drafts: { ...(fresh.drafts || {}), [`${clock.packId}:${clock.audience}`]: record } },
+    by, `Drafted the ${clock.law} ${clock.article} notice to the ${clock.audience === "regulator" ? "regulator" : "individuals"} (Confluence draft)`));
   const toComplete = countToComplete(body);
   await api.asUser().requestJira(route`/rest/api/3/issue/${issue.id}/comment`, {
     method: "POST",
@@ -179,4 +183,104 @@ export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulat
     ] }] } }),
   });
   return { title, url, toComplete, packId: clock.packId, audience: clock.audience };
+}
+
+/** Subtask issue type id for a project, or null. */
+async function subtaskTypeId(projectKey) {
+  const meta = await api.asUser().requestJira(route`/rest/api/3/issue/createmeta/${projectKey}/issuetypes`,
+    { headers: { Accept: "application/json" } });
+  if (!meta.ok) return null;
+  const types = (await meta.json()).issueTypes || [];
+  return (types.find((t) => t.subtask) || {}).id || null;
+}
+
+function factTaskDescription(item) {
+  const para = (text) => ({ type: "paragraph", content: [{ type: "text", text }] });
+  return {
+    type: "doc", version: 1,
+    content: [
+      para("Breach Clock needs this fact for the breach notice(s) below. Add the answer as a comment, then move this work item to Done: Breach Clock copies your latest comment into the notice drafts, with a link back here."),
+      ...item.needs.map((n) => para(`${n.law} notice to the ${n.audience === "regulator" ? "regulator" : "individuals"} (${n.article}), "${n.item}": the law says "${n.lawText}"`)),
+      para("If the answer is not known yet, say what is known and when the rest will be. Notices can be completed in phases."),
+    ],
+  };
+}
+
+/**
+ * Create one subtask per missing required fact, assigned to the settings' fact owner (or the
+ * person asking). Skips facts that already have a task or an answer. Runs as the user.
+ * Returns { created: [{ key, label }], assignee }.
+ */
+export async function createFactTasks({ issueKeyOrId, by }) {
+  const { issue, settings, incident, view } = await clockForIssue(issueKeyOrId);
+  if (!incident) throw new Error(`No breach clock is running on ${issue.key}`);
+  const r = readiness({ view, incident, settings });
+  const todo = r.missing.filter((i) => !(incident.factTasks || {})[i.key]);
+  if (todo.length === 0) return { created: [], assignee: null };
+  const projectKey = issue.key.split("-")[0];
+  const typeId = await subtaskTypeId(projectKey);
+  if (!typeId) throw new Error(`Space ${projectKey} has no subtask work type, so fact tasks cannot be created.`);
+  const assignee = settings.factOwner || by || null;
+  const created = [];
+  const tasks = {};
+  for (const item of todo) {
+    const fields = { project: { key: projectKey }, parent: { key: issue.key }, issuetype: { id: typeId },
+      summary: `Fact needed: ${item.label}`.slice(0, 250), description: factTaskDescription(item) };
+    let res = await api.asUser().requestJira(route`/rest/api/3/issue`, {
+      method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: assignee ? { ...fields, assignee: { accountId: assignee } } : fields }),
+    });
+    if (!res.ok && assignee) {
+      // The owner may not be assignable in this space: create it unassigned rather than not at all.
+      res = await api.asUser().requestJira(route`/rest/api/3/issue`, {
+        method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ fields }),
+      });
+    }
+    if (!res.ok) throw new Error(`Jira did not create the fact task (${res.status}): ${(await res.text()).slice(0, 200)}`);
+    const sub = await res.json();
+    tasks[item.key] = { issueKey: sub.key, issueId: sub.id, assignee, at: new Date().toISOString() };
+    await kvs.set(`facttask:${sub.id}`, { incidentId: issue.id, itemKey: item.key, label: item.label });
+    created.push({ key: sub.key, label: item.label });
+  }
+  const key = `incident:${issue.id}`;
+  const fresh = (await kvs.get(key)) || incident;
+  await kvs.set(key, withAudit({ ...fresh, factTasks: { ...(fresh.factTasks || {}), ...tasks } }, by,
+    `Asked for ${created.length} missing fact(s): ${created.map((c) => c.key).join(", ")}`));
+  return { created, assignee };
+}
+
+/** Plain text of a comment body (ADF). */
+function commentText(body) {
+  if (!body) return "";
+  if (typeof body === "string") return body;
+  const walk = (n) => (n.text ? n.text : n.type === "hardBreak" ? "\n" : (n.content || []).map(walk).join(n.type === "paragraph" ? "\n" : ""));
+  return walk(body).trim();
+}
+
+/**
+ * Called by the issue trigger for every update. When a fact task moves to Done, copy its latest
+ * comment (not written by an app) into the incident as the answer. Returns true when handled.
+ */
+export async function captureFactAnswer(issueId) {
+  const link = await kvs.get(`facttask:${issueId}`);
+  if (!link) return false;
+  const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}?fields=status,comment`,
+    { headers: { Accept: "application/json" } });
+  if (!res.ok) return true;
+  const body = await res.json();
+  if (body.fields?.status?.statusCategory?.key !== "done") return true;
+  const comments = (body.fields?.comment?.comments || []).filter((c) => c.author?.accountType !== "app");
+  const last = comments[comments.length - 1];
+  const value = last ? commentText(last.body).slice(0, 2000) : "";
+  const key = `incident:${link.incidentId}`;
+  const incident = await kvs.get(key);
+  if (!incident || !value) return true;
+  if (incident.answers?.[link.itemKey]?.value === value) return true;
+  const site = body.self ? body.self.split("/rest/")[0] : "";
+  const answer = { value, by: last.author?.accountId || null, at: last.created || new Date().toISOString(),
+    sourceKey: body.key, sourceUrl: site ? `${site}/browse/${body.key}` : null };
+  await kvs.set(key, withAudit({ ...incident, answers: { ...(incident.answers || {}), [link.itemKey]: answer } },
+    answer.by, `Fact provided in ${body.key}: ${link.label}`));
+  return true;
 }

@@ -5,6 +5,7 @@
  *
  * Legal outcomes come only from the Amanah engine and its law packs, never from an LLM.
  */
+import RULE_QUOTES from "./rule-quotes.json" with { type: "json" };
 import {
   DISCLAIMER, clockState, clocksForResolution, isKnownRegion, loadPacks, regionCountry,
   resolve,
@@ -31,6 +32,7 @@ export const DEFAULT_SETTINGS = {
   incidentLabel: "privacy-incident",
   dpoContact: "",
   noticeSpaceKey: "",
+  factOwner: null,
   systems: [],
 };
 
@@ -94,8 +96,9 @@ export function normaliseSettings(input) {
   if (noticeSpaceKey && !/^[A-Za-z0-9~]{1,255}$/.test(noticeSpaceKey)) {
     throw new Error("The Confluence space key can contain only letters and numbers");
   }
+  const factOwner = s.factOwner && /^[A-Za-z0-9:_-]{1,128}$/.test(String(s.factOwner)) ? String(s.factOwner) : null;
   return { markets, controllerCountry: controller, timeZone, incidentLabel, dpoContact,
-    noticeSpaceKey, systems };
+    noticeSpaceKey, factOwner, systems };
 }
 
 function slug(text) {
@@ -247,6 +250,7 @@ export function assessIncident(settings, incident, now = new Date()) {
           state: done ? "notified" : st.state,
           remaining: done ? null : formatRemaining(st.remaining_ms),
           notified: done,
+          ...quoteFor(c.pack_id, c.audience),
         };
       });
     // Fixed deadlines first, soonest first; open-ended duties after them.
@@ -265,6 +269,15 @@ export function assessIncident(settings, incident, now = new Date()) {
     clocks,
     assumptions: resolution.assumptions.map(plain),
   };
+}
+
+/**
+ * The operative sentence of the law that sets this deadline, word for word from the official
+ * text, with its link and the date it was last checked (research/rule-quotes.json).
+ */
+function quoteFor(packId, audience) {
+  const q = RULE_QUOTES[`${packId}:${audience}`];
+  return q ? { quote: q.quote, quoteArticle: q.article, quoteUrl: q.url, quoteChecked: q.checked } : {};
 }
 
 /** Wall-clock date and time of a UTC instant in a zone: { date: "YYYY-MM-DD", time: "HH:mm" }. */

@@ -20,6 +20,7 @@
  * }
  */
 import { assessIncident, autoIncident, utcToZoned } from "./core.js";
+import { factsFingerprint, readiness, withAudit } from "./readiness.js";
 import { buildNotice, countToComplete } from "./notice.js";
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
 import { parseReply, suggestSystems } from "./reply.js";
@@ -46,7 +47,7 @@ export async function startResponse(io, { now = new Date() } = {}) {
     if (!canEdit) {
       return { text: `No breach clock is running on ${issue.key}, and you do not have permission to edit this issue, so I cannot start one.`, state: "done" };
     }
-    incident = { ...autoIncident(issue.created, now), startedVia: "agent" };
+    incident = withAudit({ ...autoIncident(issue.created, now), startedVia: "agent" }, io.invoker, "Clock started by the Breach Clock agent", now);
     lines.push(`No clock was running on ${issue.key}, so I started one fail-safe, counted from when the issue was created.`);
   }
   if (!incident.personalData) {
@@ -88,7 +89,8 @@ async function draftNotices(io, { settings, incident, view, now }) {
     try {
       const page = await io.createDraft(settings.noticeSpaceKey, title, body);
       drafts.push({ title, url: page.url, toComplete: countToComplete(body) });
-      records[`${clock.packId}:${clock.audience}`] = { pageId: page.id, title, url: page.url, by: io.invoker, at: now.toISOString() };
+      records[`${clock.packId}:${clock.audience}`] = { pageId: page.id, title, url: page.url, by: io.invoker, at: now.toISOString(),
+        fingerprint: factsFingerprint(incident, settings) };
     } catch (e) {
       return { drafts, records, note: `Drafting stopped: ${e.message}.` };
     }
@@ -136,11 +138,29 @@ export async function confirmResponse(io, reply, { now = new Date() } = {}) {
     note = r.note;
     if (Object.keys(r.records).length) incident = { ...incident, drafts: { ...(incident.drafts || {}), ...r.records } };
   }
+  incident = withAudit(incident, io.invoker, `Facts confirmed in the agent${drafts.length ? `; drafted ${drafts.length} notice(s)` : ""}`, now);
   await io.setIncident(incident);
+  // Ask the right person for every required fact still missing (subtasks), if the app can.
+  let tasks = [];
+  if (incident.personalData && io.createFactTasks) {
+    try {
+      tasks = (await io.createFactTasks()).created;
+      incident = (await io.getIncident()) || incident;
+    } catch (e) {
+      note = [note, `Fact tasks were not created: ${e.message}`].filter(Boolean).join(" ");
+    }
+  }
   view = assessIncident(settings, incident, now);
+  const ready = readiness({ view, incident, settings });
 
-  const commented = await io.comment(commentAdf(
-    summaryLines({ issueKey: issue.key, view, incident, drafts, draftNote: note, confirmedNow: true }), io.invoker));
+  const lines = summaryLines({ issueKey: issue.key, view, incident, drafts, draftNote: note, confirmedNow: true });
+  if (incident.personalData) {
+    // Before the closing "nothing was sent" and disclaimer lines.
+    lines.splice(-2, 0,
+      ...(tasks.length ? [`Asked for ${tasks.length} missing fact(s): ${tasks.map((t) => `${t.key} (${t.label})`).join(", ")}.`] : []),
+      `Filing readiness: ${ready.percent}% (${ready.done} of ${ready.total} required facts).`);
+  }
+  const commented = await io.comment(commentAdf(lines, io.invoker));
 
   if (!incident.personalData) {
     return { text: `Saved: no personal data is involved in ${issue.key}, so no notification clock runs.${commented ? " I posted a comment on the issue for the team." : ""}`, state: "done" };
@@ -154,6 +174,8 @@ export async function confirmResponse(io, reply, { now = new Date() } = {}) {
       : "No fixed-hour deadline is open.",
     ...drafts.map((d) => `- Draft for review: [${d.title}](${d.url}), ${d.toComplete} items to complete.`),
     note ? `_${note}_` : null,
+    `**Filing readiness: ${ready.percent}%** (${ready.done} of ${ready.total} required facts).${ready.next ? ` Next: ${ready.next}` : ""}`,
+    tasks.length ? `I asked for the missing facts in ${tasks.length} subtask(s): ${tasks.map((t) => t.key).join(", ")}. When each is answered and moved to Done, the answer goes into the notice drafts.` : null,
     commented ? "I posted a summary comment on the issue for the team." : "I could not post the summary comment on the issue.",
     "Nothing was sent to any regulator or person.",
     view.disclaimer,

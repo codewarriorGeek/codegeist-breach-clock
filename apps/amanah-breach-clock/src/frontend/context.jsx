@@ -71,18 +71,22 @@ function App() {
           <Text>{`Next: notify the regulator by ${next.deadlineLocal}`}</Text>
           <Text>{laws.join(", ")}</Text>
           <Button spacing="compact" isDisabled={busy} onClick={markNext}>
-            {laws.length > 1 ? "Mark these notified" : "Mark notified"}
+            {laws.length > 1 ? "Mark these filed" : "Mark filed"}
           </Button>
         </Stack>
       ) : sent.length ? (
         <Stack space="space.050">
-          <Lozenge appearance="success">Notified</Lozenge>
-          <Text>All fixed-deadline notices are recorded as sent. Open-ended duties are in the panel.</Text>
+          <Lozenge appearance="success">Filed</Lozenge>
+          <Text>All fixed-deadline notices are recorded as filed. Open-ended duties are in the panel.</Text>
         </Stack>
       ) : (
         <Text>No law in scope sets a fixed number of hours. Duties still apply without undue delay.</Text>
       )}
-      {sent.length > 0 && next && <Text>{`Already sent: ${sent.map((k) => k.law).join(", ")}`}</Text>}
+      {sent.length > 0 && <Text>{`Filed: ${sent.map((k) => `${k.law}${k.margin ? ` (${k.margin.label})` : ""}`).join(", ")}`}</Text>}
+      {data.readiness && data.incident.personalData && (
+        <Text>{`Filing readiness: ${data.readiness.percent}% (${data.readiness.done} of ${data.readiness.total} facts)`}</Text>
+      )}
+      {data.drill && <Text>{`Practice drill score: ${data.drill.score} / 100`}</Text>}
       <Text>{`Systems: ${data.view.systems.map((s) => s.name).join(", ") || "none ticked yet"}`}</Text>
       {fixed.length > laws.length && (
         <Text>{`${fixed.length - laws.length} more fixed deadline(s) in the panel.`}</Text>

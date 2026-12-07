@@ -1,0 +1,98 @@
+{
+ "eu-gdpr:regulator": {
+  "article": "GDPR Art. 33(1)",
+  "quote": "the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach to the supervisory authority ... unless the personal data breach is unlikely to result in a risk ...",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_33",
+  "title": "Regulation (EU) 2016/679 (GDPR), OJ L 119, 4.5.2016, Article 33, EUR-Lex HTML",
+  "checked": "2026-12-07",
+  "match": "faithful-shortening"
+ },
+ "eu-gdpr:individuals": {
+  "article": "GDPR Art. 34(1)",
+  "quote": "When the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall communicate the personal data breach to the data subject without undue delay.",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679#art_34",
+  "title": "Regulation (EU) 2016/679 (GDPR), OJ L 119, 4.5.2016, Article 34, EUR-Lex HTML",
+  "checked": "2026-12-07",
+  "match": "verbatim"
+ },
+ "uk-gdpr:regulator": {
+  "article": "UK GDPR Art. 33(1)",
+  "quote": "the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach to the Commission, unless the personal data breach is unlikely to result in a risk ...",
+  "url": "https://www.legislation.gov.uk/eur/2016/679/article/33",
+  "title": "UK GDPR (retained Regulation (EU) 2016/679), Article 33, legislation.gov.uk, latest available (revised) version",
+  "checked": "2026-12-07",
+  "match": "faithful-shortening"
+ },
+ "uk-gdpr:individuals": {
+  "article": "UK GDPR Art. 34(1)",
+  "quote": "When the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall communicate the personal data breach to the data subject without undue delay.",
+  "url": "https://www.legislation.gov.uk/eur/2016/679/article/34",
+  "title": "UK GDPR (retained Regulation (EU) 2016/679), Article 34, legislation.gov.uk, latest available (revised) version",
+  "checked": "2026-12-07",
+  "match": "verbatim"
+ },
+ "sa-pdpl:regulator": {
+  "article": "PDPL Implementing Regulation Art. 24(1)-(2) (under PDPL Art. 20(1))",
+  "quote": "The Controller shall notify the Competent Authority within a delay not exceeding (72) hours of becoming aware of the incident, if such incident potentially causes harm to the Personal Data, or to Data Subject or conflict with their rights or interests.",
+  "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf#page=16",
+  "title": "Implementing Regulation of the Personal Data Protection Law, English, SDAIA (PDF dated 16 Jul 2025), Article 24, p. 16",
+  "checked": "2026-12-07",
+  "match": "faithful-shortening"
+ },
+ "sa-pdpl:individuals": {
+  "article": "PDPL Implementing Regulation Art. 24(5) (under PDPL Art. 20(2))",
+  "quote": "The Controller shall, without undue delay, notify the Data Subject of a Personal Data Breach, if it may cause damage to their data or conflict with their rights or interests, provided that the notification is in simple and clear language ...",
+  "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf#page=16",
+  "title": "Implementing Regulation of the Personal Data Protection Law, English, SDAIA (PDF dated 16 Jul 2025), Article 24(5), pp. 16-17",
+  "checked": "2026-12-07",
+  "match": "verbatim"
+ },
+ "ae-pdpl:regulator": {
+  "article": "Federal Decree-Law No. 45 of 2021, Art. 9(1)",
+  "quote": "the Controller shall, at the time it becomes aware of ... any breach or violation of Personal Data ... that would prejudice the privacy, confidentiality and security of data, notify the Bureau ... within the period and in accordance with the measures ... set by the Executive Regulations ...",
+  "url": "https://uaelegislation.gov.ae/en/legislations/1972",
+  "title": "Federal Decree by Law No. (45) of 2021 Concerning the Protection of Personal Data, Article (9) Reporting Personal Data Breach, UAE Legislation portal (English)",
+  "checked": "2026-12-07",
+  "match": "faithful-shortening"
+ },
+ "ae-pdpl:individuals": {
+  "article": "Federal Decree-Law No. 45 of 2021, Art. 9(2)",
+  "quote": "the Controller shall notify the Data Subject in the event that the violation or breach would prejudice the privacy and confidentiality of the security of his/her Personal Data within the period and in accordance with the measures and requirements set by the Executive Regulations ...",
+  "url": "https://uaelegislation.gov.ae/en/legislations/1972",
+  "title": "Federal Decree by Law No. (45) of 2021 Concerning the Protection of Personal Data, Article (9)(2), UAE Legislation portal (English)",
+  "checked": "2026-12-07",
+  "match": "faithful-shortening"
+ },
+ "in-dpdp:regulator": {
+  "article": "DPDP Act 2023 s. 8(6); DPDP Rules 2025, Rule 7(2)",
+  "quote": "the Data Fiduciary shall intimate to the Board ... (a) without delay, a description of the breach ... (b) within seventy-two hours of becoming aware of the breach, or within such longer period as the Board may allow on a request made in writing ...",
+  "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf#page=26",
+  "title": "Digital Personal Data Protection Rules, 2025, G.S.R. 846(E), Gazette of India Extraordinary, 13 Nov 2025 (MeitY copy), Rule 7(2), p. 26",
+  "checked": "2026-12-07",
+  "match": "faithful-shortening"
+ },
+ "in-dpdp:individuals": {
+  "article": "DPDP Act 2023 s. 8(6); DPDP Rules 2025, Rule 7(1)",
+  "quote": "On becoming aware of any personal data breach, the Data Fiduciary shall, to the best of its knowledge, intimate to each affected Data Principal, in a concise, clear and plain manner and without delay, through her user account ...",
+  "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf#page=26",
+  "title": "Digital Personal Data Protection Rules, 2025, G.S.R. 846(E), Gazette of India Extraordinary, 13 Nov 2025 (MeitY copy), Rule 7(1), p. 26",
+  "checked": "2026-12-07",
+  "match": "faithful-shortening"
+ },
+ "us-ca-ccpa:regulator": {
+  "article": "Cal. Civ. Code § 1798.82(f)",
+  "quote": "An individual or business that is required to issue a security breach notification ... to more than 500 California residents as a result of a single breach ... shall electronically submit a single sample copy ... to the Attorney General within 15 calendar days of notifying affected consumers ...",
+  "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82",
+  "title": "California Civil Code § 1798.82, California Legislative Information (as amended by Stats. 2025, Ch. 319, SB 446, effective January 1, 2026)",
+  "checked": "2026-12-07",
+  "match": "faithful-shortening"
+ },
+ "us-ca-ccpa:individuals": {
+  "article": "Cal. Civ. Code § 1798.82(a)(2)(A)",
+  "quote": "Subject to subparagraph (B), the disclosure required by this subdivision shall be made within 30 calendar days of discovery or notification of the data breach.",
+  "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.82",
+  "title": "California Civil Code § 1798.82, California Legislative Information (as amended by SB 446, effective January 1, 2026)",
+  "checked": "2026-12-07",
+  "match": "faithful-shortening"
+ }
+}

@@ -7,8 +7,8 @@
  */
 import React, { useEffect, useState } from "react";
 import ForgeReconciler, {
-  Box, Button, ButtonGroup, DynamicTable, Heading, Inline, Link, Lozenge, SectionMessage, Spinner,
-  Stack, Strong, Text, User,
+  Box, Button, ButtonGroup, DynamicTable, Heading, Inline, Link, Lozenge, ProgressBar, SectionMessage,
+  Spinner, Stack, Strong, Text, User,
 } from "@forge/react";
 import { invoke } from "@forge/bridge";
 import { StartForm } from "./start-form.jsx";
@@ -19,7 +19,7 @@ const STATE_LOZENGE = {
   "due-24h": { appearance: "moved", text: "Due in 24h" },
   running: { appearance: "inprogress", text: "Running" },
   "no-fixed-deadline": { appearance: "default", text: "No fixed hours" },
-  notified: { appearance: "success", text: "Notified" },
+  notified: { appearance: "success", text: "Filed" },
 };
 
 /** "2026-12-06 13:00" in the settings zone, for audit lines. */
@@ -31,7 +31,7 @@ function localStamp(iso, timeZone) {
   return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
 }
 
-function DraftButton({ clock, drafts }) {
+function DraftButton({ clock, drafts, stale }) {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
   const existing = (drafts || {})[`${clock.packId}:${clock.audience}`];
@@ -44,9 +44,12 @@ function DraftButton({ clock, drafts }) {
     } finally { setBusy(false); }
   };
   const link = result?.url || existing?.url;
+  const outOfDate = !result && (stale || []).includes(`${clock.packId}:${clock.audience}`);
   return (
     <Stack>
       {link && <Link href={link} openNewTab>Open notice draft</Link>}
+      {outOfDate && <Lozenge appearance="moved">Draft out of date</Lozenge>}
+      {outOfDate && <Text>Facts changed after this draft. Draft again to include them.</Text>}
       {result?.toComplete !== undefined && <Text>{`${result.toComplete} items to complete`}</Text>}
       {result?.error && <Text>{result.error}</Text>}
       <Button spacing="compact" appearance="subtle" isDisabled={busy} onClick={make}>
@@ -67,18 +70,36 @@ function NotifyButton({ clock, timeZone, onUpdated }) {
   if (clock.notified) {
     return (
       <Stack>
-        <Text>{`Sent ${localStamp(clock.notified.at, timeZone)}`}</Text>
+        <Text>{`Filed ${localStamp(clock.notified.at, timeZone)}`}</Text>
+        {clock.margin && <Lozenge appearance={clock.margin.early ? "success" : "removed"}>{clock.margin.label}</Lozenge>}
         <User accountId={clock.notified.by} />
         <Button appearance="subtle" spacing="compact" isDisabled={busy} onClick={() => act(true)}>Undo</Button>
       </Stack>
     );
   }
   return (
-    <Button spacing="compact" isDisabled={busy} onClick={() => act(false)}>Mark notified</Button>
+    <Button spacing="compact" isDisabled={busy} onClick={() => act(false)}>Mark filed</Button>
   );
 }
 
-function ClockTable({ clocks, timeZone, onUpdated, drafts }) {
+/** The law's own words for this deadline, the official link and when it was last checked. */
+function LawQuote({ clock }) {
+  if (!clock.quote) return clock.source ? <Link href={clock.source} openNewTab>Read the source</Link> : null;
+  const checked = clock.quoteChecked
+    ? new Date(`${clock.quoteChecked}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+    : null;
+  return (
+    <Stack space="space.025">
+      <Text>{`The law: "${clock.quote}"`}</Text>
+      <Inline space="space.100">
+        <Link href={clock.quoteUrl} openNewTab>{clock.quoteArticle}</Link>
+        {checked && <Text>{`checked against the official text ${checked}`}</Text>}
+      </Inline>
+    </Stack>
+  );
+}
+
+function ClockTable({ clocks, timeZone, onUpdated, drafts, stale }) {
   const rows = clocks.map((c, i) => {
     const lz = STATE_LOZENGE[c.state] || STATE_LOZENGE.running;
     return {
@@ -95,13 +116,13 @@ function ClockTable({ clocks, timeZone, onUpdated, drafts }) {
               {c.hijriEn && <Text>{c.hijriEn}</Text>}
               {c.hijriAr && <Text>{c.hijriAr}</Text>}
               {c.condition && <Text>{`Applies if: ${c.condition}`}</Text>}
-              {c.source && <Link href={c.source} openNewTab>Read the source</Link>}
+              <LawQuote clock={c} />
             </Stack>
           ) : (
             <Stack>
               <Text>{c.rule}</Text>
               {c.condition && <Text>{`Applies if: ${c.condition}`}</Text>}
-              {c.source && <Link href={c.source} openNewTab>Read the source</Link>}
+              <LawQuote clock={c} />
             </Stack>
           ),
         },
@@ -113,7 +134,7 @@ function ClockTable({ clocks, timeZone, onUpdated, drafts }) {
               {c.remaining && <Text>{c.remaining}</Text>}
               {!c.verified && <Lozenge appearance="moved">Unverified</Lozenge>}
               <NotifyButton clock={c} timeZone={timeZone} onUpdated={onUpdated} />
-              <DraftButton clock={c} drafts={drafts} />
+              <DraftButton clock={c} drafts={drafts} stale={stale} />
             </Stack>
           ),
         },
@@ -131,7 +152,122 @@ function ClockTable({ clocks, timeZone, onUpdated, drafts }) {
   );
 }
 
-function Result({ incident, view, aware, settings, onReset, onUpdated }) {
+const FACT_LOZENGE = {
+  known: ["success", "Known"],
+  answered: ["success", "Answered"],
+  asked: ["inprogress", "Asked"],
+  partial: ["moved", "Partly known"],
+  missing: ["removed", "Missing"],
+};
+
+function FactSource({ fact }) {
+  if (fact.answer) {
+    return (
+      <Stack>
+        {fact.answer.sourceUrl ? <Link href={fact.answer.sourceUrl} openNewTab>{fact.answer.sourceKey}</Link>
+          : <Text>{fact.answer.sourceKey || "Answered"}</Text>}
+        {fact.answer.by && <User accountId={fact.answer.by} />}
+      </Stack>
+    );
+  }
+  if (fact.task) {
+    return (
+      <Stack>
+        <Text>{`Task ${fact.task.issueKey}`}</Text>
+        {fact.task.assignee && <User accountId={fact.task.assignee} />}
+      </Stack>
+    );
+  }
+  if (fact.status === "known") return <Text>From the incident and settings</Text>;
+  if (fact.status === "partial") return <Text>{fact.value}</Text>;
+  return <Text>Nobody asked yet</Text>;
+}
+
+function Readiness({ readiness, drill, onUpdated }) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState(null);
+  const ask = async () => {
+    setBusy(true);
+    setMessage(null);
+    try {
+      const res = await invoke("createFactTasks");
+      onUpdated(res);
+      setMessage(res.tasksCreated?.length
+        ? `Created ${res.tasksCreated.length} fact task(s): ${res.tasksCreated.map((t) => t.key).join(", ")}. Answers come back into the notice drafts when each task is done.`
+        : "Every missing fact already has a task.");
+    } catch (e) {
+      setMessage(e.message);
+    } finally { setBusy(false); }
+  };
+  const coreRows = readiness.core.map((c) => ({
+    key: `core-${c.key}`,
+    cells: [
+      { key: "f", content: <Stack><Strong>{c.label}</Strong><Text>{c.value}</Text></Stack> },
+      { key: "n", content: "Every clock" },
+      { key: "s", content: <Lozenge appearance={c.confirmed ? "success" : "moved"}>{c.confirmed ? "Confirmed" : "Assumed"}</Lozenge> },
+      { key: "w", content: c.confirmed ? <Stack>{c.by && <User accountId={c.by} />}<Text>{c.how}</Text></Stack>
+        : <Text>Fail-safe until a person confirms</Text> },
+    ],
+  }));
+  const itemRows = readiness.items.map((f) => {
+    const [appearance, label] = FACT_LOZENGE[f.status];
+    const laws = [...new Set(f.needs.map((n) => `${n.law} ${n.audience === "regulator" ? "regulator" : "individuals"}`))];
+    return {
+      key: `item-${f.key}`,
+      cells: [
+        { key: "f", content: <Strong>{f.label}</Strong> },
+        { key: "n", content: <Text>{laws.join(", ")}</Text> },
+        { key: "s", content: <Lozenge appearance={appearance}>{label}</Lozenge> },
+        { key: "w", content: <FactSource fact={f} /> },
+      ],
+    };
+  });
+  return (
+    <Stack space="space.100">
+      {drill && (
+        <SectionMessage appearance="discovery" title={`Practice drill: ${drill.score} / 100`}>
+          <Stack space="space.050">
+            {drill.parts.map((p) => <Text key={p.label}>{`${p.label}: ${p.points} of ${p.max} (${p.detail})`}</Text>)}
+            <Text>{`Running for ${drill.elapsed}.`}</Text>
+          </Stack>
+        </SectionMessage>
+      )}
+      <Heading size="small">Filing readiness</Heading>
+      <ProgressBar value={readiness.percent / 100} ariaLabel={`Filing readiness ${readiness.percent}%`}
+        appearance={readiness.ready ? "success" : "default"} />
+      <Text>{`${readiness.percent}% ready: ${readiness.done} of ${readiness.total} required facts.${readiness.next ? ` Next: ${readiness.next}` : ""}`}</Text>
+      <Text>Notices can be filed with the facts known so far and completed later (GDPR Art. 33(4), Saudi PDPL Implementing Regulation Art. 24(2)), so drafting is never blocked.</Text>
+      <DynamicTable
+        head={{ cells: [
+          { key: "f", content: "Fact" }, { key: "n", content: "Needed for" },
+          { key: "s", content: "Status" }, { key: "w", content: "Source or owner" },
+        ] }}
+        rows={[...coreRows, ...itemRows]}
+      />
+      {message && <SectionMessage appearance="information"><Text>{message}</Text></SectionMessage>}
+      {readiness.missing.length > 0 && (
+        <Box><Button isDisabled={busy} onClick={ask}>{busy ? "Creating tasks..." : `Ask for ${readiness.missing.length} missing fact(s)`}</Button></Box>
+      )}
+    </Stack>
+  );
+}
+
+function History({ audit, timeZone }) {
+  if (!audit || audit.length === 0) return null;
+  return (
+    <Stack space="space.050">
+      <Heading size="small">History</Heading>
+      {[...audit].reverse().slice(0, 10).map((e, i) => (
+        <Inline key={i} space="space.100" alignBlock="center">
+          <Text>{`${localStamp(e.at, timeZone)}: ${e.what}`}</Text>
+          {e.by && <User accountId={e.by} />}
+        </Inline>
+      ))}
+    </Stack>
+  );
+}
+
+function Result({ incident, view, aware, settings, readiness, stale, drill, onReset, onUpdated }) {
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const reset = async () => {
@@ -160,7 +296,10 @@ function Result({ incident, view, aware, settings, onReset, onUpdated }) {
       )}
       {view.clocks.length > 0 && (
         <ClockTable clocks={view.clocks} timeZone={settings.timeZone} onUpdated={onUpdated}
-          drafts={incident.drafts} />
+          drafts={incident.drafts} stale={stale} />
+      )}
+      {readiness && incident.personalData && (
+        <Readiness readiness={readiness} drill={drill} onUpdated={onUpdated} />
       )}
       <Heading size="small">Laws in scope</Heading>
       {view.laws.length === 0 && <Text>No law in the packs applies with these settings.</Text>}
@@ -183,6 +322,7 @@ function Result({ incident, view, aware, settings, onReset, onUpdated }) {
         <SectionMessage key={i} appearance="warning"><Text>{a}</Text></SectionMessage>
       ))}
       <Text>{`Awareness: ${incident.awareAt.replace("T", " ").slice(0, 16)} UTC`}</Text>
+      <History audit={incident.audit} timeZone={settings.timeZone} />
       <Text>{view.disclaimer}</Text>
       <ButtonGroup>
         {(!incident.auto || incident.confirmed) && (
@@ -206,8 +346,8 @@ function App() {
   if (!data) return <Spinner label="Loading Breach Clock" />;
   const update = (next) => setData({ ...data, ...next });
   return data.incident
-    ? <Result incident={data.incident} view={data.view} aware={data.aware}
-      settings={data.settings} onReset={update} onUpdated={update} />
+    ? <Result incident={data.incident} view={data.view} aware={data.aware} readiness={data.readiness}
+      stale={data.stale} drill={data.drill} settings={data.settings} onReset={update} onUpdated={update} />
     : <StartForm settings={data.settings} onStarted={update} />;
 }
 

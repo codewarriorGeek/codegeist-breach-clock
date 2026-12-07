@@ -17,9 +17,26 @@ import {
   COUNTRIES, DEFAULT_SETTINGS, DEMO_INCIDENTS, DEMO_SETTINGS, assessIncident, demoIncidentRecord, autoIncident, hasIncidentLabel,
   normaliseSettings, remindersDue, startCommentText, utcToZoned, zonedToUtc,
 } from "./core.js";
-import { createNoticeDraft } from "./service.js";
+import { captureFactAnswer, createFactTasks, createIssueAsUser, createNoticeDraft } from "./service.js";
+import { drillScore, filingMargin, readiness, staleDrafts, withAudit } from "./readiness.js";
 
 const resolver = new Resolver();
+
+/** Everything the panel and sidebar render for one incident. */
+function incidentModel(settings, incident) {
+  if (!incident) return { incident: null, view: null, aware: null, readiness: null, stale: [], drill: null };
+  const view = assessIncident(settings, incident);
+  for (const c of view.clocks) {
+    if (c.notified) c.margin = filingMargin(c, c.notified.at);
+  }
+  return {
+    incident, view,
+    aware: utcToZoned(incident.awareAt, settings.timeZone),
+    readiness: readiness({ view, incident, settings }),
+    stale: staleDrafts(incident, settings),
+    drill: incident.drill ? drillScore({ view, incident, settings }) : null,
+  };
+}
 const ADMIN_MODULE = "breach-clock-settings";
 
 async function loadSettings() {
@@ -77,12 +94,7 @@ resolver.define("getIncident", async ({ context }) => {
   const issue = issueFrom(context);
   const settings = await loadSettings();
   const incident = await kvs.get(`incident:${issue.id}`);
-  return {
-    settings,
-    incident: incident || null,
-    view: incident ? assessIncident(settings, incident) : null,
-    aware: incident ? utcToZoned(incident.awareAt, settings.timeZone) : null,
-  };
+  return { settings, ...incidentModel(settings, incident || null) };
 });
 
 resolver.define("saveIncident", async ({ payload, context }) => {
@@ -95,26 +107,36 @@ resolver.define("saveIncident", async ({ payload, context }) => {
   if (awareAt.getTime() > Date.now() + 5 * 60_000) {
     throw new Error("The time of awareness cannot be in the future");
   }
-  const incident = {
+  const now = new Date().toISOString();
+  let incident = {
     personalData: Boolean(payload.personalData),
     systemIds,
     awareAt: awareAt.toISOString(),
     startedBy: context.accountId,
-    startedAt: new Date().toISOString(),
+    startedAt: now,
     auto: false,
     confirmed: true,
+    confirmedBy: context.accountId,
+    confirmedAt: now,
+    confirmedVia: "panel",
   };
   const previous = await kvs.get(`incident:${issue.id}`);
   if (previous?.auto) {
     incident.auto = true;
     incident.autoStartedAt = previous.startedAt;
+    incident.startedAt = previous.startedAt;
   }
-  if (previous?.done) incident.done = previous.done;
+  // Keep what was already recorded: notices sent, drafts, answers, fact tasks, drill, history.
+  for (const k of ["done", "drafts", "answers", "factTasks", "audit", "drill"]) {
+    if (previous?.[k]) incident[k] = previous[k];
+  }
   // Keep the record of reminders already posted unless the awareness time moved.
   if (previous?.reminded && previous.awareAt === incident.awareAt) incident.reminded = previous.reminded;
+  incident = withAudit(incident, context.accountId, previous
+    ? `Facts confirmed in the panel: ${systemIds.length} system(s), aware ${incident.awareAt.slice(0, 16).replace("T", " ")} UTC${incident.personalData ? "" : ", no personal data"}`
+    : "Clock started in the panel");
   await kvs.set(`incident:${issue.id}`, incident);
-  return { incident, view: assessIncident(settings, incident),
-    aware: utcToZoned(incident.awareAt, settings.timeZone) };
+  return incidentModel(settings, incident);
 });
 
 /** Record (or undo) that a notice was sent: who and when. Stops reminders for that clock. */
@@ -126,13 +148,35 @@ resolver.define("markNotified", async ({ payload, context }) => {
   if (!incident) throw new Error("No breach clock on this issue");
   const clockKey = `${payload.packId}:${payload.audience}`;
   const done = { ...(incident.done || {}) };
-  if (payload.undo) delete done[clockKey];
-  else done[clockKey] = { by: context.accountId, at: new Date().toISOString() };
-  const next = { ...incident, done };
-  await kvs.set(key, next);
   const settings = await loadSettings();
-  return { incident: next, view: assessIncident(settings, next),
-    aware: utcToZoned(next.awareAt, settings.timeZone) };
+  const clock = assessIncident(settings, incident).clocks.find((c) => c.packId === payload.packId && c.audience === payload.audience);
+  const who = payload.audience === "regulator" ? "regulator" : "individuals";
+  let next;
+  if (payload.undo) {
+    delete done[clockKey];
+    next = withAudit({ ...incident, done }, context.accountId, `Undid "filed" for the ${clock?.law || payload.packId} notice to the ${who}`);
+  } else {
+    const at = new Date().toISOString();
+    done[clockKey] = { by: context.accountId, at };
+    const margin = clock ? filingMargin(clock, at) : null;
+    next = withAudit({ ...incident, done }, context.accountId,
+      `Filed the ${clock?.law || payload.packId} notice to the ${who}${margin ? `, ${margin.label}` : ""}`);
+    if (clock) {
+      await postComment(issue.id, `Breach Clock: the ${clock.law} ${clock.article} notice to the ${who} was recorded as filed${
+        margin ? `, ${margin.label} (deadline ${clock.deadlineLocal})` : ""}. Reminders for it have stopped.`);
+    }
+  }
+  await kvs.set(key, next);
+  return incidentModel(settings, next);
+});
+
+/** Create one subtask per missing required fact (see service.createFactTasks). */
+resolver.define("createFactTasks", async ({ context }) => {
+  const issue = issueFrom(context);
+  await requireEditPermission(issue.key);
+  const r = await createFactTasks({ issueKeyOrId: issue.id, by: context.accountId });
+  const settings = await loadSettings();
+  return { ...incidentModel(settings, await kvs.get(`incident:${issue.id}`)), tasksCreated: r.created };
 });
 
 resolver.define("resetIncident", async ({ context }) => {
@@ -190,10 +234,43 @@ resolver.define("createDemoIncidents", async ({ payload, context }) => {
   return { settings, created };
 });
 
+/**
+ * Practice drill: one fictional incident with the clock starting now, unconfirmed, so the team
+ * runs the whole response (confirm facts, draft, gather facts, file) against a real deadline.
+ * The panel scores it out of 100 from its own timestamps.
+ */
+resolver.define("startDrill", async ({ payload, context }) => {
+  requireAdminModule(context);
+  const projectKey = String(payload.projectKey || "").trim();
+  if (!projectKey) throw new Error("Pick a project for the drill");
+  let settings = await loadSettings();
+  if (settings.systems.length === 0 && settings.markets.length === 0) {
+    settings = normaliseSettings(DEMO_SETTINGS);
+    await kvs.set("settings", settings);
+  }
+  const created = await createIssueAsUser(projectKey, {
+    summary: "Practice drill: customer statements emailed to the wrong client",
+    labels: ["breach-clock-drill"],
+    description: { type: "doc", version: 1, content: [
+      "PRACTICE DRILL. Fictional incident, nothing happened. The clock started when this work item was created.",
+      "Run the response as if it were real: confirm the facts (Breach Clock panel, or assign the Breach Clock agent), draft the notices, create fact tasks and answer them, then mark each notice filed.",
+      "Breach Clock scores the drill out of 100 in the panel: speed of confirming facts and drafting, facts gathered, and filing before the deadline.",
+    ].map((t) => ({ type: "paragraph", content: [{ type: "text", text: t }] })) },
+  });
+  const issue = await api.asUser().requestJira(route`/rest/api/3/issue/${created.key}?fields=created`,
+    { headers: { Accept: "application/json" } });
+  const body = issue.ok ? await issue.json() : null;
+  const now = new Date();
+  const record = withAudit({ ...autoIncident(body?.fields?.created || now.toISOString(), now), drill: true, startedVia: "drill" },
+    context.accountId, "Practice drill started");
+  await kvs.set(`incident:${body?.id || created.key}`, record);
+  return { settings, created: created.key, url: created.url };
+});
+
 resolver.define("draftNotice", async ({ payload, context }) => {
   const issue = issueFrom(context);
   await requireEditPermission(issue.key);
-  return createNoticeDraft({ issueKeyOrId: issue.id, law: payload.packId, audience: payload.audience });
+  return createNoticeDraft({ issueKeyOrId: issue.id, law: payload.packId, audience: payload.audience, by: context.accountId });
 });
 
 export const handler = resolver.getDefinitions();
@@ -234,6 +311,7 @@ async function issueLabelsAndCreated(event) {
 export async function onIssueEvent(event) {
   const issueId = event.issue?.id;
   if (!issueId) return;
+  if (await captureFactAnswer(issueId)) return;
   const settings = await loadSettings();
   if (settings.systems.length === 0 && settings.markets.length === 0) return;
   const key = `incident:${issueId}`;
@@ -241,7 +319,7 @@ export async function onIssueEvent(event) {
   const { labels, created } = await issueLabelsAndCreated(event);
   if (!hasIncidentLabel(labels, settings)) return;
 
-  const incident = autoIncident(created);
+  const incident = withAudit(autoIncident(created), null, `Clock started automatically by the "${settings.incidentLabel}" label`);
   await kvs.set(key, incident);
   const view = assessIncident(settings, incident);
   await postComment(issueId, startCommentText(view, settings));
