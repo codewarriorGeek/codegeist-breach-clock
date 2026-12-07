@@ -1,0 +1,6 @@
+# Inserted at top level by deploy/forge-showcase.sh
+remotes:
+  - key: breach-agent
+    baseUrl: ${REMOTE_BASE_URL}
+    operations:
+      - compute

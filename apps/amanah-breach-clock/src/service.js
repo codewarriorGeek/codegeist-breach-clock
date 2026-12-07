@@ -70,6 +70,31 @@ export async function createConfluenceDraft(spaceKey, title, storageBody) {
   return { id: page.id, url };
 }
 
+/**
+ * Create a Jira issue as the user in a space (project) they can create issues in. Picks the
+ * "Task" type when there is one. Returns { key, url }.
+ */
+export async function createIssueAsUser(projectKey, fields) {
+  const key = String(projectKey || "").trim().toUpperCase();
+  if (!/^[A-Z][A-Z0-9_]{0,49}$/.test(key)) throw new Error(`"${projectKey}" is not a Jira space key (for example PRIV).`);
+  const meta = await api.asUser().requestJira(route`/rest/api/3/issue/createmeta/${key}/issuetypes`,
+    { headers: { Accept: "application/json" } });
+  if (meta.status === 404 || meta.status === 403) throw new Error(`Space ${key} was not found or you cannot create work items in it.`);
+  if (!meta.ok) throw new Error(`Could not read space ${key} (${meta.status})`);
+  const types = ((await meta.json()).issueTypes || []).filter((t) => !t.subtask);
+  const type = types.find((t) => t.name === "Task") || types[0];
+  if (!type) throw new Error(`Space ${key} has no work type that can be created here.`);
+  const res = await api.asUser().requestJira(route`/rest/api/3/issue`, {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify({ fields: { project: { key }, issuetype: { id: type.id }, ...fields } }),
+  });
+  if (!res.ok) throw new Error(`Jira did not create the work item (${res.status}): ${(await res.text()).slice(0, 200)}`);
+  const created = await res.json();
+  const site = created.self ? created.self.split("/rest/")[0] : "";
+  return { key: created.key, url: site ? `${site}/browse/${created.key}` : "" };
+}
+
 /** Plain text of an Atlassian Document Format value (for name matching only). */
 function adfText(node) {
   if (!node) return "";

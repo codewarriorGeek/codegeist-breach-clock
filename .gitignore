@@ -22,3 +22,4 @@ remote-agents-session/*
 
 # Gate test: clone of Atlassian sample, build output
 agent-gate/
+apps/_variant/

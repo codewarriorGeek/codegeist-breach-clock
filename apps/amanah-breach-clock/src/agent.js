@@ -6,7 +6,10 @@
 import api, { route } from "@forge/api";
 import { WhereConditions, kvs } from "@forge/kvs";
 import { assessIncident, boardText, clockFactsText } from "./core.js";
-import { clockForIssue, createNoticeDraft, loadSettings, responseIO } from "./service.js";
+import { clockForIssue, createIssueAsUser, createNoticeDraft, loadSettings, responseIO } from "./service.js";
+import {
+  checkDataTransfer, dataMapText, incidentFields, lawsForSystem, privacyReviewFields,
+} from "./mcp.js";
 import { confirmResponse, startResponse } from "./respond.js";
 
 function issueKeyFrom(payload) {
@@ -92,5 +95,55 @@ export function confirmBreachFacts(payload, context) {
   return safe(async () => {
     const io = await responseIO(issueKeyFrom(payload), invokerFrom(payload, context));
     return (await confirmResponse(io, String(payload.reply ?? ""))).text;
+  });
+}
+
+// ---- MCP tools (rovo:mcp). Also usable by Rovo agents. ----
+
+function flag(value, fallback) {
+  if (value === undefined || value === null || value === "") return fallback;
+  if (typeof value === "boolean") return value;
+  return !/^(false|no|0|off)$/i.test(String(value).trim());
+}
+
+function transferInput(payload) {
+  return { from: payload.from, to: payload.to, purpose: payload.purpose,
+    personalData: flag(payload.personalData, true), pseudonymised: flag(payload.pseudonymised, false) };
+}
+
+/** GET: may personal data move from these systems or regions to that region or country? */
+export function checkTransfer(payload) {
+  return safe(async () => checkDataTransfer(await loadSettings(), transferInput(payload)).text);
+}
+
+/** GET: which laws apply to a system or region, why, and the breach deadlines they set. */
+export function lawsForSystemAction(payload) {
+  return safe(async () => lawsForSystem(await loadSettings(), { system: payload.system }));
+}
+
+/** GET: the Data Map (systems, regions, data categories, markets). */
+export function getDataMap() {
+  return safe(async () => dataMapText(await loadSettings()));
+}
+
+/** CREATE: a privacy review ticket for the privacy team, with the transfer check attached. */
+export function openPrivacyReview(payload) {
+  return safe(async () => {
+    const settings = await loadSettings();
+    const check = payload.from && payload.to ? checkDataTransfer(settings, transferInput(payload)) : null;
+    const created = await createIssueAsUser(payload.projectKey, privacyReviewFields({
+      summary: payload.summary || payload.purpose || "data flow", details: payload.details, check }));
+    return `Opened ${created.key} for the privacy team${created.url ? `: ${created.url}` : ""}. ${
+      check ? `It includes the transfer check (result: ${check.status}). ` : ""}A person decides; nothing was approved automatically.`;
+  });
+}
+
+/** CREATE: report a possible personal-data incident; the incident label starts the clock. */
+export function reportPrivacyIncident(payload) {
+  return safe(async () => {
+    const settings = await loadSettings();
+    const created = await createIssueAsUser(payload.projectKey, incidentFields(settings,
+      { summary: payload.summary, details: payload.details }));
+    return `Reported ${created.key}${created.url ? ` (${created.url})` : ""} with the "${settings.incidentLabel}" label, so Breach Clock starts the notification clocks fail-safe. A person confirms the facts in Jira before any notice is drafted.`;
   });
 }

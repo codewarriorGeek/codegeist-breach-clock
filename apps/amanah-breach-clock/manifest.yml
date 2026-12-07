@@ -73,29 +73,138 @@ modules:
         - get-breach-clock
         - list-breach-clocks
         - draft-breach-notice
-  rovo:agentConnector:
-    - key: breach-clock-remote-agent
-      name: Breach Clock Agent
-      description: Assign me an incident or attach me to a workflow step. I show which privacy laws apply and when each notice is due, confirm the facts with you, draft the notices for review and never send anything.
-      productContexts:
-        - jira
-      protocols:
-        agent2Agent:
-          version: "1.0"
-          jsonRpcTransport:
-            endpoint: breach-agent-a2a
-            streaming: true
-  endpoint:
-    - key: breach-agent-a2a
-      remote: breach-agent
-      route:
-        path: /a2a/json-rpc
-      auth:
-        appSystemToken:
-          enabled: true
-        appUserToken:
-          enabled: true
+        - check-data-transfer
+        - laws-for-system
+        - get-data-map
+  rovo:mcp:
+    - key: breach-clock-mcp
+      name: Breach Clock
+      tools:
+        - check-data-transfer
+        - laws-for-system
+        - get-data-map
+        - open-privacy-review
+        - report-privacy-incident
+        - get-breach-clock
+        - list-breach-clocks
   action:
+    - key: check-data-transfer
+      name: Check a personal-data transfer
+      function: mcp-check-transfer
+      actionVerb: GET
+      description: >
+        Before shipping a new data flow: may personal data move from these Data Map systems or
+        cloud regions to that region or country? Returns each law's status, article-based reason
+        and fixes, from the deterministic engine.
+      inputs:
+        from:
+          title: From
+          type: string
+          required: true
+          description: Where the data is now. Data Map system names or cloud regions, comma separated (for example "Support transcripts, CRM" or "eu-central-1").
+        to:
+          title: To
+          type: string
+          required: true
+          description: Where the data would go. A cloud region (for example us-east-1) or a two-letter country code (for example US).
+        purpose:
+          title: Purpose
+          type: string
+          required: false
+          description: What the new flow is, in a few words (for example "AI summaries of support tickets").
+        personalData:
+          title: Personal data
+          type: boolean
+          required: false
+          description: Whether personal data is sent. Default true.
+        pseudonymised:
+          title: Pseudonymised
+          type: boolean
+          required: false
+          description: Whether the personal data is pseudonymised before it is sent. Default false.
+    - key: laws-for-system
+      name: Laws for a system or region
+      function: mcp-laws-for-system
+      actionVerb: GET
+      description: >
+        Which privacy laws apply to a Data Map system or a cloud region, why (with articles),
+        and the breach notification deadline each law sets.
+      inputs:
+        system:
+          title: System or region
+          type: string
+          required: true
+          description: A Data Map system name, or a cloud region such as me-central-1. Comma separate several.
+    - key: get-data-map
+      name: Get the Data Map
+      function: mcp-get-data-map
+      actionVerb: GET
+      description: >
+        Lists the systems that hold personal data with their cloud regions, countries and data
+        categories, plus the markets and controller country from the Breach Clock settings.
+    - key: open-privacy-review
+      name: Open a privacy review
+      function: mcp-open-review
+      actionVerb: CREATE
+      description: >
+        Creates a Jira work item for the privacy team to review a planned data flow, with the
+        transfer check attached when from and to are given. The privacy team decides; nothing
+        is approved automatically.
+      inputs:
+        projectKey:
+          title: Space key
+          type: string
+          required: true
+          description: The Jira space (project) key where the privacy team works, for example PRIV.
+        summary:
+          title: Summary
+          type: string
+          required: true
+          description: One line describing the planned change, for example "Send support transcripts to an AI summariser in us-east-1".
+        details:
+          title: Details
+          type: string
+          required: false
+          description: Anything the privacy team needs to know (links, data fields, volumes).
+        from:
+          title: From
+          type: string
+          required: false
+          description: Data Map systems or cloud regions the data comes from (to attach a transfer check).
+        to:
+          title: To
+          type: string
+          required: false
+          description: Destination cloud region or country code (to attach a transfer check).
+        purpose:
+          title: Purpose
+          type: string
+          required: false
+          description: What the new flow is, in a few words.
+    - key: report-privacy-incident
+      name: Report a possible privacy incident
+      function: mcp-report-incident
+      actionVerb: CREATE
+      description: >
+        Creates an incident work item with the privacy-incident label, so Breach Clock starts
+        the notification clocks fail-safe. A person confirms the facts in Jira before any notice
+        is drafted.
+      inputs:
+        projectKey:
+          title: Space key
+          type: string
+          required: true
+          description: The Jira space (project) key for privacy incidents, for example PRIV.
+        summary:
+          title: Summary
+          type: string
+          required: true
+          description: One line describing what happened.
+        details:
+          title: Details
+          type: string
+          required: false
+          description: What is known so far (systems, time noticed, data involved).
     - key: start-breach-response
       name: Start the incident response
       function: agent-start-response
@@ -204,17 +313,22 @@ modules:
       handler: index.startBreachResponse
     - key: agent-confirm-facts
       handler: index.confirmBreachFacts
+    - key: mcp-check-transfer
+      handler: index.checkTransfer
+    - key: mcp-laws-for-system
+      handler: index.lawsForSystemAction
+    - key: mcp-get-data-map
+      handler: index.getDataMap
+    - key: mcp-open-review
+      handler: index.openPrivacyReview
+    - key: mcp-report-incident
+      handler: index.reportPrivacyIncident
     - key: on-schedule
       handler: index.onSchedule
     - key: resolver
       handler: index.handler
     - key: on-issue
       handler: index.onIssueEvent
-remotes:
-  - key: breach-agent
-    baseUrl: ${REMOTE_BASE_URL}
-    operations:
-      - compute
 resources:
   - key: panel
     path: src/frontend/panel.jsx
@@ -229,12 +343,16 @@ permissions:
     - write:jira-work
     - read:space:confluence
     - write:page:confluence
-    - read:app-user-token
-    - read:app-system-token
-environment:
-  variables:
-    - REMOTE_BASE_URL
 app:
+  rovo:
+    tag: brclock
+    description: Privacy breach deadlines, data transfer checks and privacy reviews for Jira.
+    keywords:
+      - privacy
+      - breach
+      - gdpr
+      - pdpl
+      - data-transfer
   runtime:
     name: nodejs24.x
     memoryMB: 256
