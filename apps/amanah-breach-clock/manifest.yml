@@ -290,14 +290,25 @@ modules:
         function: resolver
       render: native
       title: Amanah Breach Clock
+  # Copies of incident records on their issues (see src/store.js), indexed so the MCP tools can
+  # find open clocks with JQL from any installation.
+  jira:entityProperty:
+    - key: breach-clock-index
+      entityType: issue
+      propertyKey: breach-clock
+      values:
+        - path: active
+          type: string
+          searchAlias: breachClockActive
   trigger:
     - key: incident-label-trigger
       function: on-issue
       events:
         - avi:jira:created:issue
         - avi:jira:updated:issue
-      filter:
-        ignoreSelf: true
+      # No ignoreSelf: issues the app creates on a user's behalf (MCP "report incident", the
+      # chat agent) must start their clocks too. The handler returns early on issues that
+      # already have a clock, so the app's own updates cannot loop.
   scheduledTrigger:
     - key: reminder-check
       function: on-schedule

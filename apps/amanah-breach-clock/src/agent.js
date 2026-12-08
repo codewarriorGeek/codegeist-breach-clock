@@ -11,6 +11,7 @@ import {
   checkDataTransfer, dataMapText, incidentFields, lawsForSystem, privacyReviewFields,
 } from "./mcp.js";
 import { confirmResponse, startResponse } from "./respond.js";
+import { incidentsFromCopies } from "./store.js";
 
 function issueKeyFrom(payload) {
   const key = payload.issueKey || payload.context?.jira?.issueKey;
@@ -47,7 +48,12 @@ export function listBreachClocks() {
       stored.push(...page.results.map((r) => ({ id: r.key.slice(9), incident: r.value })));
       cursor = page.nextCursor;
     } while (cursor && stored.length < 500);
-    if (stored.length === 0) return boardText([]);
+    if (stored.length === 0) {
+      // No records in this installation (the MCP gateway runs tools in the Confluence one):
+      // use the copies on the issues, found with JQL as the user (see store.js).
+      const rows = await incidentsFromCopies();
+      return boardText(rows.map((r) => ({ ...r, view: assessIncident(settings, r.incident) })));
+    }
     // One JQL search as the user: only issues they can see come back, and resolved ones drop out.
     const ids = stored.map((s) => s.id).join(",");
     const res = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {

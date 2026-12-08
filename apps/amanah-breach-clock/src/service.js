@@ -9,10 +9,25 @@ import { DEFAULT_SETTINGS, assessIncident, normaliseSettings, pickClock } from "
 import { buildNotice, countToComplete } from "./notice.js";
 import { factsFingerprint, readiness, withAudit } from "./readiness.js";
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
+import { getIncident, getIncidentAnywhere, getSettingsAnywhere, putIncident } from "./store.js";
 
-export async function loadSettings() {
-  const saved = await kvs.get("settings");
-  return saved ? normaliseSettings(saved) : { ...DEFAULT_SETTINGS };
+/** Settings from this installation, or the Jira copy when it has none (see store.js). */
+export const loadSettings = getSettingsAnywhere;
+
+/**
+ * The site's own URL for browse links. Jira's "self" links are site URLs in the Jira
+ * installation, but api.atlassian.com/ex/jira/<cloudId> addresses when the call comes from the
+ * Confluence installation (the MCP tools); then the base URL comes from serverInfo.
+ */
+const siteUrls = new Map();
+export async function siteBase(self) {
+  const base = self ? self.split("/rest/")[0] : "";
+  if (!base || !base.includes("api.atlassian.com/ex/")) return base;
+  if (!siteUrls.has(base)) {
+    const r = await api.asApp().requestJira(route`/rest/api/3/serverInfo`, { headers: { Accept: "application/json" } });
+    siteUrls.set(base, r.ok ? (await r.json()).baseUrl || "" : "");
+  }
+  return siteUrls.get(base);
 }
 
 /**
@@ -29,7 +44,7 @@ export async function issueAsUser(issueKeyOrId) {
   }
   if (!res.ok) throw new Error(`Could not read issue ${issueKeyOrId} (${res.status})`);
   const body = await res.json();
-  const site = body.self ? body.self.split("/rest/")[0] : "";
+  const site = await siteBase(body.self);
   return {
     id: body.id, key: body.key, summary: body.fields?.summary || "",
     status: body.fields?.status?.name || "", url: site ? `${site}/browse/${body.key}` : "",
@@ -40,7 +55,7 @@ export async function issueAsUser(issueKeyOrId) {
 export async function clockForIssue(issueKeyOrId) {
   const issue = await issueAsUser(issueKeyOrId);
   const settings = await loadSettings();
-  const incident = await kvs.get(`incident:${issue.id}`);
+  const incident = await getIncidentAnywhere(issue.id);
   return { issue, settings, incident: incident || null,
     view: incident ? assessIncident(settings, incident) : null };
 }
@@ -92,7 +107,7 @@ export async function createIssueAsUser(projectKey, fields) {
   });
   if (!res.ok) throw new Error(`Jira did not create the work item (${res.status}): ${(await res.text()).slice(0, 200)}`);
   const created = await res.json();
-  const site = created.self ? created.self.split("/rest/")[0] : "";
+  const site = await siteBase(created.self);
   return { key: created.key, url: site ? `${site}/browse/${created.key}` : "" };
 }
 
@@ -118,19 +133,18 @@ export async function responseIO(issueKeyOrId, invoker) {
   }
   if (!res.ok) throw new Error(`Could not read issue ${issueKeyOrId} (${res.status})`);
   const body = await res.json();
-  const site = body.self ? body.self.split("/rest/")[0] : "";
+  const site = await siteBase(body.self);
   const issue = {
     id: body.id, key: body.key, summary: body.fields?.summary || "", created: body.fields?.created || null,
     description: adfText(body.fields?.description).slice(0, 20_000),
     url: site ? `${site}/browse/${body.key}` : "",
   };
-  const key = `incident:${issue.id}`;
   return {
     issue,
     invoker: invoker || null,
     loadSettings,
-    getIncident: async () => (await kvs.get(key)) || null,
-    setIncident: (record) => kvs.set(key, record),
+    getIncident: () => getIncident(issue.id),
+    setIncident: (record) => putIncident(issue.id, record),
     canEdit: async () => {
       const r = await api.asUser().requestJira(
         route`/rest/api/3/mypermissions?issueKey=${issue.key}&permissions=EDIT_ISSUES`,
@@ -169,9 +183,8 @@ export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulat
   const { id: pageId, url } = await createConfluenceDraft(settings.noticeSpaceKey, title, body);
   const record = { pageId, title, url, by: by || null, at: new Date().toISOString(),
     fingerprint: factsFingerprint(incident, settings) };
-  const key = `incident:${issue.id}`;
-  const fresh = (await kvs.get(key)) || incident;
-  await kvs.set(key, withAudit({ ...fresh, drafts: { ...(fresh.drafts || {}), [`${clock.packId}:${clock.audience}`]: record } },
+  const fresh = (await getIncident(issue.id)) || incident;
+  await putIncident(issue.id, withAudit({ ...fresh, drafts: { ...(fresh.drafts || {}), [`${clock.packId}:${clock.audience}`]: record } },
     by, `Drafted the ${clock.law} ${clock.article} notice to the ${clock.audience === "regulator" ? "regulator" : "individuals"} (Confluence draft)`));
   const toComplete = countToComplete(body);
   await api.asUser().requestJira(route`/rest/api/3/issue/${issue.id}/comment`, {
@@ -243,9 +256,8 @@ export async function createFactTasks({ issueKeyOrId, by }) {
     await kvs.set(`facttask:${sub.id}`, { incidentId: issue.id, itemKey: item.key, label: item.label });
     created.push({ key: sub.key, label: item.label });
   }
-  const key = `incident:${issue.id}`;
-  const fresh = (await kvs.get(key)) || incident;
-  await kvs.set(key, withAudit({ ...fresh, factTasks: { ...(fresh.factTasks || {}), ...tasks } }, by,
+  const fresh = (await getIncident(issue.id)) || incident;
+  await putIncident(issue.id, withAudit({ ...fresh, factTasks: { ...(fresh.factTasks || {}), ...tasks } }, by,
     `Asked for ${created.length} missing fact(s): ${created.map((c) => c.key).join(", ")}`));
   return { created, assignee };
 }
@@ -273,14 +285,13 @@ export async function captureFactAnswer(issueId) {
   const comments = (body.fields?.comment?.comments || []).filter((c) => c.author?.accountType !== "app");
   const last = comments[comments.length - 1];
   const value = last ? commentText(last.body).slice(0, 2000) : "";
-  const key = `incident:${link.incidentId}`;
-  const incident = await kvs.get(key);
+  const incident = await getIncident(link.incidentId);
   if (!incident || !value) return true;
   if (incident.answers?.[link.itemKey]?.value === value) return true;
-  const site = body.self ? body.self.split("/rest/")[0] : "";
+  const site = await siteBase(body.self);
   const answer = { value, by: last.author?.accountId || null, at: last.created || new Date().toISOString(),
     sourceKey: body.key, sourceUrl: site ? `${site}/browse/${body.key}` : null };
-  await kvs.set(key, withAudit({ ...incident, answers: { ...(incident.answers || {}), [link.itemKey]: answer } },
+  await putIncident(link.incidentId, withAudit({ ...incident, answers: { ...(incident.answers || {}), [link.itemKey]: answer } },
     answer.by, `Fact provided in ${body.key}: ${link.label}`));
   return true;
 }

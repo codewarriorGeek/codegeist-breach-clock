@@ -18,6 +18,9 @@ import {
   normaliseSettings, remindersDue, startCommentText, utcToZoned, zonedToUtc,
 } from "./core.js";
 import { captureFactAnswer, createFactTasks, createIssueAsUser, createNoticeDraft } from "./service.js";
+import {
+  deleteIncident, getIncident, getSettingsAnywhere, getStoredSettings, putIncident, saveSettingsRecord,
+} from "./store.js";
 import { drillScore, filingMargin, readiness, staleDrafts, withAudit } from "./readiness.js";
 
 const resolver = new Resolver();
@@ -39,10 +42,7 @@ function incidentModel(settings, incident) {
 }
 const ADMIN_MODULE = "breach-clock-settings";
 
-async function loadSettings() {
-  const saved = await kvs.get("settings");
-  return saved ? normaliseSettings(saved) : { ...DEFAULT_SETTINGS };
-}
+const loadSettings = getSettingsAnywhere;
 
 /** Settings writes are only accepted from the admin page, which Jira shows to admins only. */
 function requireAdminModule(context) {
@@ -78,22 +78,20 @@ resolver.define("getSettings", async () => ({
 
 resolver.define("saveSettings", async ({ payload, context }) => {
   requireAdminModule(context);
-  const settings = normaliseSettings(payload.settings);
-  await kvs.set("settings", settings);
+  const settings = await saveSettingsRecord(payload.settings);
   return { settings };
 });
 
 resolver.define("loadDemoScenario", async ({ context }) => {
   requireAdminModule(context);
-  const settings = normaliseSettings(DEMO_SETTINGS);
-  await kvs.set("settings", settings);
+  const settings = await saveSettingsRecord(DEMO_SETTINGS);
   return { settings };
 });
 
 resolver.define("getIncident", async ({ context }) => {
   const issue = issueFrom(context);
   const settings = await loadSettings();
-  const incident = await kvs.get(`incident:${issue.id}`);
+  const incident = await getIncident(issue.id);
   return { settings, ...incidentModel(settings, incident || null) };
 });
 
@@ -120,7 +118,7 @@ resolver.define("saveIncident", async ({ payload, context }) => {
     confirmedAt: now,
     confirmedVia: "panel",
   };
-  const previous = await kvs.get(`incident:${issue.id}`);
+  const previous = await getIncident(issue.id);
   if (previous?.auto) {
     incident.auto = true;
     incident.autoStartedAt = previous.startedAt;
@@ -135,7 +133,7 @@ resolver.define("saveIncident", async ({ payload, context }) => {
   incident = withAudit(incident, context.accountId, previous
     ? `Facts confirmed in the panel: ${systemIds.length} system(s), aware ${incident.awareAt.slice(0, 16).replace("T", " ")} UTC${incident.personalData ? "" : ", no personal data"}`
     : "Clock started in the panel");
-  await kvs.set(`incident:${issue.id}`, incident);
+  await putIncident(issue.id, incident);
   return incidentModel(settings, incident);
 });
 
@@ -143,8 +141,7 @@ resolver.define("saveIncident", async ({ payload, context }) => {
 resolver.define("markNotified", async ({ payload, context }) => {
   const issue = issueFrom(context);
   await requireEditPermission(issue.key);
-  const key = `incident:${issue.id}`;
-  const incident = await kvs.get(key);
+  const incident = await getIncident(issue.id);
   if (!incident) throw new Error("No breach clock on this issue");
   const clockKey = `${payload.packId}:${payload.audience}`;
   const done = { ...(incident.done || {}) };
@@ -166,7 +163,7 @@ resolver.define("markNotified", async ({ payload, context }) => {
         margin ? `, ${margin.label} (deadline ${clock.deadlineLocal})` : ""}. Reminders for it have stopped.`);
     }
   }
-  await kvs.set(key, next);
+  await putIncident(issue.id, next);
   return incidentModel(settings, next);
 });
 
@@ -176,13 +173,13 @@ resolver.define("createFactTasks", async ({ context }) => {
   await requireEditPermission(issue.key);
   const r = await createFactTasks({ issueKeyOrId: issue.id, by: context.accountId });
   const settings = await loadSettings();
-  return { ...incidentModel(settings, await kvs.get(`incident:${issue.id}`)), tasksCreated: r.created };
+  return { ...incidentModel(settings, await getIncident(issue.id)), tasksCreated: r.created };
 });
 
 resolver.define("resetIncident", async ({ context }) => {
   const issue = issueFrom(context);
   await requireEditPermission(issue.key);
-  await kvs.delete(`incident:${issue.id}`);
+  await deleteIncident(issue.id);
   return { incident: null, view: null };
 });
 
@@ -203,10 +200,9 @@ resolver.define("createDemoIncidents", async ({ payload, context }) => {
   requireAdminModule(context);
   const projectKey = String(payload.projectKey || "").trim();
   if (!projectKey) throw new Error("Pick a project for the demo incidents");
-  const settings = normaliseSettings({ ...DEMO_SETTINGS, ...(await kvs.get("settings") || {}),
+  const settings = await saveSettingsRecord({ ...DEMO_SETTINGS, ...(await getStoredSettings() || {}),
     markets: DEMO_SETTINGS.markets, controllerCountry: DEMO_SETTINGS.controllerCountry,
     systems: DEMO_SETTINGS.systems });
-  await kvs.set("settings", settings);
   const meta = await api.asUser().requestJira(route`/rest/api/3/issue/createmeta/${projectKey}/issuetypes`,
     { headers: { Accept: "application/json" } });
   if (!meta.ok) throw new Error(`Cannot create issues in ${projectKey} (${meta.status})`);
@@ -228,7 +224,7 @@ resolver.define("createDemoIncidents", async ({ payload, context }) => {
     });
     if (!res.ok) throw new Error(`Creating a demo issue failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
     const issue = await res.json();
-    await kvs.set(`incident:${issue.id}`, demoIncidentRecord(d, now));
+    await putIncident(issue.id, demoIncidentRecord(d, now));
     created.push(issue.key);
   }
   return { settings, created };
@@ -245,8 +241,7 @@ resolver.define("startDrill", async ({ payload, context }) => {
   if (!projectKey) throw new Error("Pick a project for the drill");
   let settings = await loadSettings();
   if (settings.systems.length === 0 && settings.markets.length === 0) {
-    settings = normaliseSettings(DEMO_SETTINGS);
-    await kvs.set("settings", settings);
+    settings = await saveSettingsRecord(DEMO_SETTINGS);
   }
   const created = await createIssueAsUser(projectKey, {
     summary: "Practice drill: customer statements emailed to the wrong client",
@@ -263,7 +258,7 @@ resolver.define("startDrill", async ({ payload, context }) => {
   const now = new Date();
   const record = withAudit({ ...autoIncident(body?.fields?.created || now.toISOString(), now), drill: true, startedVia: "drill" },
     context.accountId, "Practice drill started");
-  await kvs.set(`incident:${body?.id || created.key}`, record);
+  await putIncident(body?.id || created.key, record);
   return { settings, created: created.key, url: created.url };
 });
 
@@ -314,13 +309,16 @@ export async function onIssueEvent(event) {
   if (await captureFactAnswer(issueId)) return;
   const settings = await loadSettings();
   if (settings.systems.length === 0 && settings.markets.length === 0) return;
-  const key = `incident:${issueId}`;
-  if (await kvs.get(key)) return;
+  if (await getIncident(issueId)) return;
   const { labels, created } = await issueLabelsAndCreated(event);
   if (!hasIncidentLabel(labels, settings)) return;
+  // Demo incidents get their own record right after the app creates them; never race them.
+  if (labels.includes("breach-clock-demo")) return;
+  if (await getIncident(issueId)) return; // started meanwhile (panel, agent)
 
   const incident = withAudit(autoIncident(created), null, `Clock started automatically by the "${settings.incidentLabel}" label`);
-  await kvs.set(key, incident);
+  await putIncident(issueId, incident);
+  console.log(`Breach Clock: clock started automatically on issue ${issueId}`);
   const view = assessIncident(settings, incident);
   await postComment(issueId, startCommentText(view, settings));
 }
@@ -367,7 +365,7 @@ export async function onSchedule() {
         const due = remindersDue(view, incident);
         if (due.posts.length === 0) continue;
         const category = await statusCategory(issueId);
-        if (category === null) { await kvs.delete(key); continue; }
+        if (category === null) { await deleteIncident(issueId); continue; }
         if (category === "done") continue;
         for (const p of due.posts) if (await postComment(issueId, p.text)) posted += 1;
         await kvs.set(key, { ...incident, reminded: [...(incident.reminded || []), ...due.sent] });
