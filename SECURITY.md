@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Email CONTACT_EMAIL with the steps to reproduce. You will get a reply within 5 working days.
+Email privacy@fawzai.com with the steps to reproduce. You will get a reply within 5 working days.
 Please do not open a public issue for a security problem.
 
 ## How the app is built to limit risk
