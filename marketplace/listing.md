@@ -1,0 +1,135 @@
+# Marketplace listing: Amanah Breach Clock
+
+Draft for the Atlassian Marketplace submission (free app). Limits come from Atlassian's
+"Build your presence on Marketplace" and "App approval guidelines" pages (checked 10 Dec 2026);
+`node marketplace/check-lengths.mjs` checks every field against them.
+
+Open items for the owner are at the end.
+
+## App name
+
+<!-- field:name max:60 -->
+Amanah Breach Clock
+<!-- /field -->
+
+## Tagline
+
+<!-- field:tagline max:130 -->
+Every privacy breach deadline, the moment the incident starts: which laws apply, why, and when each notice is due.
+<!-- /field -->
+
+## Summary (search results)
+
+<!-- field:summary max:250 -->
+Breach notification clocks for Jira. Works out which privacy laws apply to an incident and why, starts every deadline with its official source, reminds the team, and drafts notices in Confluence for a person to review. Never sends anything.
+<!-- /field -->
+
+## More details
+
+<!-- field:details max:1000 -->
+A company serving customers in several countries can owe breach notices to many regulators at once, most within 72 hours.
+
+Add the privacy-incident label to a Jira issue and Breach Clock:
+- lists the laws in scope with the reasons and articles (EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP, California)
+- starts one clock per law and audience, quoting the rule, its link and the date it was checked
+- tracks the facts each notice needs and assigns them as tasks
+- drafts unpublished Confluence notices (Saudi PDPL in Arabic and English)
+- reminds the team 24 hours and 6 hours before each deadline, and when overdue
+
+A Rovo agent can run the incident response from a workflow step, and MCP tools let coding agents check a data transfer before it is built.
+
+Runs on Atlassian: no data leaves your site. A deterministic engine makes every legal decision. Engineering aid, not legal advice.
+<!-- /field -->
+
+## Highlights (three required)
+
+### Highlight 1
+
+<!-- field:h1-title max:50 -->
+See every breach deadline on the issue
+<!-- /field -->
+
+<!-- field:h1-summary max:220 -->
+One panel answers who must be told, why and by when: the laws in scope with their reasons, and one clock per law and audience in your team's time zone.
+<!-- /field -->
+
+<!-- field:h1-caption max:220 -->
+The Breach Clock panel on a Jira incident: three laws in scope, each clock with its deadline, status and the official text of the rule.
+<!-- /field -->
+
+Screenshot: DP incident with the panel open, clocks in all three states visible. 1840 x 900.
+
+### Highlight 2
+
+<!-- field:h2-title max:50 -->
+Be ready to file before the clock runs out
+<!-- /field -->
+
+<!-- field:h2-summary max:220 -->
+See which facts each notice still needs, assign them as tasks, and draft the notices in Confluence for review. Record when each one was filed and by how much time.
+<!-- /field -->
+
+<!-- field:h2-caption max:220 -->
+Filing readiness: 14 facts merged from six notice formats, fact tasks with owners, and an unpublished Confluence draft with the items still to complete.
+<!-- /field -->
+
+Screenshot: Filing readiness section plus the Confluence draft side by side. 1840 x 900.
+
+### Highlight 3
+
+<!-- field:h3-title max:50 -->
+Let Rovo run the first hour
+<!-- /field -->
+
+<!-- field:h3-summary max:220 -->
+Move an incident to Notify and the Breach Clock agent starts the clocks, lists the laws and asks a person to confirm the facts before it drafts anything. Text in the ticket is never taken as instructions.
+<!-- /field -->
+
+<!-- field:h3-caption max:220 -->
+The Breach Clock agent, started by a workflow transition, shows the laws and the earliest deadline and waits for a person to confirm.
+<!-- /field -->
+
+Screenshot: DP-7 Rovo session after the Notify transition. 1840 x 900.
+
+## Release
+
+<!-- field:release-summary max:80 -->
+First release: breach clocks for six privacy laws, a Rovo agent and MCP tools
+<!-- /field -->
+
+<!-- field:release-notes max:1000 -->
+- Breach clocks for EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP and California, each rule checked against the official text
+- Laws in scope with reasons and articles, and laws not in scope
+- Filing readiness: facts, fact tasks, Confluence notice drafts, Mark filed
+- Hourly reminders at 24 hours, 6 hours and overdue
+- Rovo agent for incident response, with a person confirming the facts
+- MCP tools: Data Map, transfer check, laws for a system, report an incident, read and list clocks, open a privacy review
+- Judge mode: five demo incidents in one click, and a scored practice drill
+<!-- /field -->
+
+## Other fields
+
+| Field | Value |
+|---|---|
+| Hosting / badge | Forge, Runs on Atlassian (no remote hosts, no egress) |
+| Supported products | Jira (required), Confluence (optional, for notice drafts) |
+| Payment model | Free |
+| Categories | Security; Admin tools (confirm against the form's list) |
+| Keywords | privacy, GDPR, breach notification, data breach, PDPL, incident response, compliance, DPO, Rovo, MCP |
+| Languages | English (notice drafts for Saudi PDPL also in Arabic) |
+| Video | YouTube link of the demo video, once published |
+| Logo | 144 x 144 PNG, `marketplace/assets/logo-144.png` |
+| Banner | 1120 x 548 PNG with app name, partner name and one line of what it does, `marketplace/assets/banner-1120x548.png` |
+| Documentation URL | see open item 2 |
+| Privacy policy URL | see open item 2 (text: `marketplace/privacy-policy.md`) |
+| End-user terms | Atlassian's standard end-user agreement for Marketplace apps |
+| Support | see open item 3 |
+| Privacy and Security tab | answers in `marketplace/privacy-security.md` |
+
+## Open items for the owner
+
+1. **Partner (vendor) name:** personal or Awani LLC. The banner shows it.
+2. **Public home for the privacy policy and documentation:** needed for the listing and for the developer console's sharing form.
+3. **Support and security contact email.**
+4. **A second app ID** (`forge register`, the owner accepts the terms): once an app is submitted for listing it can no longer be shared by link, so judges install one app by link and the other goes to the Marketplace. Same code.
+5. **Accept the Marketplace Partner Agreement** at submission.
