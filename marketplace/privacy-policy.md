@@ -50,6 +50,6 @@ your site, like any other content, until your team deletes them.
 ## Your rights and contact
 
 The developer holds no personal data from your site, so requests about that data go to your own
-Atlassian site admin. Questions about this policy: CONTACT_EMAIL.
+Atlassian site admin. Questions about this policy: privacy@fawzai.com.
 
 Changes to this policy are published at this address with a new effective date.

@@ -26,13 +26,13 @@ and from the source (`src/`: logs carry issue IDs, counts and error messages onl
 | 18 | CCPA service provider? | No. |
 | 19 | DPA for customers? | Not needed: no End-User Data reaches the developer. |
 | 20 | Transfers EEA data outside the EEA? | No (the app does not move data; Atlassian hosts it). |
-| 23 | Security contact email | CONTACT_EMAIL (open item 3) |
-| 24 | Security policy link | SECURITY.md at the documentation address (open item 2) |
+| 23 | Security contact email | privacy@fawzai.com |
+| 24 | Security policy link | https://breachclock.fawzai.com/security/ |
 | 25 | CAIQ Lite completed? | No. |
 | 26 | Full disk encryption outside Atlassian? | Not applicable: nothing stored outside Atlassian. |
 | 27 | Accesses PATs, passwords or shared secrets? | No. |
 | 30 | Compliance certifications? | No. |
-| 31 | Privacy policy link | open item 2 (text in `marketplace/privacy-policy.md`) |
+| 31 | Privacy policy link | https://breachclock.fawzai.com/privacy/ |
 
 ## Scope justifications (asked at submission)
 

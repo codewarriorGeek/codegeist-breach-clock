@@ -119,17 +119,21 @@ First release: breach clocks for six privacy laws, a Rovo agent and MCP tools
 | Languages | English (notice drafts for Saudi PDPL also in Arabic) |
 | Video | YouTube link of the demo video, once published |
 | Logo | 144 x 144 PNG, `marketplace/assets/logo-144.png` |
-| Banner | 1120 x 548 PNG with app name, partner name and one line of what it does, `marketplace/assets/banner-1120x548.png` |
-| Documentation URL | see open item 2 |
-| Privacy policy URL | see open item 2 (text: `marketplace/privacy-policy.md`) |
+| Banner | 1120 x 548 PNG with app name, partner name (Awani LLC) and one line of what it does, `marketplace/assets/banner-1120x548.png` |
+| Documentation URL | https://breachclock.fawzai.com/ |
+| Privacy policy URL | https://breachclock.fawzai.com/privacy/ (built from `marketplace/privacy-policy.md`) |
 | End-user terms | Atlassian's standard end-user agreement for Marketplace apps |
-| Support | see open item 3 |
+| Support | privacy@fawzai.com; security policy https://breachclock.fawzai.com/security/ |
 | Privacy and Security tab | answers in `marketplace/privacy-security.md` |
 
-## Open items for the owner
+## Decided (10 Dec 2026)
 
-1. **Partner (vendor) name:** personal or Awani LLC. The banner shows it.
-2. **Public home for the privacy policy and documentation:** needed for the listing and for the developer console's sharing form.
-3. **Support and security contact email.**
-4. **A second app ID** (`forge register`, the owner accepts the terms): once an app is submitted for listing it can no longer be shared by link, so judges install one app by link and the other goes to the Marketplace. Same code.
-5. **Accept the Marketplace Partner Agreement** at submission.
+- Partner name: **Awani LLC**.
+- Public pages: **https://breachclock.fawzai.com/** (docs), `/privacy/`, `/security/`, built by `marketplace/site/build.py` from this repo and served by Apache on our server next to the remote agent.
+- Contact: **privacy@fawzai.com** (support and security).
+
+## Still open for the owner
+
+1. **A second app ID** (`forge register` or the developer console; the owner accepts the terms). Once an app is submitted for listing it can no longer be shared by link, so judges install one app by link and the other goes to the Marketplace. Same code.
+2. **Partner profile and Marketplace Partner Agreement** for Awani LLC, accepted by the owner at submission.
+3. **Confirm privacy@fawzai.com receives mail** (fawzai.com mail is on Google).
