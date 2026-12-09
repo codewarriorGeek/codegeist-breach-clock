@@ -1,0 +1,104 @@
+# Amanah Breach Clock
+
+**Every privacy deadline, the moment the incident starts.** A Forge app for Jira, Confluence and Rovo.
+
+A company serving customers in several countries can owe breach notices to many regulators at once, most of them within **72 hours**. Orrick counted that a non-EU company may need to notify [42 EU authorities within 72 hours](https://www.orrick.com/Insights/2022/10/42-the-Answer-to-the-Number-of-Authorities-Notified-in-Cross-Border-Breaches-Dont-Panic). Teams still work this out from a spreadsheet or from one person's memory.
+
+When a Jira incident touches personal data, Breach Clock works out **which laws apply, why, and when each notice is due**, starts the clocks on the issue, reminds the team before each deadline, and drafts the notices in Confluence for a person to review. It never sends anything.
+
+| | |
+|---|---|
+| Demo video (under 5 minutes) | *link added when the video is published, by 19 Dec 2026* |
+| Install link for judges | *link added with the Marketplace listing, by 15 Dec 2026* |
+| Open skill for any coding agent | https://github.com/codewarriorGeek/breach-clock-skill |
+| Evidence for every number below | [CLAIMS.md](CLAIMS.md) |
+
+**Checked, not claimed:** 12 of 12 deadline rules match the official law text; 13 of 14 real regulator decisions reproduced; 5,316 engine tests and 77 app tests pass.
+
+*Engineering aid, not legal advice.*
+
+---
+
+## What it does
+
+1. **Starts the clock fail-safe.** Add the `privacy-incident` label (or report the incident through the AI agent or an MCP tool) and the clocks start at once, counted from when the issue was created. A person then confirms the affected systems and the awareness time, and the deadlines are recalculated.
+2. **Says which laws apply and why.** Six law packs: EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP and California. Each law in scope lists its reasons with articles (markets served, where the data is stored, where the controller is). Laws not in scope are listed too.
+3. **Shows every clock with its source.** One clock per law and audience (regulator, individuals), with the deadline in the team's time zone, the official quote of the rule, its link and the date it was checked.
+4. **Gets the team ready to file.** 14 plain facts merged from six notice formats, fact tasks assigned as subtasks with answers copied back with their source, a readiness score, notice drafts in Confluence (Saudi PDPL in Arabic and English), "Mark filed" with the margin recorded, and hourly reminders at 24 hours, 6 hours and overdue.
+5. **Works where people already ask.** An AI agent in Rovo handles an incident when it is assigned or when the issue moves to Notify. The same engine is exposed as MCP tools, so a developer's coding agent can ask "may support transcripts go to us-east-1?" before the code is written.
+
+## Try it in 5 minutes (judges)
+
+You need a Jira Cloud site where you are a site admin. Confluence and Rovo are optional (they add the notice drafts and the agent).
+
+1. **Install** from the install link above. If you also want Confluence drafts, install it in Jira first, then in Confluence.
+2. Go to **Jira settings > Apps > Amanah Breach Clock**. Under "Judge mode: try it in one minute", choose a project and click **Create demo incidents**.
+   - Expected: five fictional incidents covering every clock state (due within 24 hours, due within 6 hours, overdue, started fail-safe and waiting for confirmation, no personal data), and the demo company loaded (a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany).
+3. Open any of the new incidents. The **Breach Clock** panel shows the laws, the reasons and every clock.
+   - Click **Confirm details**, change the awareness time, and watch the deadlines move.
+   - Under **Filing readiness**, see the facts still missing and click **Ask for N missing fact(s)** to create a task for each.
+4. **Draft a notice** (needs Confluence): in the settings, enter a **Confluence space key for notice drafts** and save. Then in the panel, click **Draft notice** on the EU GDPR regulator clock. Expected: an unpublished Confluence draft with the items still to complete marked.
+5. **Rovo (optional)**: open Rovo chat, pick the **Breach Clock** agent and ask "Which breach clocks are due soonest?". Or assign an incident to the agent. It asks you to confirm the facts before it drafts anything.
+6. **Practice drill (optional)**: click **Start a practice drill** for one fictional incident whose clock starts now, scored out of 100.
+
+Expected results and screenshots for each step are in the Devpost write-up.
+
+## For judges: evidence for each criterion
+
+| Criterion | What to look at |
+|---|---|
+| **Technological implementation** | 9 Forge module types in one app: `jira:issuePanel`, `jira:issueContext`, `jira:adminPage`, `rovo:agent` (8 actions), `rovo:mcp` (7 tools), `action`, `trigger`, `scheduledTrigger` and `jira:entityProperty`, plus Confluence drafts through the REST API. Runs on Atlassian: no data leaves Atlassian, no outside services, no paid AI. A deterministic engine decides every legal outcome; the agent only calls it. MCP tools verified live through Atlassian's MCP endpoint, including the Confluence-installation case (see [How it is built](#how-it-is-built)). |
+| **Design** | One panel on the issue that answers "who, why, by when" first, then the details. A judge mode that fills a site in one click. Every clock shows its source quote. Drafting is never blocked: notices can be drafted in phases, as GDPR Art. 33(4) allows. |
+| **Potential impact** | Privacy leads, security teams and DPOs at companies serving several countries. Practitioners describe the same gap in public (see `research/practitioner-evidence.md`). Tested against 14 timed real enforcement decisions by EU and UK regulators: 13 of 14 verdicts match. |
+| **Innovation** | Cross-jurisdiction breach clocks inside the ticket, with the law quoted on every clock. The same engine answers developers through MCP before a risky data flow is built, and opens a privacy review for the privacy team. |
+| **Presentation** | The video follows one incident from report to filed notice in under 3 minutes. Every number in this README and the video is in [CLAIMS.md](CLAIMS.md) with the command that reproduces it. |
+
+### Bonus prizes
+
+- **Best Agents:** a Forge-hosted `rovo:agent` that runs a full incident response: it starts when assigned or from a workflow transition, pauses for a person to confirm the facts, passes the person's reply word for word, ignores instructions planted in ticket text, then drafts the notices and posts one comment. Its 8 actions are separate `action` modules that other agents can reuse.
+- **Best app with Atlassian MCP:** a `rovo:mcp` module with 7 tools (Data Map, transfer check, laws for a system, report an incident, get a clock, list open clocks, open a privacy review), verified 7 of 7 through `mcp.atlassian.com`, plus an open `skill.md` repository that teaches any coding agent when to call them.
+- **Best Marketplace app:** listing submitted for review (link added by 15 Dec 2026).
+
+A separate remote agent (`rovo:agentConnector`, in `apps/breach-agent`) shows the same response as an outside service. It is not part of the judged app, so the judged app keeps "Runs on Atlassian".
+
+## How it is built
+
+```
+Jira issue  --label / transition / assignment-->  Forge functions  -->  engine (TypeScript, law packs)
+   |                                                  |   \
+   |  issue panel, admin page, reminders              |    \--> Confluence drafts (as the user)
+   |                                                  |
+Rovo agent (8 actions)      MCP tools (7)  <-- mcp.atlassian.com <-- any coding agent
+```
+
+- **Engine** (`engine/`): a TypeScript port of the Amanah privacy engine (built by the same developer for GitLab, Oct 2026). The six law packs are copied unchanged, with their sources. It decides which laws apply and computes every clock; no AI is involved in legal outcomes.
+- **Forge app** (`apps/amanah-breach-clock/`): UI Kit panels, resolvers, the Rovo agent, MCP tools, the label trigger and the hourly reminder.
+- **Storage**: Forge storage is the source of truth. Atlassian's MCP gateway runs the tools in the app's Confluence installation, which has its own empty storage, so every save also keeps a read-only copy in Jira: the settings in an app property only this app can read, and each incident on its own issue (only people who can see the issue can read it, indexed for JQL). No new permissions were needed.
+- **Safety by design**: the agent never sends anything; drafts are unpublished; a person confirms the facts before any notice is drafted; text in tickets is treated as data, not instructions.
+
+## What is real and what is simulated
+
+- **Real:** the law packs and their official sources; the deadline rules, checked against the official text on 7 Dec 2026; Jira, Confluence and Rovo on a real Atlassian Cloud site; every clock computed by the engine.
+- **Simulated:** the demo incidents and the demo company are fictional. Nothing is ever sent to a regulator or to individuals: the app drafts, a person reviews and files.
+
+## Limits (out of scope)
+
+- **Laws covered:** EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP and California only. **Not covered:** NIS2, DORA, HIPAA, SEC cybersecurity disclosure (Form 8-K Item 1.05), other US state breach laws, and sector rules (banking, telecom, health).
+- **Not legal advice.** The packs summarise official sources; obligations should be confirmed with qualified counsel.
+- **Awareness time** comes from a person. No clock can see that detection should have happened earlier (the one real case the engine misses, recorded in CLAIMS.md).
+- **Filing** happens on the regulator's own portal. The app records that it was filed and the margin; it does not file.
+
+## Repository
+
+| Folder | Contents |
+|---|---|
+| `apps/amanah-breach-clock/` | The Forge app (judged entry) |
+| `engine/` | The law engine and the six law packs |
+| `apps/breach-agent/` | The separate remote agent showcase |
+| `research/` | Law sources, rule quotes, real enforcement cases and their results |
+| `CLAIMS.md` | Every number, with the command that reproduces it |
+
+```bash
+cd engine && npm install && npm test                      # 5,316 tests
+cd ../apps/amanah-breach-clock && npm install && npm test  # 77 tests
+```
