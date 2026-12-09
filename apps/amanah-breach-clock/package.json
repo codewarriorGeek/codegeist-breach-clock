@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Amanah Breach Clock: privacy breach notification clocks for Jira Service Management",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "engine": "npm --prefix ../../engine run build",
     "lint": "forge lint",

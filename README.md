@@ -102,3 +102,7 @@ Rovo agent (8 actions)      MCP tools (7)  <-- mcp.atlassian.com <-- any coding 
 cd engine && npm install && npm test                      # 5,316 tests
 cd ../apps/amanah-breach-clock && npm install && npm test  # 77 tests
 ```
+
+## Licence
+
+[MIT](LICENSE).

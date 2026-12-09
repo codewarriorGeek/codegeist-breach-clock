@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Amanah Breach Clock remote agent (Forge rovo:agentConnector, A2A 1.0)",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22"
