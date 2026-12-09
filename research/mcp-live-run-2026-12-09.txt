@@ -1,0 +1,67 @@
+=== CALL get-data-map_agentgate {}
+**Data Map** (markets: SA, AE, DE; controller in SA)
+
+- Support transcripts (S3): eu-central-1 (Germany); contact details, support conversations
+- Core banking ledger: me-central2 (Saudi Arabia); account numbers, transactions, national ID
+- CRM: me-central-1 (United Arab Emirates); contact details, marketing preferences
+- Product analytics: us-east-1 (United States); device IDs, usage events
+=== CALL check-data-transfer_agentgate {"from":"Support transcripts, CRM","to":"us-east-1","purpose":"AI summaries of support tickets"}
+**Transfer check:** AI summaries of support tickets
+From: Support transcripts (S3) (eu-central-1, Germany); CRM (me-central-1, United Arab Emirates)
+To: us-east-1 (United States)
+Personal data: yes
+
+**Result: NEEDS A TRANSFER MECHANISM**
+
+- UAE PDPL: NEEDS A TRANSFER MECHANISM. Transfers are permitted, in cases approved by the Data Office, to countries with personal data protection legislation and a judicial/regulatory authority, or where the UAE is party to a bilateral/multilateral data protection agreement with the destination (Art. 22). Otherwise transfers are allowed under listed alternatives: contract imposing PDPL-equivalent measures, explicit consent (not contrary to State public/security interest), legal claims, contract performance, international judicial cooperation, or public interest (Art. 23(1)). Detailed controls are left to the Executive Regulations (Art. 23(2)).
+- EU GDPR: NEEDS A TRANSFER MECHANISM. partial adequacy only: only commercial organisations participating in (certified under) the EU-US Data Privacy Framework. Transfers to third countries or international organisations are allowed only under Chapter V: an adequacy decision (Art. 45), appropriate safeguards (Art. 46, incl. SCCs and BCRs), or a derogation for specific situations (Art. 49). Transfers within the EU/EEA are not restricted transfers.
+- Saudi PDPL: NEEDS A TRANSFER MECHANISM. Transfer or disclosure outside the Kingdom is allowed only for listed purposes (agreement to which KSA is party, interests of the Kingdom, obligation to which the data subject is a party, or other purposes in the regulations such as central processing, providing a service to the data subject, scientific research) and only if it does not prejudice national security, there is an adequate level of protection (at least equivalent, per SDAIA assessment), and data is minimised. Exempted cases may instead rely on appropriate safeguards (SCCs, binding common rules, accreditation certificate) plus a transfer risk assessment. Vital-interest/disease cases are excepted from the conditions.
+
+**Fixes, least disruptive first:**
+1. Call pseudonymise()/redact() on personal data in AI summaries of support tickets before it is sent; only tokens leave the jurisdiction. (Pseudonymised data can still be personal data; keep the key in-jurisdiction.)
+2. Pin the service endpoint to me-central-1 (No single region satisfies every applicable law.)
+3. Pin the service endpoint to eu-central-1, eusc-de-east-1, eu-north-1, eu-south-1 (No single region satisfies every applicable law.)
+4. Document a UAE PDPL transfer mechanism, for example: Destination with personal data protection legislation and an enforcing authority, in cases approved by the Data Office; Bilateral or multilateral personal data protection agreement between the UAE and the destination country; Contract/agreement obliging the recipient (in a country without DP law) to adopt the PDPL's measures and controls (and 5 more)
+5. Document a EU GDPR transfer mechanism, for example: Adequacy decision (Commission); Legally binding and enforceable instrument between public authorities or bodies; Binding corporate rules (and 7 more)
+6. Document a Saudi PDPL transfer mechanism, for example: Country/international organisation assessed by SDAIA as providing an appropriate level of protection (list to be published on SDAIA website, reviewed every four years); Standard Contractual Clauses (SDAIA standard form); Binding Common Rules (BCRs) for multinational groups (and 3 more)
+
+Laws in scope for this data: UAE PDPL, EU GDPR, Saudi PDPL.
+Next step: ask the privacy team before shipping (open_privacy_review creates a Jira ticket for them).
+
+Engineering aid, not legal advice. Packs summarise official sources; confirm obligations with qualified counsel.
+=== CALL laws-for-system_agentgate {"system":"Core banking ledger"}
+**Laws for Core banking ledger (me-central2)**
+
+- **UAE PDPL**, regulator: UAE Data Office. Why: You serve United Arab Emirates (markets in settings); Data subjects in the UAE (UAE PDPL Art. 2(1)(a), 2(1)(c)). Breach notice to the regulator: upon becoming aware, within the period and per the measures set by the Executive Regulations (no fixed number of hours in the Decree-Law)
+- **EU GDPR**, regulator: Your lead or national supervisory authority (EDPB members list). Why: You serve Germany (markets in settings); Data subjects in the EU/EEA (EU GDPR Art. 3(2)). Breach notice to the regulator: Without undue delay and, where feasible, not later than 72 hours after having become aware of it; if later than 72 hours, accompanied by reasons for the delay. Processors must notify the controller without undue delay (Art. 33(2)).
+- **Saudi PDPL**, regulator: Saudi Data & AI Authority (SDAIA). Why: An affected system runs in me-central2 (Dammam, Saudi Arabia); Processing in Saudi Arabia (Saudi PDPL Art. 2(1)); You serve Saudi Arabia (markets in settings); Data subjects in Saudi Arabia (Saudi PDPL Art. 2(1)); Your controller is established in Saudi Arabia (settings); Controller established in Saudi Arabia (Saudi PDPL Art. 2(1)). Breach notice to the regulator: within a period not exceeding 72 hours of becoming aware of the incident; information not available within 72 hours to be provided as soon as possible with justification for the delay
+
+Data categories held: account numbers, transactions, national ID.
+
+Engineering aid, not legal advice. Packs summarise official sources; confirm obligations with qualified counsel.
+=== CALL get-breach-clock_agentgate {"issueKey":"DP-7"}
+DP-7 (CRM export emailed to the wrong customer), status Reported.
+Became aware: 2026-12-08 22:20 UTC. Personal data involved: yes. Started automatically and NOT YET CONFIRMED by a person (fail-safe assumptions).
+Affected systems: none ticked.
+Laws in scope:
+- UAE PDPL (notify: UAE Data Office). Why: You serve United Arab Emirates (markets in settings); Data subjects in the UAE (UAE PDPL Art. 2(1)(a), 2(1)(c))
+- EU GDPR (notify: Your lead or national supervisory authority (EDPB members list)). Why: You serve Germany (markets in settings); Data subjects in the EU/EEA (EU GDPR Art. 3(2))
+- Saudi PDPL (notify: Saudi Data & AI Authority (SDAIA)). Why: You serve Saudi Arabia (markets in settings); Data subjects in Saudi Arabia (Saudi PDPL Art. 2(1)) | Your controller is established in Saudi Arabia (settings); Controller established in Saudi Arabia (Saudi PDPL Art. 2(1))
+Not in scope: India DPDP, UK GDPR, CCPA/CPRA.
+Clocks:
+- EU GDPR Art. 33(1), notice to the regulator: due 12 December 2026, 01:20 Asia/Riyadh (UTC+3) (UTC 2026-12-11T22:20:00Z); running, 2d 23h left. Applies if: Unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons. Notify the supervisory authority competent under Art. 55.. Source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+- Saudi PDPL Law Art. 20(1); Implementing Regulation Art. 24(1)-(2), notice to the regulator: due 12 December 2026, 01:20 Asia/Riyadh (UTC+3) (UTC 2026-12-11T22:20:00Z); running, 2d 23h left. Applies if: if the incident potentially causes harm to the personal data or to the data subject or conflicts with their rights or interests. Source: https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf
+- UAE PDPL Art. 9(1), notice to the regulator: no fixed hours: upon becoming aware, within the period and per the measures set by the Executive Regulations (no fixed number of hours in the Decree-Law); no-fixed-deadline. Applies if: breach or violation of personal data that would prejudice the privacy, confidentiality and security of data; report must include nature/cause/approximate number of records, DPO details, likely effects, corrective measures, documents. Processors notify the controller as soon as they become aware (Art. 9(3)).. Source: https://uaelegislation.gov.ae/en/legislations/1972
+- UAE PDPL Art. 9(2), notice to the individuals: no fixed hours: within the period and per the measures set by the Executive Regulations; no-fixed-deadline. Applies if: where the breach would prejudice the privacy and confidentiality of the security of the data subject's personal data; controller informs them of measures taken. Source: https://uaelegislation.gov.ae/en/legislations/1972
+- EU GDPR Art. 34(1), notice to the individuals: no fixed hours: without undue delay; no-fixed-deadline. Applies if: Breach likely to result in a high risk to the rights and freedoms of natural persons; exemptions in Art. 34(3) (e.g. data rendered unintelligible such as by encryption, subsequent measures, disproportionate effort -> public communication).. Source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+- Saudi PDPL Law Art. 20(2); Implementing Regulation Art. 24(5), notice to the individuals: no fixed hours: without undue delay; no-fixed-deadline. Applies if: if the breach may cause damage to their data or conflict with their rights or interests; notice in simple, clear language with description, risks, measures, contact details and recommendations. Source: https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf
+Engineering aid, not legal advice. Packs summarise official sources; confirm obligations with qualified counsel.
+=== CALL list-breach-clocks_agentgate {}
+- DP-4 Product analytics export sent to an unapproved vendor (demo): next: EU GDPR Art. 33(1) to the regulator, due 08 December 2026, 17:18 Asia/Riyadh (UTC+3) (overdue, 8h 9m overdue). Laws: UAE PDPL, EU GDPR, Saudi PDPL.
+- DP-3 Core banking statement batch emailed to the wrong corporate client (demo): next: EU GDPR Art. 33(1) to the regulator, due 09 December 2026, 06:18 Asia/Riyadh (UTC+3) (due-6h, 4h 50m left). Laws: UAE PDPL, EU GDPR, Saudi PDPL.
+- DP-2 Support transcripts readable from a public S3 link (demo): next: EU GDPR Art. 33(1) to the regulator, due 09 December 2026, 23:18 Asia/Riyadh (UTC+3) (due-24h, 21h 50m left). Laws: UAE PDPL, EU GDPR, Saudi PDPL.
+- DP-5 Phishing: CRM credentials used from an unknown location (demo) [needs confirmation]: next: EU GDPR Art. 33(1) to the regulator, due 11 December 2026, 23:18 Asia/Riyadh (UTC+3) (running, 2d 21h left). Laws: UAE PDPL, EU GDPR, Saudi PDPL.
+- DP-7 CRM export emailed to the wrong customer [needs confirmation]: next: EU GDPR Art. 33(1) to the regulator, due 12 December 2026, 01:20 Asia/Riyadh (UTC+3) (running, 2d 23h left). Laws: UAE PDPL, EU GDPR, Saudi PDPL.
+- DP-6 Status page outage, no personal data (demo): all fixed-deadline notices marked notified or none apply. Laws: UAE PDPL, EU GDPR, Saudi PDPL.
+=== CALL open-privacy-review_agentgate {"projectKey":"DP","summary":"Send support transcripts to an AI summariser in us-east-1","details":"New nightly job summarises support tickets with an AI service hosted in us-east-1. Fields: ticket text, customer name, email.","from":"Support transcripts, CRM","to":"us-east-1","purpose":"AI summaries of support tickets"}
+Opened DP-8 for the privacy team: https://<our-rovo-test-site>.atlassian.net/browse/DP-8. It includes the transfer check (result: needs-mechanism). A person decides; nothing was approved automatically.
