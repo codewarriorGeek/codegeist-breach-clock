@@ -8,6 +8,7 @@ and from the source (`src/`: logs carry issue IDs, counts and error messages onl
 |---|---|---|
 | 1 | Stores End-User Data outside Atlassian? | No. Forge storage, issue properties and an app property only. |
 | 2 | Processes End-User Data outside Atlassian or the browser? | No. Forge functions only, no remote hosts. |
+| 1b | Personal data declaration (developer console) | Yes: account IDs in each incident's audit history, kept in Forge storage longer than 24 hours. |
 | 3 | Logs End-User Data? | No. Logs hold issue IDs, counts and error messages. |
 | 4 | Logs End-User Data outside Atlassian? | No. |
 | 5 | Exposes remote REST APIs? | No. The MCP tools are served by Atlassian's MCP endpoint (rovo:mcp), not by us. |

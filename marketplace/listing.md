@@ -134,6 +134,7 @@ First release: breach clocks for six privacy laws, a Rovo agent and MCP tools
 
 ## Still open for the owner
 
-1. **A second app ID** (`forge register` or the developer console; the owner accepts the terms). Once an app is submitted for listing it can no longer be shared by link, so judges install one app by link and the other goes to the Marketplace. Same code.
+1. **Done 10 Dec:** Marketplace copy registered as app 8a832803-ffc3-41ea-942a-051fac02e167 and deployed to production by `marketplace/deploy-marketplace-copy.sh` (same code, only the app ID differs). The original app 728a1c44 is shared by installation link (Sharing with anyone, Jira and Confluence) for judges.
 2. **Partner profile and Marketplace Partner Agreement** for Awani LLC, accepted by the owner at submission.
-3. **Confirm privacy@fawzai.com receives mail** (fawzai.com mail is on Google).
+3. **Done 10 Dec:** privacy@fawzai.com receives mail (owner checked).
+4. **Personal data:** the app keeps account IDs in each incident's audit history, so the developer console declaration is "Yes". Marketplace review may expect the personal data reporting API for account closures.

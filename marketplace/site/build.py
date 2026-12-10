@@ -4,6 +4,7 @@
   /            marketplace/site/docs.md        (documentation)
   /privacy/    marketplace/privacy-policy.md
   /security/   SECURITY.md
+  /terms/      marketplace/terms.md
 
 Usage: python3 marketplace/site/build.py <out-dir>
 Deploy: rsync -a <out-dir>/ user@host:/var/www/breachclock.fawzai.com/
@@ -19,6 +20,7 @@ PAGES = [
     ("index.html", os.path.join(here, "docs.md"), "Amanah Breach Clock"),
     ("privacy/index.html", os.path.join(repo, "marketplace", "privacy-policy.md"), "Privacy policy"),
     ("security/index.html", os.path.join(repo, "SECURITY.md"), "Security policy"),
+    ("terms/index.html", os.path.join(repo, "marketplace", "terms.md"), "Terms of use"),
 ]
 
 TEMPLATE = """<!doctype html>
@@ -53,7 +55,7 @@ footer{{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padd
 </style></head>
 <body>
 <header><div class="wrap"><img src="/logo-144.png" alt=""><a href="/">Amanah Breach Clock</a>
-<nav><a href="/">Docs</a><a href="/privacy/">Privacy</a><a href="/security/">Security</a></nav></div></header>
+<nav><a href="/">Docs</a><a href="/privacy/">Privacy</a><a href="/security/">Security</a><a href="/terms/">Terms</a></nav></div></header>
 <main class="wrap">{body}</main>
 <footer class="wrap">Amanah Breach Clock by Awani LLC. Engineering aid, not legal advice. Contact <a href="mailto:privacy@fawzai.com">privacy@fawzai.com</a>.</footer>
 </body></html>
