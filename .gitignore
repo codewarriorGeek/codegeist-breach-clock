@@ -26,3 +26,4 @@ apps/_variant/
 apps/.mp-build/
 marketplace/assets/__pycache__/
 gallery/raw/
+__pycache__/

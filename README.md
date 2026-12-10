@@ -65,7 +65,7 @@ What each step should look like is in the [screenshots](#screenshots) above.
 | **Design** | One panel on the issue that answers "who, why, by when" first, then the details. A judge mode that fills a site in one click. Every clock shows its source quote. Drafting is never blocked: notices can be drafted in phases, as GDPR Art. 33(4) allows. |
 | **Potential impact** | Privacy leads, security teams and DPOs at companies serving several countries. Practitioners describe the same gap in public (see `research/practitioner-evidence.md`). Tested against 14 timed real enforcement decisions by EU and UK regulators: 13 of 14 verdicts match. |
 | **Innovation** | Cross-jurisdiction breach clocks inside the ticket, with the law quoted on every clock. The same engine answers developers through MCP before a risky data flow is built, and opens a privacy review for the privacy team. |
-| **Presentation** | The video follows one incident from report to filed notice in under 3 minutes. Every number in this README and the video is in [CLAIMS.md](CLAIMS.md) with the command that reproduces it. |
+| **Presentation** | A 4-minute video, narrated over the real app on a live site: a leaked bucket from clock to filed notice, and a phishing incident handled by the agent, which ignores a planted instruction. Every number in this README and the video is in [CLAIMS.md](CLAIMS.md) with the command that reproduces it. |
 
 ### Bonus prizes
 
