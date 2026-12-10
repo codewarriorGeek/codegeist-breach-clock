@@ -9,7 +9,7 @@ When a Jira incident touches personal data, Breach Clock works out **which laws 
 | | |
 |---|---|
 | Demo video (under 5 minutes) | *link added when the video is published, by 19 Dec 2026* |
-| Install link for judges | *link added with the Marketplace listing, by 15 Dec 2026* |
+| Install link for judges | [Install Amanah Breach Clock](INSTALL-LINK-SENT-TO-JUDGES-PRIVATELY) (Jira and Confluence; valid through judging) |
 | Open skill for any coding agent | https://github.com/codewarriorGeek/breach-clock-skill |
 | Evidence for every number below | [CLAIMS.md](CLAIMS.md) |
 
