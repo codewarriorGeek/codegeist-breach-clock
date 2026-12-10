@@ -27,6 +27,20 @@ When a Jira incident touches personal data, Breach Clock works out **which laws 
 4. **Gets the team ready to file.** 14 plain facts merged from six notice formats, fact tasks assigned as subtasks with answers copied back with their source, a readiness score, notice drafts in Confluence (Saudi PDPL in Arabic and English), "Mark filed" with the margin recorded, and hourly reminders at 24 hours, 6 hours and overdue.
 5. **Works where people already ask.** An AI agent in Rovo handles an incident when it is assigned or when the issue moves to Notify. The same engine is exposed as MCP tools, so a developer's coding agent can ask "may support transcripts go to us-east-1?" before the code is written.
 
+## Screenshots
+
+From the demo site on 10 Dec 2026 (fictional incidents created by judge mode). Full size in [gallery/](gallery/).
+
+| | |
+|---|---|
+| ![Every breach deadline, on the issue](gallery/01-panel-clocks.png) **Every deadline on the issue**, with the article and the official text. | ![Why each law applies](gallery/02-laws-in-scope.png) **Why each law applies**, from the Data Map and settings. |
+| ![A Rovo agent that ignores planted instructions](gallery/03-agent-start.png) **The agent ignores planted instructions** and asks a person to confirm the facts. | ![Nothing changes without a person](gallery/04-agent-approve.png) **Rovo asks for approval** before the agent records anything. |
+| ![Facts confirmed, deadlines set, fact tasks opened](gallery/05-agent-confirmed.png) **Facts confirmed**, deadlines set, a fact task for each gap. | ![Fact tasks quote each law](gallery/06-fact-task.png) **Fact tasks quote each law** that needs the fact. |
+| ![Filing readiness at a glance](gallery/07-filing-readiness.png) **Filing readiness**: confirmed, answered, asked or missing. | ![Bilingual notice drafts in Confluence](gallery/08-notice-draft-top.png) **Bilingual notice drafts** in Confluence, never sent. |
+| ![Answers flow into the draft](gallery/09-notice-draft-body.png) **Answers flow into the draft** with their source. | ![Filed early, with a full history](gallery/10-history-and-comments.png) **Filed 21h 46m early**, with the full history. |
+| ![Which clocks are due soonest?](gallery/11-agent-due-soonest.png) **Ask the agent** which clocks are due soonest. | ![Your Data Map decides the laws](gallery/12-settings-data-map.png) **The Data Map** decides which laws apply. |
+| ![Try it in one minute](gallery/13-judge-mode.png) **Judge mode**: five incidents in every clock state. | ![MCP tools for any AI client](gallery/14-mcp-transfer-check.png) **MCP tools**: check a data transfer before shipping it. |
+
 ## Try it in 5 minutes (judges)
 
 You need a Jira Cloud site where you are a site admin. Confluence and Rovo are optional (they add the notice drafts and the agent).
@@ -41,7 +55,7 @@ You need a Jira Cloud site where you are a site admin. Confluence and Rovo are o
 5. **Rovo (optional)**: open Rovo chat, pick the **Breach Clock** agent and ask "Which breach clocks are due soonest?". Or assign an incident to the agent. It asks you to confirm the facts before it drafts anything.
 6. **Practice drill (optional)**: click **Start a practice drill** for one fictional incident whose clock starts now, scored out of 100.
 
-Expected results and screenshots for each step are in the Devpost write-up.
+What each step should look like is in the [screenshots](#screenshots) above.
 
 ## For judges: evidence for each criterion
 
