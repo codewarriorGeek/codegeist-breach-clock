@@ -6,12 +6,13 @@
  *   "incident:<issueId>"  { personalData, systemIds, awareAt, startedBy, startedAt,
  *                           auto, confirmed, done: { "<pack>:<audience>": { by, at } },
  *                           reminded: ["<pack>:<audience>:<stage>"] }
+ *   "privacy-check"       { at, reported, closed, ... } last daily closed-account check (privacy.js)
  *
  * Clocks start either from the issue panel or automatically when an issue gets the incident
  * label (default "privacy-incident"); see onIssueEvent.
  */
 import Resolver from "@forge/resolver";
-import api, { route } from "@forge/api";
+import api, { privacy, route } from "@forge/api";
 import { WhereConditions, kvs } from "@forge/kvs";
 import {
   COUNTRIES, DEFAULT_SETTINGS, DEMO_INCIDENTS, DEMO_SETTINGS, assessIncident, demoIncidentRecord, autoIncident, hasIncidentLabel,
@@ -22,6 +23,7 @@ import {
   deleteIncident, getIncident, getSettingsAnywhere, getStoredSettings, putIncident, saveSettingsRecord,
 } from "./store.js";
 import { drillScore, filingMargin, readiness, staleDrafts, withAudit } from "./readiness.js";
+import { CHECK_EVERY_MS, reportAndEraseClosedAccounts } from "./privacy.js";
 
 const resolver = new Resolver();
 
@@ -376,4 +378,40 @@ export async function onSchedule() {
     cursor = page.nextCursor;
   } while (cursor);
   console.log(`Breach Clock reminders: ${checked} incidents checked, ${posted} comments posted`);
+  await dailyAccountCheck();
+}
+
+/** Every stored incident record: [{ issueId, incident }]. */
+async function allIncidents() {
+  const out = [];
+  let cursor;
+  do {
+    let q = kvs.query().where("key", WhereConditions.beginsWith("incident:")).limit(50);
+    if (cursor) q = q.cursor(cursor);
+    const page = await q.getMany();
+    for (const { key, value } of page.results) out.push({ issueId: key.slice("incident:".length), incident: value });
+    cursor = page.nextCursor;
+  } while (cursor);
+  return out;
+}
+
+/** Once a day: report stored account IDs to Atlassian and erase closed accounts (see privacy.js). */
+async function dailyAccountCheck() {
+  try {
+    const last = await kvs.get("privacy-check");
+    if (last?.at && Date.now() - new Date(last.at).getTime() < CHECK_EVERY_MS) return;
+    const r = await reportAndEraseClosedAccounts({
+      listIncidents: allIncidents,
+      saveIncident: putIncident,
+      getSettings: getStoredSettings,
+      saveSettings: saveSettingsRecord,
+      report: (accounts) => privacy.reportPersonalData(accounts),
+      now: new Date(),
+    });
+    await kvs.set("privacy-check", { at: new Date().toISOString(), ...r });
+    console.log(`Breach Clock account check: ${r.reported} accounts reported, ${r.closed} closed, ` +
+      `${r.incidentsChanged} incidents and ${r.settingsChanged ? "the" : "no"} settings changed`);
+  } catch (e) {
+    console.error(`Breach Clock account check failed: ${e?.message || e?.status || e}`);
+  }
 }

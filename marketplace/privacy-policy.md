@@ -25,7 +25,9 @@ All of it stays inside your Atlassian site:
 - Incident records and settings in Forge storage for your site. Each record keeps an audit history
   with the Atlassian account IDs of the people who started, confirmed, filed or answered (and the
   privacy lead chosen in the settings), so your team can see who did what. This is personal data,
-  kept inside your site for as long as the incident record exists.
+  kept inside your site for as long as the incident record exists. Once a day the app asks Atlassian
+  which of these accounts have been closed, using Atlassian's personal data reporting API, and
+  removes the IDs of closed accounts from its records, leaving a note in the history.
 - A copy of each incident record as an issue property on its own issue, and a copy of the settings
   as an app property, so the app's tools give the same answer in Jira and Confluence.
 - Comments, fact tasks and work items it creates in Jira, and unpublished notice drafts it creates

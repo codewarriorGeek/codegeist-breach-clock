@@ -24,3 +24,4 @@ remote-agents-session/*
 agent-gate/
 apps/_variant/
 apps/.mp-build/
+marketplace/assets/__pycache__/

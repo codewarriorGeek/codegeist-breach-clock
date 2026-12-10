@@ -13,7 +13,7 @@ When a Jira incident touches personal data, Breach Clock works out **which laws 
 | Open skill for any coding agent | https://github.com/codewarriorGeek/breach-clock-skill |
 | Evidence for every number below | [CLAIMS.md](CLAIMS.md) |
 
-**Checked, not claimed:** 12 of 12 deadline rules match the official law text; 13 of 14 real regulator decisions reproduced; 5,316 engine tests and 77 app tests pass.
+**Checked, not claimed:** 12 of 12 deadline rules match the official law text; 13 of 14 real regulator decisions reproduced; 5,316 engine tests and 84 app tests pass.
 
 *Engineering aid, not legal advice.*
 
@@ -100,7 +100,7 @@ Rovo agent (8 actions)      MCP tools (7)  <-- mcp.atlassian.com <-- any coding 
 
 ```bash
 cd engine && npm install && npm test                      # 5,316 tests
-cd ../apps/amanah-breach-clock && npm install && npm test  # 77 tests
+cd ../apps/amanah-breach-clock && npm install && npm test  # 84 tests
 ```
 
 ## Licence
