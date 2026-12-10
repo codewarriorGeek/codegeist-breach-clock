@@ -6,7 +6,7 @@
  *   "incident:<issueId>"  { personalData, systemIds, awareAt, startedBy, startedAt,
  *                           auto, confirmed, done: { "<pack>:<audience>": { by, at } },
  *                           reminded: ["<pack>:<audience>:<stage>"] }
- *   "privacy-check"       { at, reported, closed, ... } last daily closed-account check (privacy.js)
+ *   "privacy-check"       { at, reported, closed, ..., failed? } last closed-account check (privacy.js)
  *
  * Clocks start either from the issue panel or automatically when an issue gets the incident
  * label (default "privacy-incident"); see onIssueEvent.
@@ -23,7 +23,7 @@ import {
   deleteIncident, getIncident, getSettingsAnywhere, getStoredSettings, putIncident, saveSettingsRecord,
 } from "./store.js";
 import { drillScore, filingMargin, readiness, staleDrafts, withAudit } from "./readiness.js";
-import { CHECK_EVERY_MS, reportAndEraseClosedAccounts } from "./privacy.js";
+import { CHECK_EVERY_MS, RETRY_AFTER_MS, reportAndEraseClosedAccounts } from "./privacy.js";
 
 const resolver = new Resolver();
 
@@ -378,7 +378,7 @@ export async function onSchedule() {
     cursor = page.nextCursor;
   } while (cursor);
   console.log(`Breach Clock reminders: ${checked} incidents checked, ${posted} comments posted`);
-  await dailyAccountCheck();
+  await accountCheck();
 }
 
 /** Every stored incident record: [{ issueId, incident }]. */
@@ -395,11 +395,16 @@ async function allIncidents() {
   return out;
 }
 
-/** Once a day: report stored account IDs to Atlassian and erase closed accounts (see privacy.js). */
-async function dailyAccountCheck() {
+/**
+ * Once per reporting cycle: report stored account IDs to Atlassian and erase closed accounts
+ * (see privacy.js). A failed report is retried after a day, not every hour.
+ */
+async function accountCheck() {
+  let last = null;
   try {
-    const last = await kvs.get("privacy-check");
-    if (last?.at && Date.now() - new Date(last.at).getTime() < CHECK_EVERY_MS) return;
+    last = await kvs.get("privacy-check");
+    const wait = last?.failed ? RETRY_AFTER_MS : CHECK_EVERY_MS;
+    if (last?.at && Date.now() - new Date(last.at).getTime() < wait) return;
     const r = await reportAndEraseClosedAccounts({
       listIncidents: allIncidents,
       saveIncident: putIncident,
@@ -412,6 +417,8 @@ async function dailyAccountCheck() {
     console.log(`Breach Clock account check: ${r.reported} accounts reported, ${r.closed} closed, ` +
       `${r.incidentsChanged} incidents and ${r.settingsChanged ? "the" : "no"} settings changed`);
   } catch (e) {
-    console.error(`Breach Clock account check failed: ${e?.message || e?.status || e}`);
+    const why = e?.message || (e?.status ? `HTTP ${e.status}` : String(e));
+    console.error(`Breach Clock account check failed: ${why}`);
+    try { await kvs.set("privacy-check", { ...(last || {}), at: new Date().toISOString(), failed: why }); } catch { /* next hour */ }
   }
 }

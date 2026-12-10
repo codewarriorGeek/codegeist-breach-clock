@@ -8,7 +8,7 @@ and from the source (`src/`: logs carry issue IDs, counts and error messages onl
 |---|---|---|
 | 1 | Stores End-User Data outside Atlassian? | No. Forge storage, issue properties and an app property only. |
 | 2 | Processes End-User Data outside Atlassian or the browser? | No. Forge functions only, no remote hosts. |
-| 1b | Personal data declaration (developer console) | Yes: account IDs in each incident's audit history, kept in Forge storage longer than 24 hours. Once a day the app reports these account IDs with the personal data reporting API (`privacy.reportPersonalData` in `@forge/api`) and replaces every account Atlassian reports as closed with null, in Forge storage and in the Jira copies (src/privacy.js). |
+| 1b | Personal data declaration (developer console) | Yes: account IDs in each incident's audit history, kept in Forge storage longer than 24 hours. Once per reporting cycle (7 days) the app reports these account IDs with the personal data reporting API (`privacy.reportPersonalData` in `@forge/api`) and replaces every account Atlassian reports as closed with null, in Forge storage and in the Jira copies (src/privacy.js). |
 | 3 | Logs End-User Data? | No. Logs hold issue IDs, counts and error messages. |
 | 4 | Logs End-User Data outside Atlassian? | No. |
 | 5 | Exposes remote REST APIs? | No. The MCP tools are served by Atlassian's MCP endpoint (rovo:mcp), not by us. |
@@ -44,5 +44,6 @@ and from the source (`src/`: logs carry issue IDs, counts and error messages onl
 | `write:jira-work` | Posts reminder and response comments, saves the incident copy as an issue property, creates fact tasks, demo incidents and privacy reviews when a user asks. |
 | `read:space:confluence` | Finds the Confluence space the admin chose for notice drafts. |
 | `write:page:confluence` | Creates unpublished notice drafts for a person to review. |
+| `report:personal-data` | Reports the account IDs the app stores to Atlassian's personal data reporting API once per cycle, so closed accounts can be erased. |
 
 Remote hosts: none.

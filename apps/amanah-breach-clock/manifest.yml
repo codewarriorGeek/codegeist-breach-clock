@@ -354,6 +354,7 @@ permissions:
     - write:jira-work
     - read:space:confluence
     - write:page:confluence
+    - report:personal-data
 app:
   rovo:
     tag: brclock

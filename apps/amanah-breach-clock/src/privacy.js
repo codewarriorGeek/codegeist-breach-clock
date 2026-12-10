@@ -2,7 +2,8 @@
  * Closed Atlassian accounts: the app stores account IDs (who started, confirmed, filed, drafted or
  * answered, in each incident record and its audit history, and the privacy lead in the settings).
  * Atlassian asks apps that store personal data to report those accounts regularly and to erase
- * the data of accounts that have been closed. Once a day (from the hourly job) the app:
+ * the data of accounts that have been closed. Once per reporting cycle (7 days, Atlassian's default;
+ * checked from the hourly job, so not at a fixed time of day) the app:
  *
  *   1. collects every account ID it stores, with the last time it stored each one;
  *   2. reports them through Forge's personal data reporting API (privacy.reportPersonalData);
@@ -16,7 +17,8 @@ import { withAudit } from "./readiness.js";
 /** Fields that hold an account ID, and the sibling field holding when it was stored. */
 const ID_FIELDS = { by: "at", startedBy: "startedAt", confirmedBy: "confirmedAt", factOwner: null };
 const ACCOUNT_ID = /^[A-Za-z0-9:_-]{1,128}$/;
-export const CHECK_EVERY_MS = 24 * 60 * 60 * 1000;
+export const CHECK_EVERY_MS = 7 * 24 * 60 * 60 * 1000; // Atlassian's default cycle period
+export const RETRY_AFTER_MS = 24 * 60 * 60 * 1000;     // after a failed report
 
 function laterIso(a, b) {
   if (!a) return b;
