@@ -306,6 +306,7 @@ modules:
       events:
         - avi:jira:created:issue
         - avi:jira:updated:issue
+        - avi:jira:deleted:issue
       # No ignoreSelf: issues the app creates on a user's behalf (MCP "report incident", the
       # chat agent) must start their clocks too. The handler returns early on issues that
       # already have a clock, so the app's own updates cannot loop.
@@ -355,6 +356,8 @@ permissions:
     - read:space:confluence
     - write:page:confluence
     - report:personal-data
+    - read:app-data:jira
+    - write:app-data:jira
 app:
   rovo:
     tag: brclock

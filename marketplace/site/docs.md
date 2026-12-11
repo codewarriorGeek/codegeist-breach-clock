@@ -10,7 +10,7 @@ When a Jira incident touches personal data, Breach Clock works out which privacy
 
 - **Jira** is required. **Confluence** is optional (it adds notice drafts). If you use both, install in Jira first, then in Confluence.
 - **Rovo** is optional (it adds the Breach Clock agent and the MCP tools).
-- The app runs on Atlassian: it calls no outside services and stores everything inside your site.
+- The app runs on Atlassian: it calls no outside services and stores its data only in your Atlassian site.
 
 ## Set up (site admin, 5 minutes)
 

@@ -348,11 +348,13 @@ export function remindersDue(view, incident) {
     if (stage < 0) continue;
     const key = `${c.packId}:${c.audience}:${c.state}`;
     if (already.has(key)) continue;
+    const keys = [];
     for (let i = 0; i <= stage; i += 1) {
       const k = `${c.packId}:${c.audience}:${REMINDER_ORDER[i]}`;
-      if (!already.has(k)) sent.push(k);
+      if (!already.has(k)) keys.push(k);
     }
-    posts.push({ text: reminderText(c) });
+    sent.push(...keys);
+    posts.push({ text: reminderText(c), keys });
   }
   return { posts, sent };
 }

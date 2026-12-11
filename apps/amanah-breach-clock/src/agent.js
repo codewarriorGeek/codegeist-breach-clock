@@ -35,6 +35,19 @@ export function getBreachClock(payload) {
   });
 }
 
+/** Rows with their clock views; a record the engine cannot read is skipped, not fatal for the list. */
+function withViews(settings, rows) {
+  const out = [];
+  for (const r of rows) {
+    try {
+      out.push({ ...r, view: assessIncident(settings, r.incident) });
+    } catch (e) {
+      console.warn(`Breach Clock: skipped an unreadable record in the list (${e.message})`);
+    }
+  }
+  return out;
+}
+
 /** GET: every open breach clock on issues the user can see, soonest deadline first. */
 export function listBreachClocks() {
   return safe(async () => {
@@ -52,7 +65,7 @@ export function listBreachClocks() {
       // No records in this installation (the MCP gateway runs tools in the Confluence one):
       // use the copies on the issues, found with JQL as the user (see store.js).
       const rows = await incidentsFromCopies();
-      return boardText(rows.map((r) => ({ ...r, view: assessIncident(settings, r.incident) })));
+      return boardText(withViews(settings, rows));
     }
     // One JQL search as the user: only issues they can see come back, and resolved ones drop out.
     const ids = stored.map((s) => s.id).join(",");
@@ -65,10 +78,9 @@ export function listBreachClocks() {
     const visible = new Map((await res.json()).issues.map((i) => [i.id, i]));
     const rows = stored.filter((s) => visible.has(s.id)).map((s) => {
       const i = visible.get(s.id);
-      return { issue: { key: i.key, summary: i.fields.summary }, incident: s.incident,
-        view: assessIncident(settings, s.incident) };
+      return { issue: { key: i.key, summary: i.fields.summary }, incident: s.incident };
     });
-    return boardText(rows);
+    return boardText(withViews(settings, rows));
   });
 }
 
@@ -76,7 +88,7 @@ export function listBreachClocks() {
 export function draftBreachNotice(payload) {
   return safe(async () => {
     const r = await createNoticeDraft({ issueKeyOrId: issueKeyFrom(payload), law: payload.law,
-      audience: payload.audience === "individuals" ? "individuals" : "regulator" });
+      audience: payload.audience === "individuals" ? "individuals" : "regulator", requireConfirmed: true });
     return `Created a Confluence DRAFT "${r.title}" with ${r.toComplete} items marked [To complete]. It is not published and nothing was sent to any regulator or person. Link: ${r.url}`;
   });
 }

@@ -33,6 +33,7 @@ const TO_COMPLETE = "[To complete]";
 
 export function escapeXml(text) {
   return String(text ?? "")
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, "") // not allowed in XML: would make Confluence reject the page
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }

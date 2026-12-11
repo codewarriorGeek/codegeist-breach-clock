@@ -4,7 +4,7 @@
  * Forge KVS is the source of truth. Each Forge installation has its own KVS, and an app installed
  * in both Jira and Confluence on one site has two installations. Atlassian's external MCP gateway
  * runs the MCP tools in the Confluence installation (tested on 8 Dec 2026), whose KVS is empty.
- * So every write also keeps a read-only copy in Jira, which both installations can read:
+ * So every write also keeps a copy in Jira (for reading only by the app), which both installations can read:
  *
  *   settings          -> Jira app property "breach-clock-settings" (only this app can read it)
  *   incident records  -> issue property "breach-clock" on the incident's own issue (only people
@@ -12,7 +12,9 @@
  *                        jira:entityProperty module "breach-clock-index")
  *
  * Copies are best effort: a failed copy is logged and never fails the write itself. Reads use
- * the copy only when the local KVS has nothing (getSettingsAnywhere, getIncidentAnywhere).
+ * the copy only when the local KVS has nothing (getSettingsAnywhere, getIncidentAnywhere). The
+ * issue copy has no account IDs, and because issue editors can write issue properties, a copy is
+ * validated on read (fromCopy) and never written back to KVS.
  */
 import api, { route } from "@forge/api";
 import { kvs } from "@forge/kvs";
@@ -88,9 +90,18 @@ export async function getSettingsAnywhere() {
  * without the audit trail and reminder bookkeeping, with long answers shortened, and an
  * "active" flag for JQL. Stays under Jira's property size limit.
  */
+const ACCOUNT_ID_KEYS = new Set(["by", "startedBy", "confirmedBy", "assignee"]);
+
+/** A copy of a value without account IDs, at any depth (the issue copy is visible to issue viewers). */
+function withoutAccountIds(v) {
+  if (Array.isArray(v)) return v.map(withoutAccountIds);
+  if (!v || typeof v !== "object") return v;
+  return Object.fromEntries(Object.entries(v).filter(([k]) => !ACCOUNT_ID_KEYS.has(k)).map(([k, x]) => [k, withoutAccountIds(x)]));
+}
+
 export function incidentCopy(record) {
   const { audit, reminded, ...rest } = record;
-  const copy = { ...rest, active: "yes" };
+  const copy = { ...withoutAccountIds(rest), active: "yes" };
   if (copy.answers) {
     copy.answers = Object.fromEntries(Object.entries(copy.answers).map(([k, a]) =>
       [k, { ...a, value: String(a?.value ?? "").slice(0, ANSWER_MAX) }]));
@@ -100,11 +111,35 @@ export function incidentCopy(record) {
   return copy;
 }
 
-/** The record without the copy-only fields. */
-function fromCopy(copy) {
-  if (!copy) return null;
-  const { active, ...record } = copy;
-  return record;
+const ATLASSIAN_URL = /^https:\/\/[a-z0-9-]+\.atlassian\.net\//i;
+const isTime = (v) => typeof v === "string" && v.length <= 40 && !Number.isNaN(Date.parse(v));
+const short = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+
+/**
+ * The record from an issue property copy, checked field by field. Anyone who can edit an issue
+ * can write its properties, so the copy is treated as untrusted: a malformed copy is ignored,
+ * unknown fields are dropped and links must point to an Atlassian site. Copies are only read
+ * for display; they are never written back to Forge storage.
+ */
+export function fromCopy(copy) {
+  if (!copy || typeof copy !== "object" || Array.isArray(copy)) return null;
+  if (typeof copy.personalData !== "boolean" || !isTime(copy.awareAt)) return null;
+  if (!Array.isArray(copy.systemIds) || copy.systemIds.length > 200
+    || !copy.systemIds.every((x) => typeof x === "string" && x.length <= 100)) return null;
+  const r = { personalData: copy.personalData, awareAt: copy.awareAt, systemIds: copy.systemIds,
+    auto: Boolean(copy.auto), confirmed: Boolean(copy.confirmed), fromCopy: true };
+  for (const k of ["startedAt", "confirmedAt", "autoStartedAt"]) if (isTime(copy[k])) r[k] = copy[k];
+  const entries = (o) => (o && typeof o === "object" && !Array.isArray(o) ? Object.entries(o).slice(0, 100) : []);
+  const done = entries(copy.done).filter(([k, d]) => /^[a-z0-9-]+:(regulator|individuals)$/.test(k) && isTime(d?.at));
+  if (done.length) r.done = Object.fromEntries(done.map(([k, d]) => [k, { at: d.at }]));
+  const drafts = entries(copy.drafts).filter(([k, d]) => /^[a-z0-9-]+:(regulator|individuals)$/.test(k)
+    && typeof d?.url === "string" && ATLASSIAN_URL.test(d.url));
+  if (drafts.length) r.drafts = Object.fromEntries(drafts.map(([k, d]) => [k, { title: short(d.title, 300), url: d.url.slice(0, 500),
+    at: isTime(d.at) ? d.at : null, fingerprint: short(d.fingerprint, 40) }]));
+  const answers = entries(copy.answers).filter(([k, a]) => /^[a-z0-9_]+$/.test(k) && typeof a?.value === "string");
+  if (answers.length) r.answers = Object.fromEntries(answers.map(([k, a]) => [k, { value: a.value.slice(0, ANSWER_MAX),
+    at: isTime(a.at) ? a.at : null, sourceKey: short(a.sourceKey, 40) }]));
+  return r;
 }
 
 export async function getIncident(issueId) {

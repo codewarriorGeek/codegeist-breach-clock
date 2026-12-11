@@ -15,7 +15,7 @@
 import { withAudit } from "./readiness.js";
 
 /** Fields that hold an account ID, and the sibling field holding when it was stored. */
-const ID_FIELDS = { by: "at", startedBy: "startedAt", confirmedBy: "confirmedAt", factOwner: null };
+const ID_FIELDS = { by: "at", startedBy: "startedAt", confirmedBy: "confirmedAt", assignee: "at", factOwner: null };
 const ACCOUNT_ID = /^[A-Za-z0-9:_-]{1,128}$/;
 export const CHECK_EVERY_MS = 7 * 24 * 60 * 60 * 1000; // Atlassian's default cycle period
 export const RETRY_AFTER_MS = 24 * 60 * 60 * 1000;     // after a failed report
@@ -75,6 +75,7 @@ export function scrubAccounts(value, closed) {
  * Run the check. `io` keeps this testable:
  *   listIncidents() -> [{ issueId, incident }]       every stored incident record
  *   saveIncident(issueId, incident)                  KVS and the Jira copy
+ *   getIncident(issueId) -> incident | null          optional: a fresh read just before erasing
  *   getSettings() -> settings | null                 this installation's stored settings
  *   saveSettings(settings)
  *   report([{ accountId, updatedAt }]) -> [{ accountId, status }]
@@ -99,7 +100,11 @@ export async function reportAndEraseClosedAccounts(io) {
   result.closed = closed.size;
   if (!closed.size) return result;
 
-  for (const { issueId, incident } of incidents) {
+  for (const { issueId, incident: listed } of incidents) {
+    if (!scrubAccounts(listed, closed).removed) continue;
+    // Re-read: the record may have changed while Atlassian answered; never save the old snapshot.
+    const incident = io.getIncident ? await io.getIncident(issueId) : listed;
+    if (!incident) continue;
     const { value, removed } = scrubAccounts(incident, closed);
     if (!removed) continue;
     const plural = removed === 1 ? "" : "s";

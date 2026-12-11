@@ -51,6 +51,26 @@ export async function issueAsUser(issueKeyOrId) {
   };
 }
 
+/** Throws unless the current user may edit the issue (checked as the user). */
+export async function requireEditAsUser(issueKey) {
+  const r = await api.asUser().requestJira(
+    route`/rest/api/3/mypermissions?issueKey=${issueKey}&permissions=EDIT_ISSUES`,
+    { headers: { Accept: "application/json" } });
+  if (!r.ok || !(await r.json()).permissions?.EDIT_ISSUES?.havePermission) {
+    throw new Error("You need permission to edit this issue to change its Breach Clock");
+  }
+}
+
+/**
+ * The incident record in this installation's Forge storage, for a change. A copy read from an
+ * issue property is never used as the base of a write (see store.js fromCopy).
+ */
+async function storedForWrite(issue) {
+  const stored = await getIncident(issue.id);
+  if (!stored) throw new Error(`No Breach Clock record for ${issue.key} here. Open the issue in Jira and use the Breach Clock panel.`);
+  return stored;
+}
+
 /** Breach clock for an issue the user can see: { issue, settings, incident, view }. */
 export async function clockForIssue(issueKeyOrId) {
   const issue = await issueAsUser(issueKeyOrId);
@@ -170,9 +190,15 @@ export async function responseIO(issueKeyOrId, invoker) {
  * publishes it), record it on the incident and post a short comment on the issue.
  * Returns { title, url, toComplete, packId, audience }.
  */
-export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulator", by = null }) {
-  const { issue, settings, incident, view } = await clockForIssue(issueKeyOrId);
-  if (!incident) throw new Error(`No breach clock is running on ${issue.key}`);
+export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulator", by = null, requireConfirmed = false }) {
+  const { issue, settings, incident: seen } = await clockForIssue(issueKeyOrId);
+  if (!seen) throw new Error(`No breach clock is running on ${issue.key}`);
+  await requireEditAsUser(issue.key);
+  const incident = await storedForWrite(issue);
+  if (requireConfirmed && !incident.confirmed) {
+    throw new Error("A person must confirm the facts first (in the Breach Clock panel, or by replying to the agent's question)");
+  }
+  const view = assessIncident(settings, incident);
   if (!settings.noticeSpaceKey) {
     throw new Error("Set the Confluence space for notice drafts in the Breach Clock settings first");
   }
@@ -225,8 +251,10 @@ function factTaskDescription(item) {
  * Returns { created: [{ key, label }], assignee }.
  */
 export async function createFactTasks({ issueKeyOrId, by }) {
-  const { issue, settings, incident, view } = await clockForIssue(issueKeyOrId);
-  if (!incident) throw new Error(`No breach clock is running on ${issue.key}`);
+  const { issue, settings, incident: seen } = await clockForIssue(issueKeyOrId);
+  if (!seen) throw new Error(`No breach clock is running on ${issue.key}`);
+  const incident = await storedForWrite(issue);
+  const view = assessIncident(settings, incident);
   const r = readiness({ view, incident, settings });
   const todo = r.missing.filter((i) => !(incident.factTasks || {})[i.key]);
   if (todo.length === 0) return { created: [], assignee: null };
@@ -282,7 +310,10 @@ export async function captureFactAnswer(issueId) {
   if (!res.ok) return true;
   const body = await res.json();
   if (body.fields?.status?.statusCategory?.key !== "done") return true;
-  const comments = (body.fields?.comment?.comments || []).filter((c) => c.author?.accountType !== "app");
+  // Restricted comments (role or group visibility, service desk internal notes) are never copied:
+  // the answer becomes visible to everyone who can see the incident.
+  const comments = (body.fields?.comment?.comments || [])
+    .filter((c) => c.author?.accountType !== "app" && !c.visibility && c.jsdPublic !== false);
   const last = comments[comments.length - 1];
   const value = last ? commentText(last.body).slice(0, 2000) : "";
   const incident = await getIncident(link.incidentId);

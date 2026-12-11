@@ -149,6 +149,7 @@ resolver.define("markNotified", async ({ payload, context }) => {
   const done = { ...(incident.done || {}) };
   const settings = await loadSettings();
   const clock = assessIncident(settings, incident).clocks.find((c) => c.packId === payload.packId && c.audience === payload.audience);
+  if (payload.undo ? !done[clockKey] : !clock) throw new Error("There is no such notice on this issue");
   const who = payload.audience === "regulator" ? "regulator" : "individuals";
   let next;
   if (payload.undo) {
@@ -308,6 +309,12 @@ async function issueLabelsAndCreated(event) {
 export async function onIssueEvent(event) {
   const issueId = event.issue?.id;
   if (!issueId) return;
+  if (event.eventType === "avi:jira:deleted:issue") {
+    // The issue is gone: remove its record, its Jira copy and any fact-task link.
+    await deleteIncident(issueId);
+    await kvs.delete(`facttask:${issueId}`);
+    return;
+  }
   if (await captureFactAnswer(issueId)) return;
   const settings = await loadSettings();
   if (settings.systems.length === 0 && settings.markets.length === 0) return;
@@ -335,7 +342,7 @@ async function postComment(issueId, text) {
   return res.ok;
 }
 
-/** Issue status category key ("new", "indeterminate", "done"), or null if the issue is gone. */
+/** Issue status category key ("new", "indeterminate", "done"), or null if the app cannot read the issue. */
 async function statusCategory(issueId) {
   const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}?fields=status`,
     { headers: { Accept: "application/json" } });
@@ -346,11 +353,15 @@ async function statusCategory(issueId) {
 }
 
 /**
- * Hourly scheduled trigger: post the reminders now due on every open incident. Resolved
- * issues are skipped; deleted issues have their record removed. One failing issue does not
- * stop the others.
+ * Hourly scheduled trigger: the weekly closed-account check first (so a long reminder run cannot
+ * starve it), then the reminders now due on every open incident. Resolved issues are skipped. An
+ * issue the app cannot read is skipped, never deleted: Jira also answers 404 when the app loses
+ * access; records are removed when Jira reports the issue deleted (onIssueEvent). A reminder is
+ * recorded as sent only when its comment was posted, and only that field is written, on a fresh
+ * read of the record. One failing issue does not stop the others.
  */
 export async function onSchedule() {
+  await accountCheck();
   const settings = await loadSettings();
   let cursor;
   let checked = 0;
@@ -367,10 +378,15 @@ export async function onSchedule() {
         const due = remindersDue(view, incident);
         if (due.posts.length === 0) continue;
         const category = await statusCategory(issueId);
-        if (category === null) { await deleteIncident(issueId); continue; }
-        if (category === "done") continue;
-        for (const p of due.posts) if (await postComment(issueId, p.text)) posted += 1;
-        await kvs.set(key, { ...incident, reminded: [...(incident.reminded || []), ...due.sent] });
+        if (category === null || category === "done") continue;
+        const sent = [];
+        for (const p of due.posts) {
+          if (await postComment(issueId, p.text)) { posted += 1; sent.push(...p.keys); }
+        }
+        if (sent.length) {
+          const fresh = await kvs.get(key);
+          if (fresh) await kvs.set(key, { ...fresh, reminded: [...new Set([...(fresh.reminded || []), ...sent])] });
+        }
       } catch (e) {
         console.error(`Breach Clock reminder check failed for issue ${issueId}: ${e.message}`);
       }
@@ -378,7 +394,6 @@ export async function onSchedule() {
     cursor = page.nextCursor;
   } while (cursor);
   console.log(`Breach Clock reminders: ${checked} incidents checked, ${posted} comments posted`);
-  await accountCheck();
 }
 
 /** Every stored incident record: [{ issueId, incident }]. */
@@ -408,6 +423,7 @@ async function accountCheck() {
     const r = await reportAndEraseClosedAccounts({
       listIncidents: allIncidents,
       saveIncident: putIncident,
+      getIncident,
       getSettings: getStoredSettings,
       saveSettings: saveSettingsRecord,
       report: (accounts) => privacy.reportPersonalData(accounts),

@@ -421,7 +421,7 @@
    "image2": null,
    "focus": [],
    "focus2": [],
-   "duration": 580,
+   "duration": 592,
    "lines": [
     {
      "text": "Is it right? 12 of 12 deadline rules checked against the official law texts.",
@@ -430,15 +430,15 @@
      "dur": 168
     },
     {
-     "text": "13 of 14 real regulator verdicts reproduced, and 5,400 tests pass (5,316 engine, 84 app).",
+     "text": "13 of 14 real regulator verdicts reproduced, and 5,405 tests pass (5,316 engine, 89 app).",
      "src": "audio/16_1.wav",
      "from": 193,
-     "dur": 187
+     "dur": 199
     },
     {
      "text": "Every legal outcome comes from a deterministic engine. The AI agent only calls it.",
      "src": "audio/16_2.wav",
-     "from": 391,
+     "from": 403,
      "dur": 168
     }
    ]

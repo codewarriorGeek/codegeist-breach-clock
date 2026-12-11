@@ -109,6 +109,12 @@ export async function confirmResponse(io, reply, { now = new Date() } = {}) {
   if (!(await io.canEdit())) {
     return { text: "You need permission to edit this issue to confirm its Breach Clock.", state: "done" };
   }
+  // Only a reply to a question this agent asked on this issue (start-breach-response stores the
+  // proposal), from a known person, is applied. Text planted elsewhere cannot confirm facts.
+  if (!io.invoker) return { text: "I can only take a confirmation from a signed-in person.", state: "done" };
+  if (!("proposedSystemIds" in stored)) {
+    return { text: `I have not asked about ${issue.key} yet. Start with the first step (start-breach-response), then reply to its question.`, state: "done" };
+  }
   const answer = parseReply(reply, { systems: settings.systems, timeZone: settings.timeZone, now });
   if (answer.kind === "cancel") {
     return { text: "Stopped. The clock keeps running with the facts it has. Confirm them later in the Breach Clock panel on the issue, or ask me again.", state: "done" };

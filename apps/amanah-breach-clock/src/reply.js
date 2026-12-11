@@ -56,10 +56,11 @@ export function parseReply(text, { systems, timeZone, now = new Date() }) {
   const raw = String(text || "").trim();
   if (!raw) return { kind: "invalid", reason: "The reply was empty." };
   if (raw.length > 500) return { kind: "invalid", reason: "The reply is too long. Answer in one short line." };
-  let rest = raw.toLowerCase();
-  if (/^\s*(cancel|stop|abort)\b/.test(rest)) return { kind: "cancel" };
-
-  if (/\bno personal data\b/.test(rest)) {
+  // The whole reply must be made of the accepted forms: any other word (for example "not",
+  // "can't", "but", "around") makes it unreadable, so a refusal is never taken as a confirmation.
+  let rest = raw.toLowerCase().replace(/[.!]+$/, "").trim();
+  if (/^(cancel|stop|abort)\b/.test(rest)) return { kind: "cancel" };
+  if (/^no personal data$/.test(rest)) {
     return { kind: "answer", personalData: false, systemIds: null, awareAt: null };
   }
 
@@ -74,11 +75,14 @@ export function parseReply(text, { systems, timeZone, now = new Date() }) {
       return { kind: "invalid", reason: e.message };
     }
     if (Number.isNaN(when.getTime())) return { kind: "invalid", reason: `"${m[1]} ${m[2]}" is not a valid date and time.` };
+    if (Number(m[1].slice(0, 4)) < 2000 || when.getTime() < now.getTime() - 5 * 365 * 86_400_000) {
+      return { kind: "invalid", reason: "That time is more than five years ago. Check the date." };
+    }
     if (when.getTime() > now.getTime() + 5 * 60_000) {
       return { kind: "invalid", reason: "The time you became aware cannot be in the future." };
     }
     awareAt = when.toISOString();
-    rest = rest.replace(AWARE, " ");
+    rest = rest.replace(new RegExp(AWARE.source, "i"), " ");
   }
 
   let systemIds = null;
@@ -102,7 +106,12 @@ export function parseReply(text, { systems, timeZone, now = new Date() }) {
     }
   }
 
-  const confirmed = /\b(confirm(ed)?|yes|ok(ay)?|correct|agreed?|looks good)\b/.test(rest);
+  const CONFIRM = /\b(confirm(ed)?|yes|ok(ay)?|correct|agreed?|looks good)\b/g;
+  const confirmed = CONFIRM.test(rest);
+  const leftover = rest.replace(CONFIRM, " ").replace(/\b(systems?|and|please)\b/g, " ").replace(/[\s,;:.!]+/g, "");
+  if (leftover) {
+    return { kind: "invalid", reason: "I could not read that reply: use only the forms below, with no other words." };
+  }
   if (!confirmed && systemIds === null && awareAt === null) {
     return { kind: "invalid", reason: "I could not read that reply." };
   }

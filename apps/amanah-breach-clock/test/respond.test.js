@@ -118,4 +118,30 @@ describe("agent incident response", () => {
     expect(state.drafts).toHaveLength(0);
     expect(state.comments).toHaveLength(1);
   });
+
+  it("never reads a refusal or an unclear reply as a confirmation", async () => {
+    for (const reply of ["I can't confirm yet", "do not confirm", "not ok", "no, that is not correct", "ok but no",
+      "it happened around 3", "I am not sure there is no personal data", "aware 0001-01-01 00:00"]) {
+      const { io, state } = fakeIO();
+      await startResponse(io, { now: NOW });
+      const r = await confirmResponse(io, reply, { now: NOW });
+      expect(r.state, reply).toBe("input-required");
+      expect(state.incident.confirmed, reply).toBe(false);
+      expect(state.incident.personalData, reply).toBe(true);
+    }
+  });
+
+  it("only applies a reply to a question it asked, from a known person", async () => {
+    const auto = { personalData: true, systemIds: [], awareAt: "2026-12-06T10:00:00.000Z", auto: true, confirmed: false };
+    const { io, state } = fakeIO({ incident: auto });
+    const r = await confirmResponse(io, "no personal data", { now: NOW });
+    expect(r.text).toMatch(/have not asked/);
+    expect(state.incident.personalData).toBe(true);
+    const other = fakeIO();
+    await startResponse(other.io, { now: NOW });
+    other.io.invoker = null;
+    const r2 = await confirmResponse(other.io, "confirm", { now: NOW });
+    expect(r2.text).toMatch(/signed-in person/);
+    expect(other.state.incident.confirmed).toBe(false);
+  });
 });

@@ -55,7 +55,7 @@ The app never sends anything to a regulator or to individuals. It is an engineer
 - **Pre-registered controls.** 12 expected results were written from the law texts and committed before the test runner existed. 12 of 12 pass on the first run, no expectation edited.
 - **Storage that works across installations.** Atlassian's MCP gateway runs the tools in the app's Confluence installation, which has its own empty storage. Every save therefore keeps a read-only copy in Jira (an app property for the settings, an indexed issue property for each incident), so the tools answer the same everywhere. Verified 7 of 7 tools live through mcp.atlassian.com.
 - **Personal data handled properly.** The history keeps Atlassian account IDs only. Once a week the app reports them with Forge's personal data reporting API and erases any account Atlassian reports as closed.
-- **84 app tests** cover clocks, reminders, drafts, the agent's incident response, MCP tools, readiness, the drill score, storage copies and closed-account erasure.
+- **89 app tests** cover clocks, reminders, drafts, the agent's incident response (including refusing unclear replies), MCP tools, readiness, the drill score, storage copies (including forged copies) and closed-account erasure.
 
 ## How it meets the technology requirement
 

@@ -38,7 +38,7 @@ Add the privacy-incident label to a Jira issue and Breach Clock:
 
 A Rovo agent can run the incident response from a workflow step, and MCP tools let coding agents check a data transfer before it is built.
 
-Runs on Atlassian: no data leaves your site. A deterministic engine makes every legal decision. Engineering aid, not legal advice.
+Runs on Atlassian: no outside services, and data stays in your Atlassian site. A deterministic engine makes every legal decision. Engineering aid, not legal advice.
 <!-- /field -->
 
 ## Highlights (three required)

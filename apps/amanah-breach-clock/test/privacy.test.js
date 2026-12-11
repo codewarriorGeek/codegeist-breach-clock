@@ -95,4 +95,22 @@ describe("closed Atlassian accounts (personal data reporting)", () => {
     });
     expect(r.closed).toBe(0);
   });
+
+  it("erases fact-task assignees too, and scrubs a fresh read of the record", async () => {
+    const saved = {};
+    const fresh = { ...record(), factTasks: { what_happened: { issueKey: "DP-14", assignee: B, at: "2026-12-09T09:00:00.000Z" } },
+      done: { "gdpr:regulator": { by: A, at: "2026-12-10T09:00:00.000Z" } } };
+    const r = await reportAndEraseClosedAccounts({
+      listIncidents: async () => [{ issueId: "1", incident: record() }],
+      getIncident: async () => fresh,
+      saveIncident: async (id, inc) => { saved[id] = inc; },
+      getSettings: async () => null, saveSettings: async () => {},
+      report: async () => [{ accountId: B, status: "closed" }],
+      now: NOW,
+    });
+    expect(r.incidentsChanged).toBe(1);
+    expect(JSON.stringify(saved["1"])).not.toContain(B);
+    expect(saved["1"].factTasks.what_happened.assignee).toBeNull();
+    expect(saved["1"].done["gdpr:regulator"].by).toBe(A); // the newer change is kept
+  });
 });
