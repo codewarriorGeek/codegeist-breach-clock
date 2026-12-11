@@ -12,9 +12,9 @@ const { fontFamily: mono } = loadMono("normal", { weights: ["400", "500"], subse
 // Brand: ink, paper, amber (same as the logo, banner and public site)
 const C = { bg: "#0E2227", ink: "#12343B", paper: "#F4EFE6", dim: "#9FB3B1", amber: "#E8A23A", red: "#E5675C", green: "#6CC08B" };
 
-type Line = { text: string; src: string; from: number; dur: number };
 type Rect = [number, number, number, number];
-type Scene = { n: number; kind: string; image: string | null; image2: string | null; focus: Rect[]; focus2: Rect[]; duration: number; lines: Line[] };
+type Line = { text: string; src: string; from: number; dur: number; image?: string | null; focus?: Rect | null };
+type Scene = { n: number; kind: string; image: string | null; duration: number; lines: Line[] };
 const scenes = data.scenes as unknown as Scene[];
 
 const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
@@ -127,12 +127,12 @@ const Brand: React.FC<{ s: Scene; close?: boolean }> = ({ s, close }) => {
 const PROOF: [string, string][] = [
   ["12 of 12", "deadline rules checked against the official law texts"],
   ["13 of 14", "real regulator verdicts reproduced"],
-  ["5,316 + 89", "engine tests and app tests pass"],
+  ["5,405", "automated tests pass (5,316 engine, 89 app)"],
 ];
 
 const Proof: React.FC<{ s: Scene }> = ({ s }) => {
   const f = useCurrentFrame();
-  const at = [s.lines[0].from, s.lines[1].from, s.lines[1].from + 70];
+  const at = [s.lines[0].from, s.lines[1].from, s.lines[1].from + 80];
   return (
     <AbsoluteFill>
       <Blurred img={s.image || "panel-clocks"} dur={s.duration} />
@@ -147,7 +147,7 @@ const Proof: React.FC<{ s: Scene }> = ({ s }) => {
             </div>
           );
         })}
-        <div style={{ fontFamily, fontSize: 46, color: C.amber, marginTop: 20, opacity: fade(f, s.lines[2].from, 12) }}>
+        <div style={{ fontFamily, fontSize: 46, color: C.amber, marginTop: 20, opacity: fade(f, s.lines[1].from + 120, 12) }}>
           Every legal outcome: a deterministic engine. The AI agent only calls it.
         </div>
       </AbsoluteFill>
@@ -155,19 +155,35 @@ const Proof: React.FC<{ s: Scene }> = ({ s }) => {
   );
 };
 
+/** Consecutive lines with the same image form one segment; the camera moves at each line start. */
+function segments(s: Scene) {
+  const segs: { img: string; from: number; to: number; keys: { at: number; r: Rect }[] }[] = [];
+  s.lines.forEach((l, i) => {
+    const img = l.image || segs[segs.length - 1]?.img || s.image || "panel-clocks";
+    const at = i === 0 ? 0 : l.from - 8;
+    const last = segs[segs.length - 1];
+    if (!last || last.img !== img) {
+      if (last) last.to = at + 10;
+      segs.push({ img, from: at, to: s.duration + 20, keys: [] });
+    }
+    if (l.focus) segs[segs.length - 1].keys.push({ at: i === 0 ? 12 : l.from + 2, r: l.focus as Rect });
+  });
+  return segs;
+}
+
+const DemoTag: React.FC = () => (
+  <div style={{ position: "absolute", right: 216, top: 1400, fontFamily, fontSize: 24, color: C.dim }}>Demo site · fictional incidents</div>
+);
+
 const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
-  const at = (i: number) => (s.lines[i]?.from ?? s.duration) + 4;
-  const switchAt = s.image2 ? s.lines[1].from - 8 : s.duration;
-  const keys1 = s.focus.map((r, i) => ({ at: i === 0 ? Math.max(18, at(0)) : at(i), r }));
-  const keys2 = s.focus2.map((r) => ({ at: switchAt + 16, r }));
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       {s.kind === "hook" ? <Hook s={s} /> : null}
       {s.kind === "title" ? <Brand s={s} /> : null}
       {s.kind === "close" ? <Brand s={s} close /> : null}
       {s.kind === "proof" ? <Proof s={s} /> : null}
-      {s.kind === "shot" && s.image ? <Shot img={s.image} from={0} to={s.image2 ? switchAt + 10 : s.duration + 20} keys={keys1} /> : null}
-      {s.kind === "shot" && s.image2 ? <Shot img={s.image2} from={switchAt} to={s.duration + 20} keys={keys2} /> : null}
+      {s.kind === "shot" ? segments(s).map((g, i) => <Shot key={i} img={g.img} from={g.from} to={g.to} keys={g.keys} />) : null}
+      {s.kind === "shot" ? <DemoTag /> : null}
       {s.lines.map((l, i) => (
         <Sequence key={i} from={l.from} durationInFrames={l.dur + 2}>
           <Audio src={staticFile(l.src)} />
