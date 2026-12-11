@@ -27,3 +27,5 @@ apps/.mp-build/
 marketplace/assets/__pycache__/
 gallery/raw/
 __pycache__/
+strategy.md
+marketplace/judges-install-link.txt

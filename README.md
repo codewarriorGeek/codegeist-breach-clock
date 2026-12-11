@@ -9,7 +9,7 @@ When a Jira incident touches personal data, Breach Clock works out **which laws 
 | | |
 |---|---|
 | Demo video (under 5 minutes) | *link added when the video is published, by 19 Dec 2026* |
-| Install link for judges | [Install Amanah Breach Clock](INSTALL-LINK-SENT-TO-JUDGES-PRIVATELY) (Jira and Confluence; valid through judging) |
+| Install link for judges | In the private testing instructions on Devpost (Jira and Confluence; valid through judging) |
 | Open skill for any coding agent | https://github.com/codewarriorGeek/breach-clock-skill |
 | Evidence for every number below | [CLAIMS.md](CLAIMS.md) |
 
@@ -45,7 +45,7 @@ From the demo site on 10 Dec 2026 (fictional incidents created by judge mode). F
 
 You need a Jira Cloud site where you are a site admin. Confluence and Rovo are optional (they add the notice drafts and the agent).
 
-1. **Install** from the install link above. If you also want Confluence drafts, install it in Jira first, then in Confluence.
+1. **Install** from the install link in the Devpost testing instructions. If you also want Confluence drafts, install it in Jira first, then in Confluence.
 2. Go to **Jira settings > Apps > Amanah Breach Clock**. Under "Judge mode: try it in one minute", choose a project and click **Create demo incidents**.
    - Expected: five fictional incidents covering every clock state (due within 24 hours, due within 6 hours, overdue, started fail-safe and waiting for confirmation, no personal data), and the demo company loaded (a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany).
 3. Open any of the new incidents. The **Breach Clock** panel shows the laws, the reasons and every clock.
