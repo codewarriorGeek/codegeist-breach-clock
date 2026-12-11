@@ -52,7 +52,7 @@ You need a Jira Cloud site where you are a site admin. Confluence and Rovo are o
    - Click **Confirm details**, change the awareness time, and watch the deadlines move.
    - Under **Filing readiness**, see the facts still missing and click **Ask for N missing fact(s)** to create a task for each.
 4. **Draft a notice** (needs Confluence): in the settings, enter a **Confluence space key for notice drafts** and save. Then in the panel, click **Draft notice** on the EU GDPR regulator clock. Expected: an unpublished Confluence draft with the items still to complete marked.
-5. **Rovo (optional)**: open Rovo chat, pick the **Breach Clock** agent and ask "Which breach clocks are due soonest?". Or assign an incident to the agent. It asks you to confirm the facts before it drafts anything.
+5. **Rovo (optional)**: open Rovo chat, pick the **Breach Clock** agent and ask "Which breach clocks are due soonest?". Or assign an incident to the agent. It asks you to confirm the facts before it drafts anything. If the app is installed in both Jira and Confluence, Rovo lists one **Breach Clock** agent per installation; in Jira, use the one listed under "Other agents" (the picker may recommend the Confluence one).
 6. **Practice drill (optional)**: click **Start a practice drill** for one fictional incident whose clock starts now, scored out of 100.
 
 What each step should look like is in the [screenshots](#screenshots) above.
