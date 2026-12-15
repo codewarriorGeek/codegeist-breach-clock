@@ -85,10 +85,11 @@ export function listBreachClocks() {
 }
 
 /** CREATE: draft the notice as a Confluence draft page. Never sends anything. */
-export function draftBreachNotice(payload) {
+export function draftBreachNotice(payload, context) {
   return safe(async () => {
     const r = await createNoticeDraft({ issueKeyOrId: issueKeyFrom(payload), law: payload.law,
-      audience: payload.audience === "individuals" ? "individuals" : "regulator", requireConfirmed: true });
+      audience: payload.audience === "individuals" ? "individuals" : "regulator", requireConfirmed: true,
+      by: invokerFrom(payload, context) });
     return `Created a Confluence DRAFT "${r.title}" with ${r.toComplete} items marked [To complete]. It is not published and nothing was sent to any regulator or person. Link: ${r.url}`;
   });
 }

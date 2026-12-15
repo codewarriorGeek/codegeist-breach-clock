@@ -45,6 +45,7 @@ export const DEFAULT_SETTINGS = {
   factOwner: null,
   systems: [],
   regimes: [],
+  requireApproval: false,
 };
 
 /**
@@ -115,7 +116,7 @@ export function normaliseSettings(input) {
   }
   const factOwner = s.factOwner && /^[A-Za-z0-9:_-]{1,128}$/.test(String(s.factOwner)) ? String(s.factOwner) : null;
   return { markets, controllerCountry: controller, timeZone, incidentLabel, dpoContact,
-    noticeSpaceKey, factOwner, systems, regimes };
+    noticeSpaceKey, factOwner, systems, regimes, requireApproval: Boolean(s.requireApproval) };
 }
 
 function slug(text) {

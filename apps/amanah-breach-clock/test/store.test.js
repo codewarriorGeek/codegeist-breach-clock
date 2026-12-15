@@ -44,11 +44,15 @@ describe("storage copies for the MCP tools in the Confluence installation", () =
   });
 
   it("saving an incident writes KVS and the issue property; a failed copy never fails the save", async () => {
+    kv.set("settings", { ...DEMO_SETTINGS, regimes: [] });
     jira.responses.push({ status: 500 });
-    await store.putIncident("10042", { personalData: true, awareAt: "2026-12-08T10:00:00.000Z" });
+    await store.putIncident("10042", { personalData: true, awareAt: "2026-12-08T10:00:00.000Z", systemIds: ["support-transcripts"] });
     expect(kv.get("incident:10042").personalData).toBe(true);
     expect(jira.calls[0]).toMatchObject({ method: "PUT", path: "/rest/api/3/issue/10042/properties/breach-clock" });
     expect(jira.calls[0].body.active).toBe("yes");
+    // Indexed for JQL: the soonest open fixed deadline (72 h after awareness).
+    expect(jira.calls[0].body.nextDue).toBe("2026-12-11T10:00:00Z");
+    expect(jira.calls[0].body.nextNotice).toBe("EU GDPR regulator");
   });
 
   it("settings are copied to the app property and read back from it when this installation has none", async () => {

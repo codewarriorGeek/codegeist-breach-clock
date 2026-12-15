@@ -177,6 +177,12 @@ function App() {
         ))}
       </Stack>
 
+      <Stack space="space.050">
+        <Heading size="small">Four-eyes rule</Heading>
+        <Checkbox value="requireApproval" label="Require a second person to approve a notice draft before it can be marked filed"
+          isChecked={Boolean(settings.requireApproval)} onChange={() => setSettings((cur) => ({ ...cur, requireApproval: !cur.requireApproval }))} />
+      </Stack>
+
       <Inline space="space.300" shouldWrap>
         <Stack space="space.050">
           <Label labelFor="controller">Controller established in</Label>

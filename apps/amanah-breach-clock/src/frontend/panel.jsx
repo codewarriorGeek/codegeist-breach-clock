@@ -31,6 +31,27 @@ function localStamp(iso, timeZone) {
   return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
 }
 
+function ApproveButton({ clock, approvals, onUpdated }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const key = `${clock.packId}:${clock.audience}`;
+  const st = (approvals || {})[key];
+  const act = async () => {
+    setBusy(true);
+    setError(null);
+    try { onUpdated(await invoke("approveDraft", { packId: clock.packId, audience: clock.audience })); }
+    catch (e) { setError(e.message); } finally { setBusy(false); }
+  };
+  return (
+    <Stack>
+      {st?.status === "approved" && <Inline space="space.050" alignBlock="center"><Lozenge appearance="success">Approved</Lozenge><User accountId={st.approval.by} /></Inline>}
+      {st?.status === "stale" && <Lozenge appearance="moved">Approval out of date</Lozenge>}
+      {st?.status !== "approved" && <Button spacing="compact" appearance="subtle" isDisabled={busy} onClick={act}>{busy ? "Approving..." : "Approve draft (second person)"}</Button>}
+      {error && <Text>{error}</Text>}
+    </Stack>
+  );
+}
+
 function DraftButton({ clock, drafts, stale }) {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
@@ -61,11 +82,13 @@ function DraftButton({ clock, drafts, stale }) {
 
 function NotifyButton({ clock, timeZone, onUpdated }) {
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
   const act = async (undo) => {
     setBusy(true);
+    setError(null);
     try {
       onUpdated(await invoke("markNotified", { packId: clock.packId, audience: clock.audience, undo }));
-    } finally { setBusy(false); }
+    } catch (e) { setError(e.message); } finally { setBusy(false); }
   };
   if (clock.notified) {
     return (
@@ -78,7 +101,10 @@ function NotifyButton({ clock, timeZone, onUpdated }) {
     );
   }
   return (
-    <Button spacing="compact" isDisabled={busy} onClick={() => act(false)}>Mark filed</Button>
+    <Stack>
+      <Button spacing="compact" isDisabled={busy} onClick={() => act(false)}>Mark filed</Button>
+      {error && <Text>{error}</Text>}
+    </Stack>
   );
 }
 
@@ -172,7 +198,7 @@ function RegimeDuties({ view, incident, aware, timeZone, onUpdated }) {
   );
 }
 
-function ClockTable({ clocks, timeZone, onUpdated, drafts, stale }) {
+function ClockTable({ clocks, timeZone, onUpdated, drafts, stale, approvals }) {
   const rows = clocks.map((c, i) => {
     const lz = STATE_LOZENGE[c.state] || STATE_LOZENGE.running;
     return {
@@ -209,6 +235,9 @@ function ClockTable({ clocks, timeZone, onUpdated, drafts, stale }) {
               {!c.verified && <Lozenge appearance="moved">Unverified</Lozenge>}
               <NotifyButton clock={c} timeZone={timeZone} onUpdated={onUpdated} />
               <DraftButton clock={c} drafts={drafts} stale={stale} />
+              {(drafts || {})[`${c.packId}:${c.audience}`] && c.state !== "notified" && (
+                <ApproveButton clock={c} approvals={approvals} onUpdated={onUpdated} />
+              )}
             </Stack>
           ),
         },
@@ -326,11 +355,17 @@ function Readiness({ readiness, drill, onUpdated }) {
   );
 }
 
-function History({ audit, timeZone }) {
+function History({ audit, timeZone, check }) {
   if (!audit || audit.length === 0) return null;
   return (
     <Stack space="space.050">
-      <Heading size="small">History</Heading>
+      <Inline space="space.100" alignBlock="center">
+        <Heading size="small">History</Heading>
+        {check && (check.ok
+          ? <Lozenge appearance="success">{`Tamper check passed: ${check.chained} chained entr${check.chained === 1 ? "y" : "ies"}`}</Lozenge>
+          : <Lozenge appearance="removed">{`Tamper check FAILED at entry ${check.brokenAt + 1}`}</Lozenge>)}
+      </Inline>
+      {check?.head && <Text>{`Latest hash ${check.head.slice(0, 16)} (quoted in each filing comment)`}</Text>}
       {[...audit].reverse().slice(0, 10).map((e, i) => (
         <Inline key={i} space="space.100" alignBlock="center">
           <Text>{`${localStamp(e.at, timeZone)}: ${e.what}`}</Text>
@@ -341,7 +376,7 @@ function History({ audit, timeZone }) {
   );
 }
 
-function Result({ incident, view, aware, settings, readiness, stale, drill, onReset, onUpdated }) {
+function Result({ incident, view, aware, settings, readiness, stale, drill, history, approvals, onReset, onUpdated }) {
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const reset = async () => {
@@ -370,7 +405,7 @@ function Result({ incident, view, aware, settings, readiness, stale, drill, onRe
       )}
       {view.clocks.length > 0 && (
         <ClockTable clocks={view.clocks} timeZone={settings.timeZone} onUpdated={onUpdated}
-          drafts={incident.drafts} stale={stale} />
+          drafts={incident.drafts} stale={stale} approvals={approvals} />
       )}
       {view.regimes.length > 0 && (
         <RegimeDuties view={view} incident={incident} aware={aware} timeZone={settings.timeZone} onUpdated={onUpdated} />
@@ -399,7 +434,7 @@ function Result({ incident, view, aware, settings, readiness, stale, drill, onRe
         <SectionMessage key={i} appearance="warning"><Text>{a}</Text></SectionMessage>
       ))}
       <Text>{`Awareness: ${incident.awareAt.replace("T", " ").slice(0, 16)} UTC`}</Text>
-      <History audit={incident.audit} timeZone={settings.timeZone} />
+      <History audit={incident.audit} timeZone={settings.timeZone} check={history} />
       <Text>{view.disclaimer}</Text>
       <ButtonGroup>
         {(!incident.auto || incident.confirmed) && (
@@ -424,7 +459,7 @@ function App() {
   const update = (next) => setData({ ...data, ...next });
   return data.incident
     ? <Result incident={data.incident} view={data.view} aware={data.aware} readiness={data.readiness}
-      stale={data.stale} drill={data.drill} settings={data.settings} onReset={update} onUpdated={update} />
+      stale={data.stale} drill={data.drill} history={data.history} approvals={data.approvals} settings={data.settings} onReset={update} onUpdated={update} />
     : <StartForm settings={data.settings} onStarted={update} />;
 }
 

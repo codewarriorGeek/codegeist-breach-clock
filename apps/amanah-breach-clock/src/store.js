@@ -18,7 +18,7 @@
  */
 import api, { route } from "@forge/api";
 import { kvs } from "@forge/kvs";
-import { DEFAULT_SETTINGS, normaliseSettings } from "./core.js";
+import { DEFAULT_SETTINGS, assessIncident, normaliseSettings } from "./core.js";
 
 export const SETTINGS_PROPERTY = "breach-clock-settings";
 export const INCIDENT_PROPERTY = "breach-clock";
@@ -99,9 +99,15 @@ function withoutAccountIds(v) {
   return Object.fromEntries(Object.entries(v).filter(([k]) => !ACCOUNT_ID_KEYS.has(k)).map(([k, x]) => [k, withoutAccountIds(x)]));
 }
 
-export function incidentCopy(record) {
+export function incidentCopy(record, next = null) {
   const { audit, reminded, ...rest } = record;
   const copy = { ...withoutAccountIds(rest), active: "yes" };
+  // Indexed for JQL (breachClockNextDue): the soonest open fixed deadline, e.g.
+  //   breachClockNextDue <= 1d ORDER BY breachClockNextDue
+  if (next) {
+    copy.nextDue = next.due;
+    copy.nextNotice = next.what;
+  }
   if (copy.answers) {
     copy.answers = Object.fromEntries(Object.entries(copy.answers).map(([k, a]) =>
       [k, { ...a, value: String(a?.value ?? "").slice(0, ANSWER_MAX) }]));
@@ -147,6 +153,18 @@ export function fromCopy(copy) {
   return r;
 }
 
+/** The soonest open fixed deadline of a record, for the JQL index; null if none or on error. */
+export async function nextDeadline(record) {
+  try {
+    const view = assessIncident(await getSettingsAnywhere(), record);
+    const n = view.clocks.find((c) => c.deadlineUtc && c.state !== "notified");
+    return n ? { due: n.deadlineUtc, what: `${n.law} ${n.stageLabel || n.audience}`.slice(0, 120) } : null;
+  } catch (e) {
+    console.warn(`Breach Clock: next deadline not indexed: ${e.message}`);
+    return null;
+  }
+}
+
 export async function getIncident(issueId) {
   return (await kvs.get(`incident:${issueId}`)) || null;
 }
@@ -154,7 +172,7 @@ export async function getIncident(issueId) {
 /** Save an incident record and copy it to the issue property. */
 export async function putIncident(issueId, record) {
   await kvs.set(`incident:${issueId}`, record);
-  await putJson(route`/rest/api/3/issue/${issueId}/properties/${INCIDENT_PROPERTY}`, incidentCopy(record),
+  await putJson(route`/rest/api/3/issue/${issueId}/properties/${INCIDENT_PROPERTY}`, incidentCopy(record, await nextDeadline(record)),
     `the incident record of issue ${issueId}`);
   return record;
 }

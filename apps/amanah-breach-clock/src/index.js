@@ -24,6 +24,8 @@ import {
 } from "./store.js";
 import { drillScore, filingMargin, readiness, staleDrafts, withAudit } from "./readiness.js";
 import { applyRegimeFacts } from "./regime-facts.js";
+import { verifyHistory } from "./history.js";
+import { approvalState, approve, requireApprovalToFile } from "./approvals.js";
 import { CHECK_EVERY_MS, RETRY_AFTER_MS, reportAndEraseClosedAccounts } from "./privacy.js";
 
 const resolver = new Resolver();
@@ -39,6 +41,9 @@ function incidentModel(settings, incident) {
     incident, view,
     aware: utcToZoned(incident.awareAt, settings.timeZone),
     readiness: readiness({ view, incident, settings }),
+    history: verifyHistory(incident.audit || []),
+    approvals: Object.fromEntries(Object.keys(incident.drafts || {}).map((k) => [k, approvalState(incident, settings, k)])),
+    requireApproval: Boolean(settings.requireApproval),
     stale: staleDrafts(incident, settings),
     drill: incident.drill ? drillScore({ view, incident, settings }) : null,
   };
@@ -158,14 +163,17 @@ resolver.define("markNotified", async ({ payload, context }) => {
     delete done[clockKey];
     next = withAudit({ ...incident, done }, context.accountId, `Undid "filed" for the ${clock?.law || payload.packId} ${what}`);
   } else {
+    requireApprovalToFile(incident, settings, clockKey);
     const at = new Date().toISOString();
     done[clockKey] = { by: context.accountId, at };
     const margin = clock ? filingMargin(clock, at) : null;
     next = withAudit({ ...incident, done }, context.accountId,
       `Filed the ${clock?.law || payload.packId} ${what}${margin ? `, ${margin.label}` : ""}`);
     if (clock) {
+      const head = verifyHistory(next.audit).head;
       await postComment(issue.id, `Breach Clock: the ${clock.law} ${clock.article} ${what} was recorded as filed${
-        margin ? `, ${margin.label} (deadline ${clock.deadlineLocal})` : ""}. Reminders for it have stopped.`);
+        margin ? `, ${margin.label} (deadline ${clock.deadlineLocal})` : ""}. Reminders for it have stopped.${
+        head ? ` History hash: ${head.slice(0, 16)}.` : ""}`);
     }
   }
   await putIncident(issue.id, next);
@@ -283,6 +291,22 @@ resolver.define("startDrill", async ({ payload, context }) => {
     context.accountId, "Practice drill started");
   await putIncident(body?.id || created.key, record);
   return { settings, created: created.key, url: created.url };
+});
+
+/** Four-eyes: a second person approves the current draft of one notice. */
+resolver.define("approveDraft", async ({ payload, context }) => {
+  const issue = issueFrom(context);
+  await requireEditPermission(issue.key);
+  const incident = await getIncident(issue.id);
+  if (!incident) throw new Error("No breach clock on this issue");
+  const settings = await loadSettings();
+  const key = `${payload.packId}:${payload.audience}`;
+  const clock = assessIncident(settings, incident).clocks.find((c) => c.packId === payload.packId && c.audience === payload.audience);
+  if (!clock) throw new Error("There is no such notice on this issue");
+  const next = withAudit(approve(incident, settings, key, context.accountId), context.accountId,
+    `Approved the draft of the ${clock.law} ${noticeTo(clock)} (four-eyes)`);
+  await putIncident(issue.id, next);
+  return incidentModel(settings, next);
 });
 
 resolver.define("draftNotice", async ({ payload, context }) => {

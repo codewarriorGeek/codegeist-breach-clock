@@ -16,6 +16,7 @@
  */
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
 import { DELAY_KEYS, FACTS, factKey, noticeFacts, prefill } from "./notice.js";
+import { chained } from "./history.js";
 
 const AUDIT_MAX = 100;
 
@@ -124,8 +125,13 @@ export function filingMargin(clock, filedAt) {
 
 /** A short fingerprint of the facts a draft was built from; a draft is stale when it changes. */
 export function factsFingerprint(incident, settings) {
-  const text = JSON.stringify([incident.personalData, incident.awareAt, [...(incident.systemIds || [])].sort(),
-    Object.entries(incident.answers || {}).map(([k, a]) => [k, a.value]).sort(), settings.dpoContact || ""]);
+  const parts = [incident.personalData, incident.awareAt, [...(incident.systemIds || [])].sort(),
+    Object.entries(incident.answers || {}).map(([k, a]) => [k, a.value]).sort(), settings.dpoContact || ""];
+  // Reporting-duty facts (added 15 Dec) only when present, so older drafts keep their fingerprint.
+  if (incident.regimes || typeof incident.affected === "number") {
+    parts.push(Object.entries(incident.regimes || {}).sort(), incident.affected ?? null);
+  }
+  const text = JSON.stringify(parts);
   let h = 5381;
   for (let i = 0; i < text.length; i += 1) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
   return h.toString(36);
@@ -140,7 +146,8 @@ export function staleDrafts(incident, settings) {
 
 /** Append an audit entry (immutably), keeping the newest AUDIT_MAX. */
 export function withAudit(incident, by, what, at = new Date()) {
-  const audit = [...(incident.audit || []), { at: at.toISOString(), by: by || null, what }];
+  const prior = incident.audit || [];
+  const audit = [...prior, chained(prior, { at: at.toISOString(), by: by || null, what })];
   return { ...incident, audit: audit.slice(-AUDIT_MAX) };
 }
 

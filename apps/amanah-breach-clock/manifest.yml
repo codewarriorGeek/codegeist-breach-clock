@@ -308,6 +308,12 @@ modules:
         - path: active
           type: string
           searchAlias: breachClockActive
+        - path: nextDue
+          type: date
+          searchAlias: breachClockNextDue
+        - path: nextNotice
+          type: text
+          searchAlias: breachClockNextNotice
   trigger:
     - key: incident-label-trigger
       function: on-issue

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { accountsIn, reportAndEraseClosedAccounts, scrubAccounts } from "../src/privacy.js";
+import { verifyHistory } from "../src/history.js";
 
 const A = "5b10a2844c20165700ede21g"; // stays open
 const B = "712020:closed-account-b";  // closed
@@ -63,7 +64,8 @@ describe("closed Atlassian accounts (personal data reporting)", () => {
     expect(Object.keys(saved)).toEqual(["10001"]);
     expect(JSON.stringify(saved["10001"])).not.toContain(B);
     const last = saved["10001"].audit.at(-1);
-    expect(last).toEqual({ at: NOW.toISOString(), by: null,
+    expect(verifyHistory(saved["10001"].audit).ok).toBe(true);
+    expect(last).toMatchObject({ at: NOW.toISOString(), by: null,
       what: "Removed 4 references to a closed Atlassian account (personal data erasure)" });
     expect(savedSettings).toEqual({ markets: ["EU"], factOwner: null });
   });
