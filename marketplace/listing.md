@@ -15,23 +15,24 @@ Amanah Breach Clock
 ## Tagline
 
 <!-- field:tagline max:130 -->
-Every privacy breach deadline, the moment the incident starts: which laws apply, why, and when each notice is due.
+Every breach and incident reporting deadline, the moment the incident starts: which laws apply, why, and when each notice is due.
 <!-- /field -->
 
 ## Summary (search results)
 
 <!-- field:summary max:250 -->
-Breach notification clocks for Jira. Works out which privacy laws apply to an incident and why, starts every deadline with its official source, reminds the team, and drafts notices in Confluence for a person to review. Never sends anything.
+Breach and incident reporting clocks for Jira: GDPR, PDPL, DORA, NIS2, SEC 8-K, HIPAA and more. Shows which laws apply and why, quotes each rule, reminds the team and drafts notices for a person to review. Never sends anything.
 <!-- /field -->
 
 ## More details
 
 <!-- field:details max:1000 -->
-A company serving customers in several countries can owe breach notices to many regulators at once, most within 72 hours.
+A company serving several countries can owe breach notices to many regulators at once, most within 72 hours.
 
 Add the privacy-incident label to a Jira issue and Breach Clock:
-- lists the laws in scope with the reasons and articles (EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP, California)
-- starts one clock per law and audience, quoting the rule, its link and the date it was checked
+- lists the privacy laws in scope with the reasons and articles (EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP, California)
+- adds reporting duties ticked once: DORA, NIS2, SEC 8-K, HIPAA, CERT-In, NYDFS
+- starts one clock per law and audience, quoting the rule, its link and check date
 - tracks the facts each notice needs and assigns them as tasks
 - drafts unpublished Confluence notices (Saudi PDPL in Arabic and English)
 - reminds the team 24 hours and 6 hours before each deadline, and when overdue
@@ -94,17 +95,19 @@ Screenshot: DP-7 Rovo session after the Notify transition. 1840 x 900.
 ## Release
 
 <!-- field:release-summary max:80 -->
-First release: breach clocks for six privacy laws, a Rovo agent and MCP tools
+First release: clocks for 6 privacy laws and 7 reporting duties, Rovo, MCP
 <!-- /field -->
 
 <!-- field:release-notes max:1000 -->
 - Breach clocks for EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP and California, each rule checked against the official text
+- Reporting duties: EU DORA, EU NIS2, SEC 8-K, HIPAA (covered entity and business associate), CERT-In, NYDFS, with US business days and staged reports
 - Laws in scope with reasons and articles, and laws not in scope
+- Tamper-evident history, optional four-eyes approval, next deadline in JQL
 - Filing readiness: facts, fact tasks, Confluence notice drafts, Mark filed
 - Hourly reminders at 24 hours, 6 hours and overdue
 - Rovo agent for incident response, with a person confirming the facts
 - MCP tools: Data Map, transfer check, laws for a system, report an incident, read and list clocks, open a privacy review
-- Judge mode: five demo incidents in one click, and a scored practice drill
+- Judge mode: six demo incidents in one click, and a scored practice drill
 <!-- /field -->
 
 ## Other fields
@@ -115,7 +118,7 @@ First release: breach clocks for six privacy laws, a Rovo agent and MCP tools
 | Supported products | Jira (required), Confluence (optional, for notice drafts) |
 | Payment model | Free |
 | Categories | Security; Admin tools (confirm against the form's list) |
-| Keywords | privacy, GDPR, breach notification, data breach, PDPL, incident response, compliance, DPO, Rovo, MCP |
+| Keywords | privacy, GDPR, DORA, NIS2, HIPAA, breach notification, incident response, compliance, Rovo, MCP |
 | Languages | English (notice drafts for Saudi PDPL also in Arabic) |
 | Video | YouTube link of the demo video, once published |
 | Logo | 144 x 144 PNG, `marketplace/assets/logo-144.png` |

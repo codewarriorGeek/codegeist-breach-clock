@@ -94,7 +94,7 @@ function App() {
     try {
       const res = await invoke("createDemoIncidents", { projectKey: demoProject?.value });
       loaded(res.settings);
-      setMessage({ appearance: "success", text: `Created ${res.created.join(", ")}. Open any of them: the Breach Clock sidebar shows its clocks. Every clock state is covered: due in 24 hours, due in 6 hours, overdue, waiting for confirmation, and no personal data.` });
+      setMessage({ appearance: "success", text: `Created ${res.created.join(", ")}. Open any of them: the Breach Clock sidebar shows its clocks. Every clock state is covered: due in 24 hours, due in 6 hours, overdue, waiting for confirmation, no personal data, and a DORA outage with its initial notification filed and the next report running.` });
     } catch (e) {
       setMessage({ appearance: "error", text: e.message });
     } finally {

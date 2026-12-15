@@ -12,7 +12,7 @@ Amanah Breach Clock
 
 ## Elevator pitch (200 characters)
 
-When a Jira incident touches personal data, Breach Clock tells you which privacy laws apply, why, and when each notice is due, then gets the team ready to file. Runs on Atlassian.
+When a Jira incident starts, Amanah Breach Clock shows which laws apply (GDPR, Gulf PDPL, DORA, NIS2, SEC 8-K, HIPAA...), why, and when each notice is due, then gets the team ready to file.
 
 ## Category
 
@@ -33,8 +33,8 @@ I am a developer in Madinah. My customers' world is the Gulf plus Europe: Saudi 
 ## What it does
 
 1. **Starts the clock fail-safe.** Add the `privacy-incident` label, report the incident through the Rovo agent or an MCP tool, and the clocks start at once, counted from when the issue was created. A person then confirms the affected systems and the awareness time, and every deadline is recalculated.
-2. **Says which laws apply and why.** Six law packs: EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP and California. Each law in scope lists its reasons with articles: the markets you serve, where the affected system's data is stored (from your Data Map), where the controller is established. Laws not in scope are listed too.
-3. **Shows every clock with its source.** One clock per law and audience (regulator, individuals), with the deadline in your time zone, UTC and the Hijri date, the official quote of the rule, its link and the date it was checked.
+2. **Says which laws apply and why: 13 laws, two kinds.** Reporting duties that follow the organisation, ticked once in the settings: EU DORA (4-hour initial notification, 72-hour intermediate, one-month final report), EU NIS2 (24-hour early warning, 72-hour notification, final report), SEC Form 8-K Item 1.05 (four business days, skipping weekends and US federal holidays), US HIPAA (60 days; HHS and media by the number of people), India CERT-In (6 hours) and New York DFS 500.17 (72 hours). They run with or without personal data, and only a person can record that an incident is major, material or not reportable; until then the clock counts from awareness. And privacy laws that follow the data, from six law packs: EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP and California. Each law in scope lists its reasons with articles: the markets you serve, where the affected system's data is stored (from your Data Map), where the controller is established. Laws not in scope are listed too.
+3. **Shows every clock with its source.** One clock per law, stage and recipient, with the deadline in your time zone, UTC and the Hijri date, the official quote of the rule, its link and the date it was checked.
 4. **Gets the team ready to file.**
    - Filing readiness: the facts every notice needs, merged into one list, each marked confirmed, answered, asked or missing.
    - One click opens a fact task for each missing fact, assigned to the privacy lead. Each task quotes what each law asks for. When the task is done, the answer is copied into the record with a link back, every notice drafted from then on includes it, and older drafts are flagged out of date.
@@ -49,13 +49,15 @@ The app never sends anything to a regulator or to individuals. It is an engineer
 ## How we built it
 
 - **Forge app, Runs on Atlassian.** No outside services, no data egress, no paid AI. Modules: `jira:issuePanel`, `jira:issueContext`, `jira:adminPage`, `rovo:agent` (8 actions), `rovo:mcp` (7 tools), `action`, `trigger`, `scheduledTrigger` and `jira:entityProperty`, plus Confluence drafts through the REST API.
-- **A deterministic engine decides every legal outcome.** The law packs, regions and deadline rules were ported from Amanah to JavaScript and checked against the original on golden fixtures (5,316 tests). The AI agent only calls the engine's actions; its instructions forbid it to compute or round a deadline, and text inside tickets is treated as data, not instructions.
+- **A deterministic engine decides every legal outcome.** The law packs, regions and deadline rules were ported from Amanah to JavaScript and checked against the original on golden fixtures (5,345 tests). The AI agent only calls the engine's actions; its instructions forbid it to compute or round a deadline, and text inside tickets is treated as data, not instructions.
 - **Rules checked against the law.** All 12 deadline rules were compared word for word with the official texts (EUR-Lex, legislation.gov.uk, SDAIA, the UAE legislation portal, the India Gazette, leginfo): none differs in substance. Each clock shows its quote.
-- **Tested against real enforcement.** We collected 21 rulings on breach notification from 15 regulator decisions and ran the 14 timed ones through the engine: 13 of 14 verdicts match the regulator's. The miss is a case where the regulator said the breach should have been detected earlier.
+- **Tested against real enforcement.** We collected 21 rulings on breach notification from 15 regulator decisions and ran the 14 timed ones through the engine: 13 of 14 verdicts match the regulator's. For the new reporting duties we ran 37 real dated cases (27 SEC 8-K filings, 8 HIPAA actions by HHS, 10 NYDFS orders): 36 of 37 match the record, including the exact due date HHS itself stated in one case. Both misses are cases where the regulator said the breach should have been noticed earlier, which no clock can see.
 - **Pre-registered controls.** 12 expected results were written from the law texts and committed before the test runner existed. 12 of 12 pass on the first run, no expectation edited.
 - **Storage that works across installations.** Atlassian's MCP gateway runs the tools in the app's Confluence installation, which has its own empty storage. Every save therefore keeps a read-only copy in Jira (an app property for the settings, an indexed issue property for each incident), so the tools answer the same everywhere. Verified 7 of 7 tools live through mcp.atlassian.com.
 - **Personal data handled properly.** The history keeps Atlassian account IDs only. Once a week the app reports them with Forge's personal data reporting API and erases any account Atlassian reports as closed.
-- **89 app tests** cover clocks, reminders, drafts, the agent's incident response (including refusing unclear replies), MCP tools, readiness, the drill score, storage copies (including forged copies) and closed-account erasure.
+- **Reporting duties checked the same way.** 41 rules for DORA, NIS2, SEC 8-K, HIPAA, CERT-In and NYDFS were compared word for word with the official texts (EUR-Lex, sec.gov and eCFR, CERT-In, DFS): 0 mismatches. Notice drafts list what each report must contain, from the same texts. 12 more controls were registered before their runner: all 12 registered deadlines match; one control listed 3 of DORA's 4 duties (the Art. 19(3) notice to clients was found in the word-for-word check), so it is reported as 11 of 12 as registered, with the difference in CLAIMS.md.
+- **Evidence a regulator can check.** The incident history is a SHA-256 hash chain, each filing comment quotes the latest hash, and a script verifies an exported history offline. An optional four-eyes rule needs a second person to approve a draft before it is marked filed. The next deadline is indexed for JQL (`breachClockNextDue <= 1d`).
+- **126 app tests** cover clocks, reminders, drafts, the agent's incident response (including refusing unclear replies), MCP tools, readiness, the drill score, storage copies (including forged copies) and closed-account erasure.
 
 ## How it meets the technology requirement
 
@@ -72,9 +74,10 @@ A Forge app for Jira and Confluence with a Rovo agent and an MCP server, built d
 ## Accomplishments that we're proud of
 
 - Every deadline on screen carries its source: article, official quote, link and check date.
-- 13 of 14 real regulator verdicts reproduced; 12 of 12 rules checked against the law; 12 of 12 pre-registered controls.
+- 13 of 14 real regulator verdicts reproduced, plus 36 of 37 real SEC, HIPAA and NYDFS cases; 53 of 53 rules checked word for word against the law; pre-registered controls 12 of 12 (privacy) and 11 of 12 (reporting duties, all deadlines match).
 - Bilingual Arabic and English notices with Hijri dates.
-- A judge mode that fills a site with five incidents in every clock state, in one click.
+- A judge mode that fills a site with six incidents in every clock state, including a DORA payment outage mid-way through its reports, in one click.
+- 13 laws in one panel, from Riyadh and Bengaluru to Frankfurt, New York and Washington, each with its official quote.
 
 ## What we learned
 
@@ -82,7 +85,7 @@ The hard part of breach response is not writing the notice; it is knowing, in th
 
 ## What's next for Amanah Breach Clock
 
-- More law packs (NIS2, HIPAA, US state laws) and data-subject request clocks.
+- US state breach laws, UK NIS, national NIS2 variations, and data-subject request clocks.
 - A team-wide clock board.
 - Marketplace listing [link when approved; submitted by 15 Dec 2026].
 
@@ -101,7 +104,7 @@ Privacy leads, DPOs and security teams at companies serving customers in several
 You need a Jira Cloud site where you are a site admin. Confluence and Rovo are optional.
 
 1. Install from the install link (in the README). For Confluence drafts, install it in Jira first, then in Confluence.
-2. Go to **Jira settings > Apps > Amanah Breach Clock**. Under "Judge mode: try it in one minute", choose a project and click **Create demo incidents**. Expected: five fictional incidents, one in each clock state, and the demo company loaded.
+2. Go to **Jira settings > Apps > Amanah Breach Clock**. Under "Judge mode: try it in one minute", choose a project and click **Create demo incidents**. Expected: six fictional incidents, one in each clock state (one is a DORA payment outage with the initial notification filed and the intermediate report running), and the demo company loaded.
 3. Open any new incident and click the **Breach Clock** app button under the title to add the panel. Expected: the laws, the reasons, and every clock with its quote. The sidebar shows the next deadline.
 4. Under **Filing readiness**, click **Ask for N missing fact(s)**. Expected: one task per fact, assigned to the privacy lead. Add a comment to one task and move it to Done: the answer appears in the readiness list.
 5. Confluence: enter a space key under **Confluence space key for notice drafts** in the settings and save. Then click **Draft notice** on a clock. Expected: an unpublished draft with the gaps marked [To complete].
