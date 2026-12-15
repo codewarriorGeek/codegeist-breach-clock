@@ -1,0 +1,97 @@
+{
+  "about": "Pre-registered controls for the reporting duties added on 2026-12-15 (DORA, NIS2, SEC 8-K, HIPAA, CERT-In, NYDFS). Expected deadlines were worked out by hand from the rule texts before the runner existed, and committed first so the git history shows the order. Times in 'aware' and 'determined' are wall-clock times in the settings time zone. Do not edit an expectation to make a run pass: a mismatch is reported as a miss in CLAIMS.md.",
+  "controls": [
+    {
+      "id": "R01-dora-classified-2h",
+      "story": "Frankfurt e-money institution: payment outage at 09:00, classified major at 11:00",
+      "settings": { "timeZone": "Europe/Berlin", "regimes": ["eu-dora"] },
+      "incident": { "personalData": false, "aware": ["2026-12-05", "09:00"], "determined": { "eu-dora": ["2026-12-05", "11:00"] } },
+      "expect": { "regimeClocks": [
+        ["eu-dora-initial", "2026-12-05T14:00:00Z"],
+        ["eu-dora-intermediate", "2026-12-08T14:00:00Z"],
+        ["eu-dora-final", "2027-01-08T14:00:00Z"] ] }
+    },
+    {
+      "id": "R02-dora-24h-cap",
+      "story": "Classified major 23 hours after awareness: the 24-hour cap from awareness wins over 4 hours from classification",
+      "settings": { "timeZone": "Europe/Berlin", "regimes": ["eu-dora"] },
+      "incident": { "personalData": false, "aware": ["2026-12-05", "09:00"], "determined": { "eu-dora": ["2026-12-06", "08:00"] } },
+      "expect": { "first": ["eu-dora-initial", "2026-12-06T08:00:00Z"] }
+    },
+    {
+      "id": "R03-nis2-no-personal-data",
+      "story": "NIS2 essential entity, ransomware on an operational system, no personal data",
+      "settings": { "timeZone": "UTC", "regimes": ["eu-nis2"] },
+      "incident": { "personalData": false, "aware": ["2026-12-05", "03:10"] },
+      "expect": { "regimeClocks": [
+        ["eu-nis2-early-warning", "2026-12-06T03:10:00Z"],
+        ["eu-nis2-notification", "2026-12-08T03:10:00Z"],
+        ["eu-nis2-final", "2027-01-08T03:10:00Z"],
+        ["eu-nis2-recipients", null] ], "privacyClocks": 0 }
+    },
+    {
+      "id": "R04-sec-christmas",
+      "story": "US-listed company determines materiality Monday 21 Dec 2026, 16:00 New York; Christmas Day is a federal holiday",
+      "settings": { "timeZone": "America/New_York", "regimes": ["us-sec-8k"] },
+      "incident": { "personalData": true, "aware": ["2026-12-14", "09:00"], "determined": { "us-sec-8k": ["2026-12-21", "16:00"] } },
+      "expect": { "regimeClocks": [["us-sec-8k-filing", "2026-12-28T22:30:00Z"]] }
+    },
+    {
+      "id": "R05-sec-friday-evening",
+      "story": "Materiality determined Friday 11 Dec 2026 at 20:00 New York (already Saturday in UTC)",
+      "settings": { "timeZone": "America/New_York", "regimes": ["us-sec-8k"] },
+      "incident": { "personalData": false, "aware": ["2026-12-10", "09:00"], "determined": { "us-sec-8k": ["2026-12-11", "20:00"] } },
+      "expect": { "regimeClocks": [["us-sec-8k-filing", "2026-12-17T22:30:00Z"]] }
+    },
+    {
+      "id": "R06-hipaa-under-500",
+      "story": "Clinic: 300 patients' records emailed to the wrong address, discovered 20 Oct 2026 10:00 New York",
+      "settings": { "timeZone": "America/New_York", "regimes": ["us-hipaa"] },
+      "incident": { "personalData": true, "aware": ["2026-10-20", "10:00"], "affected": 300 },
+      "expect": { "regimeClocks": [
+        ["us-hipaa-individuals", "2026-12-19T14:00:00Z"],
+        ["us-hipaa-hhs-log", "2027-03-02T04:59:00Z"] ] }
+    },
+    {
+      "id": "R07-hipaa-no-phi",
+      "story": "HIPAA covered entity, website outage, no personal data: no HIPAA clock",
+      "settings": { "timeZone": "America/New_York", "regimes": ["us-hipaa"] },
+      "incident": { "personalData": false, "aware": ["2026-10-20", "10:00"] },
+      "expect": { "regimeClocks": [] }
+    },
+    {
+      "id": "R08-dora-not-major",
+      "story": "A person recorded that the incident is not a major ICT-related incident: no DORA clock",
+      "settings": { "timeZone": "Europe/Berlin", "regimes": ["eu-dora"] },
+      "incident": { "personalData": true, "aware": ["2026-12-05", "09:00"], "regimes": { "eu-dora": { "reportable": false } } },
+      "expect": { "regimeClocks": [] }
+    },
+    {
+      "id": "R09-cert-in-6h",
+      "story": "Bengaluru SaaS company notices a data leak at 10:00 IST",
+      "settings": { "timeZone": "Asia/Kolkata", "regimes": ["in-cert-in"] },
+      "incident": { "personalData": true, "aware": ["2026-12-05", "10:00"] },
+      "expect": { "regimeClocks": [["in-cert-in-report", "2026-12-05T10:30:00Z"]] }
+    },
+    {
+      "id": "R10-nydfs-fail-safe",
+      "story": "New York insurer, determination time not recorded: 72 hours counted from awareness, flagged as assumed",
+      "settings": { "timeZone": "America/New_York", "regimes": ["us-ny-dfs"] },
+      "incident": { "personalData": true, "aware": ["2026-12-05", "09:00"] },
+      "expect": { "regimeClocks": [["us-ny-dfs-notice", "2026-12-08T14:00:00Z"]], "assumed": "determination" }
+    },
+    {
+      "id": "R11-unknown-duty",
+      "story": "Settings name a reporting duty the app does not know",
+      "settings": { "timeZone": "UTC", "regimes": ["eu-gdpr-typo"] },
+      "expect": { "settingsError": "Unknown reporting duty" }
+    },
+    {
+      "id": "R12-nothing-to-do",
+      "story": "No reporting duty ticked and no personal data: nothing runs",
+      "settings": { "timeZone": "UTC", "regimes": [] },
+      "incident": { "personalData": false, "aware": ["2026-12-05", "03:10"] },
+      "expect": { "regimeClocks": [], "privacyClocks": 0 }
+    }
+  ]
+}
