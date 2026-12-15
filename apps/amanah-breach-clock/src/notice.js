@@ -141,8 +141,8 @@ export function buildNotice({ view, clock, contents, settings, incident, issue, 
   const overdue = clock.state === "overdue"
     || (clock.deadlineUtc && new Date(clock.deadlineUtc) < now);
   const audienceWord = clock.audience === "regulator" ? "regulator" : "individuals";
-  const what = clock.stageLabel ? `${clock.stageLabel} to the ${clock.recipient}` : `notice to the ${audienceWord}`;
-  const title = `${issue.key} ${clock.law} ${clock.article} ${what} (draft)`;
+  const title = clock.stageLabel ? `${issue.key} ${clock.law} ${clock.stageLabel} to ${clock.recipient} (draft)`
+    : `${issue.key} ${clock.law} ${clock.article} notice to the ${audienceWord} (draft)`;
 
   const row = (labelEn, arKey, value) => `<tr><th>${bilingual(labelEn, arKey, ar)}</th><td>${
     value ? escapeXml(value) : `<strong>${TO_COMPLETE}</strong>`}</td></tr>`;

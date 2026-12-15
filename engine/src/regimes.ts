@@ -51,6 +51,11 @@ export interface RegimeStage {
   days_after_year_end?: number;
   /** Upper bound counted from awareness ("and no later than 24 hours after ..."). */
   cap_hours_from_awareness?: number;
+  /**
+   * The cap does not apply when the determination itself came after it (DORA RTS 2025/301
+   * Art. 5(2): classified more than 24 hours after awareness, due 4 hours after classification).
+   */
+  cap_unless_determined_after_cap?: boolean;
   /** Only when this many people or more are affected (null count = assume yes). */
   min_affected?: number;
   /** Only when fewer than this many people are affected (null count = assume no). */
@@ -350,7 +355,8 @@ export function regimeClocks(regime: Regime | string, facts: RegimeFacts,
     }
     if (deadline && s.cap_hours_from_awareness) {
       const cap = new Date(aware.getTime() + s.cap_hours_from_awareness * HOUR_MS);
-      if (cap < deadline) deadline = cap;
+      const lateDetermination = s.cap_unless_determined_after_cap && determined && determined > cap;
+      if (cap < deadline && !lateDetermination) deadline = cap;
     }
     deadlines.set(key, deadline);
 

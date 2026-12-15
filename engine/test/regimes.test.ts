@@ -19,6 +19,7 @@ describe("regime data", () => {
     for (const r of regimes) {
       expect(r.stages.length).toBeGreaterThan(0);
       for (const s of r.stages) {
+        expect(s.verified).toBe(true);
         expect(s.source).toMatch(/^https:\/\//);
         expect(s.article.length).toBeGreaterThan(3);
         expect(s.rule.length).toBeGreaterThan(20);
@@ -54,6 +55,14 @@ describe("EU DORA", () => {
   it("classified 22 hours later: capped at 24 hours after awareness", () => {
     const c = pick(regimeClocks("eu-dora", { awareAt: AWARE, determinedAt: { "eu-dora": "2026-12-06T01:00:00Z" } }), "eu-dora-initial");
     expect(c.deadline_utc).toBe("2026-12-06T03:10:00Z");
+  });
+  it("classified more than 24 hours after awareness: 4 hours from classification (RTS Art. 5(2))", () => {
+    const c = pick(regimeClocks("eu-dora", { awareAt: AWARE, determinedAt: { "eu-dora": "2026-12-06T09:10:00Z" } }), "eu-dora-initial");
+    expect(c.deadline_utc).toBe("2026-12-06T13:10:00Z");
+  });
+  it("notice to clients has no fixed deadline", () => {
+    const c = pick(regimeClocks("eu-dora", { awareAt: AWARE }), "eu-dora-clients");
+    expect([c.deadline_utc, c.audience, c.article]).toEqual([null, "individuals", "DORA Art. 19(3)"]);
   });
   it("intermediate 72 hours after the initial filing, final one month after the intermediate", () => {
     const clocks = regimeClocks("eu-dora", { awareAt: AWARE,
@@ -197,7 +206,7 @@ describe("India CERT-In and NYDFS", () => {
 describe("profile", () => {
   it("clocks for every regime in the profile, Hijri date included", () => {
     const clocks = profileClocks(["eu-dora", "in-cert-in"], { awareAt: AWARE });
-    expect(clocks.map((c) => c.pack_id)).toEqual(["eu-dora-initial", "eu-dora-intermediate", "eu-dora-final", "in-cert-in-report"]);
+    expect(clocks.map((c) => c.pack_id)).toEqual(["eu-dora-initial", "eu-dora-intermediate", "eu-dora-final", "eu-dora-clients", "in-cert-in-report"]);
     expect(clocks[0]?.deadline_umm_al_qura?.iso).toMatch(/^1448-/);
   });
 });

@@ -206,7 +206,7 @@ function ClockTable({ clocks, timeZone, onUpdated, drafts, stale, approvals }) {
       key: `clock-${i}`,
       cells: [
         { key: "law", content: <Stack><Strong>{c.law}</Strong>{c.stageLabel && <Text>{c.stageLabel}</Text>}<Text>{c.article}</Text></Stack> },
-        { key: "who", content: c.recipient || (c.audience === "regulator" ? "Regulator" : "Individuals") },
+        { key: "who", content: c.recipient ? c.recipient.charAt(0).toUpperCase() + c.recipient.slice(1) : (c.audience === "regulator" ? "Regulator" : "Individuals") },
         {
           key: "due",
           content: c.deadlineUtc ? (

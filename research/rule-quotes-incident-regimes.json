@@ -1,0 +1,1160 @@
+{
+  "checked_on": "2026-12-15",
+  "rules": [
+    {
+      "regime": "eu-dora",
+      "stage": "obligation",
+      "audience": "regulator",
+      "article": "Regulation (EU) 2022/2554 Art. 19(1) first subparagraph and Art. 19(4)",
+      "quote": "Financial entities shall report major ICT-related incidents to the relevant competent authority as referred to in Article 46 in accordance with paragraph 4 of this Article. ... Financial entities shall, within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii), submit the following to the relevant competent authority: (a) an initial notification; (b) an intermediate report after the initial notification referred to in point (a), as soon as the status of the original incident has changed significantly or the handling of the major ICT-related incident has changed based on new information available, followed, as appropriate, by updated notifications every time a relevant status update is available, as well as upon a specific request of the competent authority; (c) a final report, when the root cause analysis has been completed, regardless of whether mitigation measures have already been implemented, and when the actual impact figures are available to replace estimates.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2554",
+      "source_title": "Regulation (EU) 2022/2554 of the European Parliament and of the Council of 14 December 2022 on digital operational resilience for the financial sector (DORA), EUR-Lex",
+      "counts_from": "classification",
+      "period": "see RTS 2025/301 Art. 5",
+      "condition": "Applies once a financial entity has an ICT-related incident classified as major.",
+      "notes": "DORA itself sets no hours; it delegates the time limits to the RTS (Delegated Regulation (EU) 2025/301). Art. 19(1) also routes reports of significant credit institutions to the national competent authority, which transmits them to the ECB."
+    },
+    {
+      "regime": "eu-dora",
+      "stage": "initial",
+      "audience": "regulator",
+      "article": "Delegated Regulation (EU) 2025/301 Art. 5(1)(a)",
+      "quote": "for the initial report: as early as possible, but in any case, within four hours from the classification of the ICT-related incident as a major ICT-related incident and no later than 24 hours from the moment the financial entity has become aware of the ICT-related incident;",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+      "source_title": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 (RTS on content and time limits for major ICT-related incident reports), OJ L 2025/301, 20.2.2025, EUR-Lex",
+      "counts_from": "classification",
+      "period": "4 hours (and no later than 24 hours from awareness)",
+      "condition": "Every major ICT-related incident; deadline is the earlier of classification + 4 hours and awareness + 24 hours (subject to Art. 5(2) for late classification).",
+      "notes": "The text says \"initial report\" in point (a) although DORA Art. 19(4)(a) and the Art. 5 heading say \"initial notification\". Two clocks: 4h from classification as major, capped at 24h from awareness. Weekend/bank-holiday relief in Art. 5(4) is NOT available for the initial notification for the entities listed in Art. 5(5)."
+    },
+    {
+      "regime": "eu-dora",
+      "stage": "initial-late-classification",
+      "audience": "regulator",
+      "article": "Delegated Regulation (EU) 2025/301 Art. 5(2)",
+      "quote": "Where the financial entity has not classified an ICT-related incident as major within 24 hours from the moment the financial entity has become aware of the ITC-related incident but classifies that ICT-related incident as major at a later stage, the financial entity shall submit the initial notification within four hours from the classification of the ICT-related incident as a major incident.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+      "source_title": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 (RTS on content and time limits for major ICT-related incident reports), OJ L 2025/301, 20.2.2025, EUR-Lex",
+      "counts_from": "classification",
+      "period": "4 hours",
+      "condition": "Incident classified as major more than 24 hours after awareness.",
+      "notes": "This is the exception to the 24h-from-awareness cap: once classification happens after 24h, only the 4h-from-classification clock applies. \"ITC-related\" is a typo in the official text, quoted as published."
+    },
+    {
+      "regime": "eu-dora",
+      "stage": "intermediate",
+      "audience": "regulator",
+      "article": "Delegated Regulation (EU) 2025/301 Art. 5(1)(b)",
+      "quote": "for the intermediate report: at the latest within 72 hours from the submission of the initial notification, even where the status or the handling of the incident have not changed as referred to in Article 19(4), point (b), of Regulation (EU) 2022/2554. Financial entities shall submit an updated intermediate report without undue delay, and in any case when the regular activities have been recovered;",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+      "source_title": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 (RTS on content and time limits for major ICT-related incident reports), OJ L 2025/301, 20.2.2025, EUR-Lex",
+      "counts_from": "previous-report",
+      "period": "72 hours",
+      "condition": "Always required after the initial notification, even if nothing has changed.",
+      "notes": "Counts from actual submission of the initial notification, not from its deadline. Updated intermediate reports: without undue delay, and in any case when regular activities have been recovered (no fixed hours)."
+    },
+    {
+      "regime": "eu-dora",
+      "stage": "final",
+      "audience": "regulator",
+      "article": "Delegated Regulation (EU) 2025/301 Art. 5(1)(c)",
+      "quote": "for the final report: no later than one month after either the submission of the intermediate report, or, where applicable, after the latest updated intermediate report.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+      "source_title": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 (RTS on content and time limits for major ICT-related incident reports), OJ L 2025/301, 20.2.2025, EUR-Lex",
+      "counts_from": "previous-report",
+      "period": "1 month",
+      "condition": "Always required; counts from the latest (updated) intermediate report.",
+      "notes": "DORA Art. 19(4)(c) adds the trigger: when the root cause analysis has been completed and actual impact figures are available."
+    },
+    {
+      "regime": "eu-dora",
+      "stage": "delay-notice",
+      "audience": "regulator",
+      "article": "Delegated Regulation (EU) 2025/301 Art. 5(3)",
+      "quote": "Financial entities that are unable to submit the initial notification, intermediate report, or final report within the time limits set out in paragraph 1, shall inform the competent authority thereof without undue delay, but no later than the respective time limits for the submission of the notification or report, and shall explain the reasons for the delay.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+      "source_title": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 (RTS on content and time limits for major ICT-related incident reports), OJ L 2025/301, 20.2.2025, EUR-Lex",
+      "counts_from": "previous-report",
+      "period": "by the same deadline as the report it concerns",
+      "condition": "Entity cannot meet an initial, intermediate or final deadline.",
+      "notes": "Not an extension: the delay notice itself is due by the original deadline."
+    },
+    {
+      "regime": "eu-dora",
+      "stage": "holiday-relief",
+      "audience": "regulator",
+      "article": "Delegated Regulation (EU) 2025/301 Art. 5(4), (5) and (6)",
+      "quote": "Where the time limit for the submission of an initial notification, intermediate report, or a final report falls on a weekend day or a bank holiday in the Member State of the reporting financial entity, the financial entity may submit the initial notification, intermediate or final reports by noon of the next working day. ... Paragraph 4 shall not apply for the submission of an initial notification or an intermediate report by credit institutions, central counterparties, operators of trading venues, and other financial entities identified as essential or important entities pursuant to Article 3 of Directive (EU) 2022/2555. ... Competent authorities may decide that paragraph 4 shall not apply for the submission of an initial notification or an intermediate report by financial entities, other than those referred to in paragraph 5, which are significant or have a systemic character for the financial sector at national or Union level.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+      "source_title": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 (RTS on content and time limits for major ICT-related incident reports), OJ L 2025/301, 20.2.2025, EUR-Lex",
+      "counts_from": "previous-report",
+      "period": "deadline moves to noon of the next working day",
+      "condition": "A computed deadline lands on a weekend day or a bank holiday in the reporting entity's Member State.",
+      "notes": "Relief is always available for the final report. For the initial notification and intermediate report it is excluded for credit institutions, CCPs, trading venue operators and NIS2 essential/important entities (Art. 5(5)), and can be switched off by the competent authority for significant/systemic entities after notifying them (Art. 5(6)). Bank holidays are those of the Member State of the reporting entity."
+    },
+    {
+      "regime": "eu-dora",
+      "stage": "clients",
+      "audience": "individuals",
+      "article": "Regulation (EU) 2022/2554 Art. 19(3)",
+      "quote": "Where a major ICT-related incident occurs and has an impact on the financial interests of clients, financial entities shall, without undue delay as soon as they become aware of it, inform their clients about the major ICT-related incident and about the measures that have been taken to mitigate the adverse effects of such incident.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2554",
+      "source_title": "Regulation (EU) 2022/2554 of the European Parliament and of the Council of 14 December 2022 on digital operational resilience for the financial sector (DORA), EUR-Lex",
+      "counts_from": "awareness",
+      "period": "without undue delay (no fixed hours)",
+      "condition": "Major ICT-related incident that has an impact on the financial interests of clients.",
+      "notes": ""
+    },
+    {
+      "regime": "eu-nis2",
+      "stage": "early-warning",
+      "audience": "regulator",
+      "article": "Directive (EU) 2022/2555 Art. 23(4)(a)",
+      "quote": "without undue delay and in any event within 24 hours of becoming aware of the significant incident, an early warning, which, where applicable, shall indicate whether the significant incident is suspected of being caused by unlawful or malicious acts or could have a cross-border impact;",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "source_title": "Directive (EU) 2022/2555 of the European Parliament and of the Council of 14 December 2022 (NIS 2 Directive), EUR-Lex",
+      "counts_from": "awareness",
+      "period": "24 hours",
+      "condition": "Essential or important entity with a significant incident (Art. 23(3)).",
+      "notes": "Directive: the obligation reaches entities through national transposing law (Art. 41: adopt by 17 October 2024, apply from 18 October 2024). Recipient is the CSIRT or, where applicable, the competent authority."
+    },
+    {
+      "regime": "eu-nis2",
+      "stage": "notification",
+      "audience": "regulator",
+      "article": "Directive (EU) 2022/2555 Art. 23(4)(b)",
+      "quote": "without undue delay and in any event within 72 hours of becoming aware of the significant incident, an incident notification, which, where applicable, shall update the information referred to in point (a) and indicate an initial assessment of the significant incident, including its severity and impact, as well as, where available, the indicators of compromise;",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "source_title": "Directive (EU) 2022/2555 of the European Parliament and of the Council of 14 December 2022 (NIS 2 Directive), EUR-Lex",
+      "counts_from": "awareness",
+      "period": "72 hours",
+      "condition": "Essential or important entity with a significant incident, other than trust service providers for trust-service incidents.",
+      "notes": "Counts from awareness, not from the early warning."
+    },
+    {
+      "regime": "eu-nis2",
+      "stage": "notification-trust-service-provider",
+      "audience": "regulator",
+      "article": "Directive (EU) 2022/2555 Art. 23(4), second subparagraph",
+      "quote": "By way of derogation from the first subparagraph, point (b), a trust service provider shall, with regard to significant incidents that have an impact on the provision of its trust services, notify the CSIRT or, where applicable, the competent authority, without undue delay and in any event within 24 hours of becoming aware of the significant incident.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "source_title": "Directive (EU) 2022/2555 of the European Parliament and of the Council of 14 December 2022 (NIS 2 Directive), EUR-Lex",
+      "counts_from": "awareness",
+      "period": "24 hours",
+      "condition": "Trust service provider; significant incident affecting the provision of its trust services.",
+      "notes": "Replaces the 72h incident notification (point (b)) with 24h; the early warning in point (a) is also 24h."
+    },
+    {
+      "regime": "eu-nis2",
+      "stage": "intermediate",
+      "audience": "regulator",
+      "article": "Directive (EU) 2022/2555 Art. 23(4)(c)",
+      "quote": "upon the request of a CSIRT or, where applicable, the competent authority, an intermediate report on relevant status updates;",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "source_title": "Directive (EU) 2022/2555 of the European Parliament and of the Council of 14 December 2022 (NIS 2 Directive), EUR-Lex",
+      "counts_from": "previous-report",
+      "period": "on request (no fixed period)",
+      "condition": "Only when the CSIRT or competent authority requests it.",
+      "notes": ""
+    },
+    {
+      "regime": "eu-nis2",
+      "stage": "final",
+      "audience": "regulator",
+      "article": "Directive (EU) 2022/2555 Art. 23(4)(d)",
+      "quote": "a final report not later than one month after the submission of the incident notification under point (b), including the following:",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "source_title": "Directive (EU) 2022/2555 of the European Parliament and of the Council of 14 December 2022 (NIS 2 Directive), EUR-Lex",
+      "counts_from": "previous-report",
+      "period": "1 month",
+      "condition": "Every significant incident; counts from submission of the incident notification.",
+      "notes": "Counts from actual submission of the 72h incident notification (point (b)), not from awareness."
+    },
+    {
+      "regime": "eu-nis2",
+      "stage": "progress-and-final-ongoing",
+      "audience": "regulator",
+      "article": "Directive (EU) 2022/2555 Art. 23(4)(e)",
+      "quote": "in the event of an ongoing incident at the time of the submission of the final report referred to in point (d), Member States shall ensure that entities concerned provide a progress report at that time and a final report within one month of their handling of the incident.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "source_title": "Directive (EU) 2022/2555 of the European Parliament and of the Council of 14 December 2022 (NIS 2 Directive), EUR-Lex",
+      "counts_from": "end-of-incident-handling",
+      "period": "progress report at the point (d) deadline; final report 1 month after handling of the incident",
+      "condition": "Incident is still ongoing when the point (d) final report falls due.",
+      "notes": "The text says \"within one month of their handling of the incident\"; reading this as one month after handling ends is an interpretation."
+    },
+    {
+      "regime": "eu-nis2",
+      "stage": "recipients",
+      "audience": "individuals",
+      "article": "Directive (EU) 2022/2555 Art. 23(1)",
+      "quote": "Where appropriate, entities concerned shall notify, without undue delay, the recipients of their services of significant incidents that are likely to adversely affect the provision of those services.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "source_title": "Directive (EU) 2022/2555 of the European Parliament and of the Council of 14 December 2022 (NIS 2 Directive), EUR-Lex",
+      "counts_from": "awareness",
+      "period": "without undue delay (no fixed hours)",
+      "condition": "Where appropriate, for significant incidents likely to adversely affect the provision of services.",
+      "notes": ""
+    },
+    {
+      "regime": "eu-nis2",
+      "stage": "significant-incident-definition",
+      "audience": "regulator",
+      "article": "Directive (EU) 2022/2555 Art. 23(3)",
+      "quote": "An incident shall be considered to be significant if: (a) it has caused or is capable of causing severe operational disruption of the services or financial loss for the entity concerned; (b) it has affected or is capable of affecting other natural or legal persons by causing considerable material or non-material damage.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "source_title": "Directive (EU) 2022/2555 of the European Parliament and of the Council of 14 December 2022 (NIS 2 Directive), EUR-Lex",
+      "counts_from": "awareness",
+      "period": "n/a",
+      "condition": "Threshold test that starts the Art. 23(4) clocks.",
+      "notes": "Art. 23(11) lets the Commission adopt implementing acts further specifying notification details (not checked here). Art. 4(1): where sector-specific Union acts (e.g. DORA) impose at least equivalent notification duties, the relevant NIS2 provisions do not apply to those entities."
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "filing",
+      "audience": "regulator",
+      "article": "Form 8-K General Instruction B.1 (last sentence)",
+      "quote": "A report pursuant to Item 1.05 is to be filed within four business days after the registrant determines that it has experienced a material cybersecurity incident.",
+      "source_url": "https://www.sec.gov/files/form8-k.pdf",
+      "source_title": "SEC Form 8-K and General Instructions (PDF, sec.gov)",
+      "counts_from": "determination",
+      "period": "4 business days",
+      "condition": "Registrant determines a cybersecurity incident is material.",
+      "notes": "Counts from the materiality determination, not from discovery of the incident. Item 1.05 is \"filed\", not \"furnished\"."
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "item-1.05",
+      "audience": "regulator",
+      "article": "Form 8-K Item 1.05(a) and (b)",
+      "quote": "(a) If the registrant experiences a cybersecurity incident that is determined by the registrant to be material, describe the material aspects of the nature, scope, and timing of the incident, and the material impact or reasonably likely material impact on the registrant, including its financial condition and results of operations. (b) A registrant shall provide the information required by this Item in an Interactive Data File in accordance with Rule 405 of Regulation S-T and the EDGAR Filer Manual.",
+      "source_url": "https://www.sec.gov/files/form8-k.pdf",
+      "source_title": "SEC Form 8-K and General Instructions (PDF, sec.gov)",
+      "counts_from": "determination",
+      "period": "4 business days",
+      "condition": "Material cybersecurity incident.",
+      "notes": "Instruction 3: \"cybersecurity incident\" has the meaning in Item 106(a) of Regulation S-K (17 CFR 229.106(a))."
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "materiality-determination",
+      "audience": "regulator",
+      "article": "Form 8-K Instruction 1 to Item 1.05",
+      "quote": "A registrant’s materiality determination regarding a cybersecurity incident must be made without unreasonable delay after discovery of the incident.",
+      "source_url": "https://www.sec.gov/files/form8-k.pdf",
+      "source_title": "SEC Form 8-K and General Instructions (PDF, sec.gov)",
+      "counts_from": "discovery",
+      "period": "without unreasonable delay (no fixed period)",
+      "condition": "Any cybersecurity incident discovered by a registrant.",
+      "notes": "There is no fixed number of days for the determination itself; only the 4-business-day filing clock is fixed."
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "amendment",
+      "audience": "regulator",
+      "article": "Form 8-K Instruction 2 to Item 1.05",
+      "quote": "To the extent that the information called for in Item 1.05(a) is not determined or is unavailable at the time of the required filing, the registrant shall include a statement to this effect in the filing and then must file an amendment to its Form 8-K filing under this Item 1.05 containing such information within four business days after the registrant, without unreasonable delay, determines such information or within four business days after such information becomes available.",
+      "source_url": "https://www.sec.gov/files/form8-k.pdf",
+      "source_title": "SEC Form 8-K and General Instructions (PDF, sec.gov)",
+      "counts_from": "determination",
+      "period": "4 business days",
+      "condition": "Item 1.05(a) information was unknown or unavailable at the original filing.",
+      "notes": "Second clock per missing item: 4 business days after the information is determined or becomes available."
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "attorney-general-delay",
+      "audience": "regulator",
+      "article": "Form 8-K Item 1.05(c)",
+      "quote": "Notwithstanding General Instruction B.1. to Form 8-K, if the United States Attorney General determines that disclosure required by paragraph (a) of this Item 1.05 poses a substantial risk to national security or public safety, and notifies the Commission of such determination in writing, the registrant may delay providing the disclosure required by this Item 1.05 for a time period specified by the Attorney General, up to 30 days following the date when the disclosure required by this Item 1.05 was otherwise required to be provided. Disclosure may be delayed for an additional period of up to 30 days if the Attorney General determines that disclosure continues to pose a substantial risk to national security or public safety and notifies the Commission of such determination in writing. In extraordinary circumstances, disclosure may be delayed for a final additional period of up to 60 days if the Attorney General determines that disclosure continues to pose a substantial risk to national security and notifies the Commission of such determination in writing.",
+      "source_url": "https://www.sec.gov/files/form8-k.pdf",
+      "source_title": "SEC Form 8-K and General Instructions (PDF, sec.gov)",
+      "counts_from": "determination",
+      "period": "up to 30 + 30 + 60 days after the original due date",
+      "condition": "US Attorney General determines disclosure poses a substantial risk to national security or public safety and notifies the SEC in writing.",
+      "notes": "Delay periods are in days (not business days) after the date the disclosure was otherwise due. The third (60-day) extension requires national security risk only and extraordinary circumstances. Beyond that the SEC may grant relief by exemptive order."
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "fcc-cpni-delay",
+      "audience": "regulator",
+      "article": "Form 8-K Item 1.05(d)",
+      "quote": "Notwithstanding General Instruction B.1. to Form 8-K, if a registrant that is subject to 47 CFR 64.2011 is required to delay disclosing a data breach pursuant to such rule, it may delay providing the disclosure required by this Item 1.05 for such period that is applicable under 47 CFR 64.2011(b)(1) and in no event for more than seven business days after notification required under such provision has been made, so long as the registrant notifies the Commission in correspondence submitted to the EDGAR system no later than the date when the disclosure required by this Item 1.05 was otherwise required to be provided.",
+      "source_url": "https://www.sec.gov/files/form8-k.pdf",
+      "source_title": "SEC Form 8-K and General Instructions (PDF, sec.gov)",
+      "counts_from": "determination",
+      "period": "up to 7 business days after the 47 CFR 64.2011 notification",
+      "condition": "Registrant subject to the FCC CPNI breach rule (47 CFR 64.2011).",
+      "notes": ""
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "weekend-holiday-start",
+      "audience": "regulator",
+      "article": "Form 8-K General Instruction B.1",
+      "quote": "If the event occurs on a Saturday, Sunday or holiday on which the Commission is not open for business, then the four business day period shall begin to run on, and include, the first business day thereafter.",
+      "source_url": "https://www.sec.gov/files/form8-k.pdf",
+      "source_title": "SEC Form 8-K and General Instructions (PDF, sec.gov)",
+      "counts_from": "determination",
+      "period": "4 business days",
+      "condition": "The triggering event falls on a Saturday, Sunday or SEC holiday.",
+      "notes": "Literally written for \"the event\"; for Item 1.05 the trigger is the materiality determination, so applying it to a weekend/holiday determination is an inference. Note the counting: the first business day after a weekend/holiday trigger is day 1, so the deadline is the 4th business day counting that day."
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "filing-cutoff",
+      "audience": "regulator",
+      "article": "17 CFR 232.13(a)(2) (Regulation S-T Rule 13)",
+      "quote": "all filings submitted by direct transmission commencing on or before 5:30 p.m. Eastern Standard Time or Eastern Daylight Saving Time, whichever is currently in effect, shall be deemed filed on the same business day, and all filings submitted by direct transmission commencing after 5:30 p.m. Eastern Standard Time or Eastern Daylight Saving Time, whichever is currently in effect, shall be deemed filed as of the next business day.",
+      "source_url": "https://www.ecfr.gov/current/title-17/section-232.13",
+      "source_title": "17 CFR 232.13 Date of filing; adjustment of filing date (Regulation S-T), eCFR",
+      "counts_from": "determination",
+      "period": "same-day filing date if transmission starts by 5:30 p.m. Eastern",
+      "condition": "Every EDGAR filing.",
+      "notes": "So the practical deadline is 5:30 p.m. ET on the 4th business day (EDGAR accepts transmissions until 10 p.m., but later ones get the next business day's filing date). The 10 p.m. exceptions in 232.13(a)(3)-(4) cover Rule 462(b), Forms 3/4/5, 144, Schedules 13D/13G/14N, not Form 8-K."
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "business-days",
+      "audience": "regulator",
+      "article": "17 CFR 232.12(a) and (c) (Regulation S-T Rule 12)",
+      "quote": "The principal office of the Commission, at 100 F Street, NE., Washington, DC 20549, is open each day, except Saturdays, Sundays, and federal holidays, from 9 a.m. to 5:30 p.m., Eastern Standard Time or Eastern Daylight Saving Time, whichever is currently in effect ... Electronic filings and other documents may be submitted to the Commission each day, except Saturdays, Sundays, and Federal holidays, from 6 a.m. to 10 p.m., Eastern Standard Time or Eastern Daylight Saving Time, whichever is currently in effect.",
+      "source_url": "https://www.ecfr.gov/current/title-17/section-232.12",
+      "source_title": "17 CFR 232.12 Business hours of the Commission (Regulation S-T), eCFR",
+      "counts_from": "determination",
+      "period": "n/a",
+      "condition": "Defines which days count as SEC business days.",
+      "notes": "No business-day definition was found in 17 CFR 230.405; for Form 8-K the operative texts are Gen. Instr. B.1, Rule 232.12 and Exchange Act Rule 0-3 (17 CFR 240.0-3(a)): \"if the last day on which papers can be accepted as timely filed falls on a Saturday, Sunday or holiday, such papers may be filed on the first business day following.\""
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "federal-holidays-2026",
+      "audience": "regulator",
+      "article": "SEC EDGAR Calendar, Federal Holidays in 2026",
+      "quote": "The EDGAR system will not receive, process, or accept filings in observance of the following federal holidays.",
+      "source_url": "https://www.sec.gov/submit-filings/filer-support-resources/edgar-calendar",
+      "source_title": "SEC EDGAR Calendar (Federal Holidays in 2026)",
+      "counts_from": "determination",
+      "period": "n/a",
+      "condition": "Non-business days for EDGAR in 2026.",
+      "notes": "2026 list on the page: New Year's Day Thu Jan 1; Birthday of Martin Luther King, Jr. Mon Jan 19; Washington's Birthday Mon Feb 16; Memorial Day Mon May 25; Juneteenth Fri Jun 19; Independence Day Fri Jul 3 (observed); Labor Day Mon Sep 7; Columbus Day Mon Oct 12; Veterans Day Wed Nov 11; Thanksgiving Day Thu Nov 26; Christmas Day Fri Dec 25. The page lists 2026 only (no 2027 list yet). Ad hoc closures are announced separately: see the December 2025 notice."
+    },
+    {
+      "regime": "us-sec-8k",
+      "stage": "ad-hoc-closure-precedent",
+      "audience": "regulator",
+      "article": "SEC announcement, December 2025",
+      "quote": "December 25 is a federal holiday and December 24 and December 26 will be treated as federal holidays for filing purposes. ... Filings required to be made on December 24, December 25, or December 26, 2025 will be considered timely if filed on December 29, 2025, EDGAR’s next operational business day.",
+      "source_url": "https://www.sec.gov/newsroom/whats-new/edgar-will-be-closed-december-24-2025-through-december-26-2025",
+      "source_title": "SEC: EDGAR will be closed December 24, 2025 through December 26, 2025",
+      "counts_from": "determination",
+      "period": "n/a",
+      "condition": "Days the federal government is closed by executive order can become filing holidays.",
+      "notes": "No equivalent announcement for December 2026 was found on 2026-12-15; the holiday table should be overridable."
+    },
+    {
+      "regime": "us-hipaa",
+      "stage": "individuals",
+      "audience": "individuals",
+      "article": "45 CFR 164.404(b)",
+      "quote": "Except as provided in § 164.412, a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.",
+      "source_url": "https://www.ecfr.gov/current/title-45/section-164.404",
+      "source_title": "45 CFR 164.404 Notification to individuals, eCFR",
+      "counts_from": "discovery",
+      "period": "60 calendar days",
+      "condition": "Breach of unsecured protected health information.",
+      "notes": "60 calendar days is an outer limit; the primary standard is \"without unreasonable delay\". Law enforcement delay per 164.412."
+    },
+    {
+      "regime": "us-hipaa",
+      "stage": "discovery-rule",
+      "audience": "individuals",
+      "article": "45 CFR 164.404(a)(2)",
+      "quote": "a breach shall be treated as discovered by a covered entity as of the first day on which such breach is known to the covered entity, or, by exercising reasonable diligence would have been known to the covered entity. A covered entity shall be deemed to have knowledge of a breach if such breach is known, or by exercising reasonable diligence would have been known, to any person, other than the person committing the breach, who is a workforce member or agent of the covered entity (determined in accordance with the federal common law of agency).",
+      "source_url": "https://www.ecfr.gov/current/title-45/section-164.404",
+      "source_title": "45 CFR 164.404 Notification to individuals, eCFR",
+      "counts_from": "discovery",
+      "period": "n/a",
+      "condition": "Defines the start of the 164.404, 164.406 and 164.408 clocks.",
+      "notes": "Discovery includes constructive knowledge (would have been known with reasonable diligence) and knowledge of any workforce member or agent."
+    },
+    {
+      "regime": "us-hipaa",
+      "stage": "media",
+      "audience": "individuals",
+      "article": "45 CFR 164.406(a) and (b)",
+      "quote": "For a breach of unsecured protected health information involving more than 500 residents of a State or jurisdiction, a covered entity shall, following the discovery of the breach as provided in § 164.404(a)(2), notify prominent media outlets serving the State or jurisdiction. (b) Implementation specification: Timeliness of notification. Except as provided in § 164.412, a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.",
+      "source_url": "https://www.ecfr.gov/current/title-45/section-164.406",
+      "source_title": "45 CFR 164.406 Notification to the media, eCFR",
+      "counts_from": "discovery",
+      "period": "60 calendar days",
+      "condition": "More than 500 residents of a single State or jurisdiction affected.",
+      "notes": "Threshold is \"more than 500\" residents of one State/jurisdiction (501+), unlike HHS which is \"500 or more\" individuals in total."
+    },
+    {
+      "regime": "us-hipaa",
+      "stage": "hhs-500-or-more",
+      "audience": "regulator",
+      "article": "45 CFR 164.408(b)",
+      "quote": "For breaches of unsecured protected health information involving 500 or more individuals, a covered entity shall, except as provided in § 164.412, provide the notification required by paragraph (a) of this section contemporaneously with the notice required by § 164.404(a) and in the manner specified on the HHS Web site.",
+      "source_url": "https://www.ecfr.gov/current/title-45/section-164.408",
+      "source_title": "45 CFR 164.408 Notification to the Secretary, eCFR",
+      "counts_from": "discovery",
+      "period": "contemporaneously with individual notice (so no later than 60 calendar days after discovery)",
+      "condition": "500 or more individuals affected.",
+      "notes": "The rule ties HHS notice to the individual notice, not to its own day count; the HHS breach-reporting page states \"No later than 60 calendar days from the discovery of the breach\"."
+    },
+    {
+      "regime": "us-hipaa",
+      "stage": "hhs-under-500",
+      "audience": "regulator",
+      "article": "45 CFR 164.408(c)",
+      "quote": "For breaches of unsecured protected health information involving less than 500 individuals, a covered entity shall maintain a log or other documentation of such breaches and, not later than 60 days after the end of each calendar year, provide the notification required by paragraph (a) of this section for breaches discovered during the preceding calendar year, in the manner specified on the HHS web site.",
+      "source_url": "https://www.ecfr.gov/current/title-45/section-164.408",
+      "source_title": "45 CFR 164.408 Notification to the Secretary, eCFR",
+      "counts_from": "end-of-calendar-year",
+      "period": "60 days",
+      "condition": "Fewer than 500 individuals affected.",
+      "notes": "Counts from the end of the calendar year in which the breach was discovered (not the year it occurred). The rule says \"60 days\" here (not \"calendar days\"). Early reporting is allowed per the HHS page."
+    },
+    {
+      "regime": "us-hipaa",
+      "stage": "covered-entity",
+      "audience": "regulator",
+      "article": "45 CFR 164.410(a)(2) and (b)",
+      "quote": "Except as provided in § 164.412, a business associate shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.",
+      "source_url": "https://www.ecfr.gov/current/title-45/section-164.410",
+      "source_title": "45 CFR 164.410 Notification by a business associate, eCFR",
+      "counts_from": "discovery",
+      "period": "60 calendar days",
+      "condition": "Business associate discovers a breach of unsecured PHI; notice goes to the covered entity.",
+      "notes": "Discovery for a business associate (164.410(a)(2)): \"as of the first day on which such breach is known to the business associate or, by exercising reasonable diligence, would have been known to the business associate.\" Audience is the covered entity (not a regulator); the covered entity's own clock depends on when the breach is treated as discovered by it, including through an agent."
+    },
+    {
+      "regime": "us-hipaa",
+      "stage": "law-enforcement-delay",
+      "audience": "individuals",
+      "article": "45 CFR 164.412",
+      "quote": "If a law enforcement official states to a covered entity or business associate that a notification, notice, or posting required under this subpart would impede a criminal investigation or cause damage to national security, a covered entity or business associate shall: (a) If the statement is in writing and specifies the time for which a delay is required, delay such notification, notice, or posting for the time period specified by the official; or (b) If the statement is made orally, document the statement, including the identity of the official making the statement, and delay the notification, notice, or posting temporarily and no longer than 30 days from the date of the oral statement, unless a written statement as described in paragraph (a) of this section is submitted during that time.",
+      "source_url": "https://www.ecfr.gov/current/title-45/section-164.412",
+      "source_title": "45 CFR 164.412 Law enforcement delay, eCFR",
+      "counts_from": "discovery",
+      "period": "written: period specified; oral: up to 30 days",
+      "condition": "Law enforcement official says notice would impede a criminal investigation or damage national security.",
+      "notes": ""
+    },
+    {
+      "regime": "in-cert-in",
+      "stage": "report",
+      "audience": "regulator",
+      "article": "CERT-In Directions No. 20(3)/2022-CERT-In dated 28.04.2022, direction (ii)",
+      "quote": "Any service provider, intermediary, data centre, body corporate and Government organisation shall mandatorily report cyber incidents as mentioned in Annexure I to CERT-In within 6 hours of noticing such incidents or being brought to notice about such incidents.",
+      "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+      "source_title": "CERT-In Directions No. 20(3)/2022-CERT-In dated 28 April 2022 under section 70B(6) of the IT Act, 2000",
+      "counts_from": "awareness",
+      "period": "6 hours",
+      "condition": "Any of the 20 incident types in Annexure I.",
+      "notes": "Clock starts on noticing or being brought to notice (awareness). Channels named: email incident@cert-in.org.in, phone 1800-11-4949, fax 1800-11-6969. Effective 60 days after issue (\"This direction will become effective after 60 days from the date on which it is issued.\"). Read via Wayback Machine copy of the official cert-in.org.in PDF (site unreachable from here)."
+    },
+    {
+      "regime": "in-cert-in",
+      "stage": "partial-information",
+      "audience": "regulator",
+      "article": "CERT-In FAQs (May 2022), Q 30",
+      "quote": "The entities may provide information to the extent available at the time of reporting. Additional information may be reported later within reasonable time to CERT-In.",
+      "source_url": "https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf",
+      "source_title": "CERT-In FAQs on Cyber Security Directions of 28.04.2022 (May 2022)",
+      "counts_from": "awareness",
+      "period": "6 hours for first report; follow-up within reasonable time",
+      "condition": "Not all form information is available within 6 hours.",
+      "notes": "FAQ is guidance; it states it \"is not a legal document\". Q 30 also lists criteria for incidents that \"should be reported within the stipulated 6 hour time\"."
+    },
+    {
+      "regime": "in-cert-in",
+      "stage": "reporting-not-transferable",
+      "audience": "regulator",
+      "article": "CERT-In FAQs (May 2022), Q 13",
+      "quote": "Any entity which notices the cyber security incident, shall report to CERT-In. The obligation of reporting of cyber incident is neither transferrable nor indemnified or dispense with.",
+      "source_url": "https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf",
+      "source_title": "CERT-In FAQs on Cyber Security Directions of 28.04.2022 (May 2022)",
+      "counts_from": "awareness",
+      "period": "6 hours",
+      "condition": "Several parties (e.g. a business and its outsourcing partner) are affected by the same incident.",
+      "notes": "Each entity that notices the incident has its own 6h clock; it cannot be contracted away to a partner."
+    },
+    {
+      "regime": "us-ny-dfs",
+      "stage": "notice",
+      "audience": "regulator",
+      "article": "23 NYCRR 500.17(a)(1)",
+      "quote": "Each covered entity shall notify the superintendent electronically in the form set forth on the department’s website as promptly as possible but in no event later than 72 hours after determining that a cybersecurity incident has occurred at the covered entity, its affiliates, or a third-party service provider.",
+      "source_url": "https://www.dfs.ny.gov/system/files/documents/2026/10/NYCRR-part-500-Cybersecurity-Regulation_1.pdf",
+      "source_title": "NYDFS: Cybersecurity Regulation 23 NYCRR Part 500 (as amended by the Second Amendment, November 2023), dfs.ny.gov",
+      "counts_from": "determination",
+      "period": "72 hours",
+      "condition": "Cybersecurity incident (500.1(g)) at the covered entity, an affiliate or a third-party service provider.",
+      "notes": "Counts from determining that a cybersecurity incident occurred, not from the event itself. Incidents at affiliates and third-party service providers are included. DFS labels the PDF \"not an official version of the Second Amendment\"; wording cross-checked against the LII copy of 23 NYCRR 500.17 (amended eff. 1 November 2023). 500.22(d)(1) gave 30 days from the Second Amendment effective date to comply with new 500.17 requirements."
+    },
+    {
+      "regime": "us-ny-dfs",
+      "stage": "update",
+      "audience": "regulator",
+      "article": "23 NYCRR 500.17(a)(2)",
+      "quote": "Each covered entity shall promptly provide to the superintendent any information requested regarding such incident. Covered entities shall have a continuing obligation to update the superintendent with material changes or new information previously unavailable.",
+      "source_url": "https://www.dfs.ny.gov/system/files/documents/2026/10/NYCRR-part-500-Cybersecurity-Regulation_1.pdf",
+      "source_title": "NYDFS: Cybersecurity Regulation 23 NYCRR Part 500 (as amended by the Second Amendment, November 2023), dfs.ny.gov",
+      "counts_from": "previous-report",
+      "period": "promptly / continuing (no fixed period)",
+      "condition": "After a 500.17(a)(1) notice.",
+      "notes": ""
+    },
+    {
+      "regime": "us-ny-dfs",
+      "stage": "extortion-notice",
+      "audience": "regulator",
+      "article": "23 NYCRR 500.17(c)(1)",
+      "quote": "within 24 hours of the extortion payment, notice of the payment; and",
+      "source_url": "https://www.dfs.ny.gov/system/files/documents/2026/10/NYCRR-part-500-Cybersecurity-Regulation_1.pdf",
+      "source_title": "NYDFS: Cybersecurity Regulation 23 NYCRR Part 500 (as amended by the Second Amendment, November 2023), dfs.ny.gov",
+      "counts_from": "extortion-payment",
+      "period": "24 hours",
+      "condition": "Extortion payment made in connection with a cybersecurity event involving the covered entity.",
+      "notes": "Lead-in: \"Each covered entity, in the event of an extortion payment made in connection with a cybersecurity event involving the covered entity, shall provide the superintendent electronically, in the form set forth on the department’s website, with the following:\". Trigger is a cybersecurity event (broader than incident). Clock starts at the payment."
+    },
+    {
+      "regime": "us-ny-dfs",
+      "stage": "extortion-explanation",
+      "audience": "regulator",
+      "article": "23 NYCRR 500.17(c)(2)",
+      "quote": "within 30 days of the extortion payment, a written description of the reasons payment was necessary, a description of alternatives to payment considered, all diligence performed to find alternatives to payment and all diligence performed to ensure compliance with applicable rules and regulations including those of the Office of Foreign Assets Control.",
+      "source_url": "https://www.dfs.ny.gov/system/files/documents/2026/10/NYCRR-part-500-Cybersecurity-Regulation_1.pdf",
+      "source_title": "NYDFS: Cybersecurity Regulation 23 NYCRR Part 500 (as amended by the Second Amendment, November 2023), dfs.ny.gov",
+      "counts_from": "extortion-payment",
+      "period": "30 days",
+      "condition": "Extortion payment made.",
+      "notes": ""
+    }
+  ],
+  "applicability": {
+    "eu-dora": "Financial entities listed in Art. 2(1) of Regulation (EU) 2022/2554 (\"this Regulation applies to the following entities: (a) credit institutions; (b) payment institutions ... (e) investment firms; ...\" through crypto-asset service providers, CSDs, CCPs, trading venues, fund managers, insurers, IORPs, credit rating agencies, crowdfunding providers and others); applies from 17 January 2025 (Art. 64). RTS 2025/301 published OJ 20.2.2025, in force on the twentieth day after publication.",
+    "eu-nis2": "Public or private entities of a type in Annex I or II that are medium-sized or larger and \"provide their services or carry out their activities within the Union\" (Directive (EU) 2022/2555 Art. 2(1)); some apply regardless of size (Art. 2(2), e.g. public electronic communications providers, trust service providers, TLD registries and DNS providers). Applies via national law from 18 October 2024 (Art. 41); displaced where sector law such as DORA is at least equivalent (Art. 4(1)).",
+    "us-sec-8k": "Registrants filing current reports under Section 13 or 15(d) of the Securities Exchange Act of 1934 (Form 8-K General Instruction A.1: \"Form 8-K shall be used for current reports under Section 13 or 15(d) of the Securities Exchange Act of 1934, filed pursuant to Rule 13a-11 or Rule 15d-11\"). Foreign private issuers file on Form 6-K instead (not checked here).",
+    "us-hipaa": "Covered entities (\"(1) A health plan. (2) A health care clearinghouse. (3) A health care provider who transmits any health information in electronic form in connection with a transaction covered by this subchapter\", 45 CFR 160.103) and their business associates (164.410), for breaches of unsecured protected health information occurring on or after September 23, 2009 (164.400).",
+    "in-cert-in": "Direction (ii) names \"Any service provider, intermediary, data centre, body corporate and Government organisation\"; \"body corporate\" per IT Act s. 43A (\"any company and includes a firm, sole proprietorship or other association of individuals engaged in commercial or professional activities\", FAQ Q 25). FAQ Q 26 on foreign firms serving Indian customers: \"These Cyber Security Directions of 28.04.2022 are applicable to any entity whatsoever, in the matter of cyber incidents and cyber security incidents.\" Individual citizens are not covered (FAQ).",
+    "us-ny-dfs": "\"Covered entity means any person operating under or required to operate under a license, registration, charter, certificate, permit, accreditation or similar authorization under the Banking Law, the Insurance Law or the Financial Services Law, regardless of whether the covered entity is also regulated by other government agencies.\" (23 NYCRR 500.1(e)). The 500.19(a)-(d) limited exemptions do not list 500.17, so small covered entities still have to give notices."
+  },
+  "contents": {
+    "eu-dora-initial": {
+      "article": "Delegated Regulation (EU) 2025/301 Art. 1 (general, all reports) and Art. 2 (initial notification)",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+      "items": [
+        {
+          "key": "submission_type",
+          "label": "Type of submission",
+          "law_text": "the type of submission (initial notification, intermediate report, or final report)",
+          "ref": "Art. 1(a)"
+        },
+        {
+          "key": "entity_identity",
+          "label": "Entity name, LEI and type",
+          "law_text": "the name of the financial entity, its LEI code, and the type of financial entity, as referred to in Article 2(1) of Regulation (EU) 2022/2554",
+          "ref": "Art. 1(b)"
+        },
+        {
+          "key": "submitting_entity",
+          "label": "Submitting entity",
+          "law_text": "the name and identification code of the entity that submits the initial notification, or intermediate or final report, for the financial entity",
+          "ref": "Art. 1(c)"
+        },
+        {
+          "key": "aggregated_entities",
+          "label": "Entities in an aggregated report",
+          "law_text": "where applicable, the names and LEI codes of all financial entities covered in the aggregated initial notification or intermediate or final report",
+          "ref": "Art. 1(d)"
+        },
+        {
+          "key": "contact_persons",
+          "label": "Contact persons",
+          "law_text": "the contact details of the persons responsible for communicating with the competent authority on the major ICT-related incident",
+          "ref": "Art. 1(e)"
+        },
+        {
+          "key": "parent_undertaking",
+          "label": "Parent undertaking",
+          "law_text": "where applicable, the identification of the parent undertaking of the group to which the financial entity belongs",
+          "ref": "Art. 1(f)"
+        },
+        {
+          "key": "currency",
+          "label": "Currency of amounts",
+          "law_text": "where there is monetary impact, the currency the amounts are based on",
+          "ref": "Art. 1(g)"
+        },
+        {
+          "key": "incident_reference",
+          "label": "Incident reference code",
+          "law_text": "the incident reference code assigned by the financial entity",
+          "ref": "Art. 2(a)"
+        },
+        {
+          "key": "detection_and_classification",
+          "label": "Detection date/time and classification",
+          "law_text": "the date of detection, time of detection, and classification of the incident pursuant to Article 8 of Commission Delegated Regulation (EU) 2024/1772",
+          "ref": "Art. 2(b)"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "law_text": "a description of the ICT-related incident",
+          "ref": "Art. 2(c)"
+        },
+        {
+          "key": "major_criteria",
+          "label": "Criteria for major classification",
+          "law_text": "the criteria, laid down in Articles 1 to 8 of Delegated Regulation (EU) 2024/1772, on the basis of which the financial entity classified the ICT-related incident as major",
+          "ref": "Art. 2(d)"
+        },
+        {
+          "key": "member_states",
+          "label": "Member States impacted",
+          "law_text": "the Members States that are impacted by the ICT-related incident",
+          "ref": "Art. 2(e)"
+        },
+        {
+          "key": "how_discovered",
+          "label": "How discovered",
+          "law_text": "information on how the ICT-related incident was discovered",
+          "ref": "Art. 2(f)"
+        },
+        {
+          "key": "origin",
+          "label": "Origin",
+          "law_text": "where available, information about the origin of the ICT-related incident",
+          "ref": "Art. 2(g)"
+        },
+        {
+          "key": "bcp_activated",
+          "label": "Business continuity plan activated",
+          "law_text": "information about whether the financial entity has activated a business continuity plan",
+          "ref": "Art. 2(h)"
+        },
+        {
+          "key": "reclassification",
+          "label": "Reclassification to non-major",
+          "law_text": "where applicable, information about the reclassification of the ICT-related incident from major to non-major",
+          "ref": "Art. 2(i)"
+        },
+        {
+          "key": "other",
+          "label": "Other relevant information",
+          "law_text": "where available, any other relevant information",
+          "ref": "Art. 2(j)"
+        }
+      ],
+      "note": "Initial-notification items are in Art. 2 (not Art. 3); Art. 1 general items apply to all three reports. \"Members States\" is as published."
+    },
+    "eu-dora-intermediate": {
+      "article": "Delegated Regulation (EU) 2025/301 Art. 1 and Art. 3 (intermediate report)",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+      "items": [
+        {
+          "key": "submission_type",
+          "label": "Type of submission",
+          "law_text": "the type of submission (initial notification, intermediate report, or final report)",
+          "ref": "Art. 1(a)"
+        },
+        {
+          "key": "entity_identity",
+          "label": "Entity name, LEI and type",
+          "law_text": "the name of the financial entity, its LEI code, and the type of financial entity, as referred to in Article 2(1) of Regulation (EU) 2022/2554",
+          "ref": "Art. 1(b)"
+        },
+        {
+          "key": "submitting_entity",
+          "label": "Submitting entity",
+          "law_text": "the name and identification code of the entity that submits the initial notification, or intermediate or final report, for the financial entity",
+          "ref": "Art. 1(c)"
+        },
+        {
+          "key": "aggregated_entities",
+          "label": "Entities in an aggregated report",
+          "law_text": "where applicable, the names and LEI codes of all financial entities covered in the aggregated initial notification or intermediate or final report",
+          "ref": "Art. 1(d)"
+        },
+        {
+          "key": "contact_persons",
+          "label": "Contact persons",
+          "law_text": "the contact details of the persons responsible for communicating with the competent authority on the major ICT-related incident",
+          "ref": "Art. 1(e)"
+        },
+        {
+          "key": "parent_undertaking",
+          "label": "Parent undertaking",
+          "law_text": "where applicable, the identification of the parent undertaking of the group to which the financial entity belongs",
+          "ref": "Art. 1(f)"
+        },
+        {
+          "key": "currency",
+          "label": "Currency of amounts",
+          "law_text": "where there is monetary impact, the currency the amounts are based on",
+          "ref": "Art. 1(g)"
+        },
+        {
+          "key": "authority_reference",
+          "label": "Authority reference code",
+          "law_text": "where applicable, the incident reference code provided by the competent authority",
+          "ref": "Art. 3(a)"
+        },
+        {
+          "key": "occurrence",
+          "label": "Date and time of occurrence",
+          "law_text": "the date and time of occurrence of the ICT-related incident",
+          "ref": "Art. 3(b)"
+        },
+        {
+          "key": "recovery",
+          "label": "Date and time of recovery",
+          "law_text": "where applicable, the date and time when the financial entity has recovered its regular activities",
+          "ref": "Art. 3(c)"
+        },
+        {
+          "key": "criteria_fulfilment",
+          "label": "How major criteria are met",
+          "law_text": "information about how the criteria laid down in Articles 1 to 8 of Delegated Regulation (EU) 2024/1772 have been fulfilled",
+          "ref": "Art. 3(d)"
+        },
+        {
+          "key": "incident_type",
+          "label": "Type of incident",
+          "law_text": "the type of ICT-related incident",
+          "ref": "Art. 3(e)"
+        },
+        {
+          "key": "threats_techniques",
+          "label": "Threats and techniques",
+          "law_text": "where applicable, the threats and techniques used by the threat actor",
+          "ref": "Art. 3(f)"
+        },
+        {
+          "key": "functional_areas",
+          "label": "Affected functional areas and processes",
+          "law_text": "affected functional areas and business processes",
+          "ref": "Art. 3(g)"
+        },
+        {
+          "key": "infrastructure",
+          "label": "Affected infrastructure components",
+          "law_text": "affected infrastructure components supporting business processes",
+          "ref": "Art. 3(h)"
+        },
+        {
+          "key": "client_financial_impact",
+          "label": "Impact on clients' financial interest",
+          "law_text": "impact on the financial interest of clients",
+          "ref": "Art. 3(i)"
+        },
+        {
+          "key": "other_authorities",
+          "label": "Reporting to other authorities",
+          "law_text": "information about reporting about the ICT-related incident to other authorities",
+          "ref": "Art. 3(j)"
+        },
+        {
+          "key": "temporary_measures",
+          "label": "Temporary recovery actions",
+          "law_text": "temporary actions or measures taken or planned to be taken by the financial entity to recover from the ICT-related incident",
+          "ref": "Art. 3(k)"
+        },
+        {
+          "key": "iocs",
+          "label": "Indicators of compromise",
+          "law_text": "where applicable, information on indicators of compromise",
+          "ref": "Art. 3(l)"
+        }
+      ],
+      "note": "Intermediate items are in Art. 3 (not Art. 4)."
+    },
+    "eu-dora-final": {
+      "article": "Delegated Regulation (EU) 2025/301 Art. 1 and Art. 4 (final report)",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+      "items": [
+        {
+          "key": "submission_type",
+          "label": "Type of submission",
+          "law_text": "the type of submission (initial notification, intermediate report, or final report)",
+          "ref": "Art. 1(a)"
+        },
+        {
+          "key": "entity_identity",
+          "label": "Entity name, LEI and type",
+          "law_text": "the name of the financial entity, its LEI code, and the type of financial entity, as referred to in Article 2(1) of Regulation (EU) 2022/2554",
+          "ref": "Art. 1(b)"
+        },
+        {
+          "key": "submitting_entity",
+          "label": "Submitting entity",
+          "law_text": "the name and identification code of the entity that submits the initial notification, or intermediate or final report, for the financial entity",
+          "ref": "Art. 1(c)"
+        },
+        {
+          "key": "aggregated_entities",
+          "label": "Entities in an aggregated report",
+          "law_text": "where applicable, the names and LEI codes of all financial entities covered in the aggregated initial notification or intermediate or final report",
+          "ref": "Art. 1(d)"
+        },
+        {
+          "key": "contact_persons",
+          "label": "Contact persons",
+          "law_text": "the contact details of the persons responsible for communicating with the competent authority on the major ICT-related incident",
+          "ref": "Art. 1(e)"
+        },
+        {
+          "key": "parent_undertaking",
+          "label": "Parent undertaking",
+          "law_text": "where applicable, the identification of the parent undertaking of the group to which the financial entity belongs",
+          "ref": "Art. 1(f)"
+        },
+        {
+          "key": "currency",
+          "label": "Currency of amounts",
+          "law_text": "where there is monetary impact, the currency the amounts are based on",
+          "ref": "Art. 1(g)"
+        },
+        {
+          "key": "root_causes",
+          "label": "Root causes",
+          "law_text": "information about the root causes of the ICT-related incident",
+          "ref": "Art. 4(a)"
+        },
+        {
+          "key": "resolution_times",
+          "label": "Resolution dates and times",
+          "law_text": "dates and times when the ICT-related incident was resolved and the root cause(s) addressed",
+          "ref": "Art. 4(b)"
+        },
+        {
+          "key": "resolution",
+          "label": "Resolution",
+          "law_text": "information on the resolution of the ICT-related incident",
+          "ref": "Art. 4(c)"
+        },
+        {
+          "key": "resolution_authorities",
+          "label": "Information for resolution authorities",
+          "law_text": "where applicable, information relevant for resolution authorities",
+          "ref": "Art. 4(d)"
+        },
+        {
+          "key": "costs_losses",
+          "label": "Costs, losses and recoveries",
+          "law_text": "information about direct and indirect costs and losses stemming from the ICT-related incident and information about financial recoveries",
+          "ref": "Art. 4(e)"
+        },
+        {
+          "key": "recurring",
+          "label": "Recurring incidents",
+          "law_text": "where applicable, information about recurring ICT-related incidents",
+          "ref": "Art. 4(f)"
+        }
+      ],
+      "note": "Final-report items are in Art. 4 (Art. 5 is time limits, Art. 6 is voluntary cyber threat notification)."
+    },
+    "eu-nis2-early-warning": {
+      "article": "Directive (EU) 2022/2555 Art. 23(4)(a)",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "items": [
+        {
+          "key": "suspected_malicious",
+          "label": "Suspected unlawful or malicious acts",
+          "law_text": "whether the significant incident is suspected of being caused by unlawful or malicious acts",
+          "ref": "Art. 23(4)(a)"
+        },
+        {
+          "key": "cross_border",
+          "label": "Possible cross-border impact",
+          "law_text": "could have a cross-border impact",
+          "ref": "Art. 23(4)(a)"
+        }
+      ],
+      "note": "Both items are \"where applicable\". Art. 23(1) also requires \"any information enabling the CSIRT or, where applicable, the competent authority to determine any cross-border impact of the incident\". National law or Implementing Regulation (EU) 2024/2690 may add fields (not checked)."
+    },
+    "eu-nis2-notification": {
+      "article": "Directive (EU) 2022/2555 Art. 23(4)(b) and 23(1)",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "items": [
+        {
+          "key": "update_early_warning",
+          "label": "Update of early warning",
+          "law_text": "update the information referred to in point (a)",
+          "ref": "Art. 23(4)(b)"
+        },
+        {
+          "key": "initial_assessment",
+          "label": "Initial assessment, severity and impact",
+          "law_text": "an initial assessment of the significant incident, including its severity and impact",
+          "ref": "Art. 23(4)(b)"
+        },
+        {
+          "key": "iocs",
+          "label": "Indicators of compromise",
+          "law_text": "where available, the indicators of compromise",
+          "ref": "Art. 23(4)(b)"
+        },
+        {
+          "key": "cross_border_info",
+          "label": "Information on cross-border impact",
+          "law_text": "any information enabling the CSIRT or, where applicable, the competent authority to determine any cross-border impact of the incident",
+          "ref": "Art. 23(1)"
+        }
+      ]
+    },
+    "eu-nis2-final": {
+      "article": "Directive (EU) 2022/2555 Art. 23(4)(d)",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+      "items": [
+        {
+          "key": "detailed_description",
+          "label": "Detailed description, severity and impact",
+          "law_text": "a detailed description of the incident, including its severity and impact",
+          "ref": "Art. 23(4)(d)(i)"
+        },
+        {
+          "key": "root_cause",
+          "label": "Threat type or root cause",
+          "law_text": "the type of threat or root cause that is likely to have triggered the incident",
+          "ref": "Art. 23(4)(d)(ii)"
+        },
+        {
+          "key": "mitigation",
+          "label": "Mitigation measures",
+          "law_text": "applied and ongoing mitigation measures",
+          "ref": "Art. 23(4)(d)(iii)"
+        },
+        {
+          "key": "cross_border",
+          "label": "Cross-border impact",
+          "law_text": "where applicable, the cross-border impact of the incident",
+          "ref": "Art. 23(4)(d)(iv)"
+        }
+      ]
+    },
+    "us-sec-8k-filing": {
+      "article": "Form 8-K Item 1.05(a), (b) and Instructions 2 and 4",
+      "source": "https://www.sec.gov/files/form8-k.pdf",
+      "items": [
+        {
+          "key": "nature_scope_timing",
+          "label": "Nature, scope and timing",
+          "law_text": "the material aspects of the nature, scope, and timing of the incident",
+          "ref": "Item 1.05(a)"
+        },
+        {
+          "key": "material_impact",
+          "label": "Material impact",
+          "law_text": "the material impact or reasonably likely material impact on the registrant, including its financial condition and results of operations",
+          "ref": "Item 1.05(a)"
+        },
+        {
+          "key": "inline_xbrl",
+          "label": "Interactive Data File",
+          "law_text": "in an Interactive Data File in accordance with Rule 405 of Regulation S-T and the EDGAR Filer Manual",
+          "ref": "Item 1.05(b)"
+        },
+        {
+          "key": "unavailable_statement",
+          "label": "Statement that information is not yet available",
+          "law_text": "the registrant shall include a statement to this effect in the filing",
+          "ref": "Instruction 2"
+        }
+      ],
+      "note": "Instruction 4: \"A registrant need not disclose specific or technical information about its planned response to the incident or its cybersecurity systems, related networks and devices, or potential system vulnerabilities in such detail as would impede the registrant’s response or remediation of the incident.\""
+    },
+    "us-hipaa-individuals": {
+      "article": "45 CFR 164.404(c)",
+      "source": "https://www.ecfr.gov/current/title-45/section-164.404",
+      "items": [
+        {
+          "key": "what_happened",
+          "label": "What happened, breach and discovery dates",
+          "law_text": "A brief description of what happened, including the date of the breach and the date of the discovery of the breach, if known",
+          "ref": "164.404(c)(1)(A)"
+        },
+        {
+          "key": "phi_types",
+          "label": "Types of PHI involved",
+          "law_text": "A description of the types of unsecured protected health information that were involved in the breach",
+          "ref": "164.404(c)(1)(B)"
+        },
+        {
+          "key": "self_protection",
+          "label": "Steps individuals should take",
+          "law_text": "Any steps individuals should take to protect themselves from potential harm resulting from the breach",
+          "ref": "164.404(c)(1)(C)"
+        },
+        {
+          "key": "entity_response",
+          "label": "What the entity is doing",
+          "law_text": "A brief description of what the covered entity involved is doing to investigate the breach, to mitigate harm to individuals, and to protect against any further breaches",
+          "ref": "164.404(c)(1)(D)"
+        },
+        {
+          "key": "contact_procedures",
+          "label": "Contact procedures",
+          "law_text": "Contact procedures for individuals to ask questions or learn additional information, which shall include a toll-free telephone number, an e-mail address, Web site, or postal address",
+          "ref": "164.404(c)(1)(E)"
+        },
+        {
+          "key": "plain_language",
+          "label": "Plain language",
+          "law_text": "The notification required by paragraph (a) of this section shall be written in plain language.",
+          "ref": "164.404(c)(2)"
+        }
+      ],
+      "note": "Items are required \"to the extent possible\". Media notice content must meet 164.404(c) (164.406(c))."
+    },
+    "us-hipaa-hhs": {
+      "article": "45 CFR 164.408(b) and (c)",
+      "source": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/breach-reporting/index.html",
+      "portal_url": "https://ocrportal.hhs.gov/ocr/breach/breach_form.jsf",
+      "items": [
+        {
+          "key": "hhs_manner",
+          "label": "Manner specified on HHS web site",
+          "law_text": "in the manner specified on the HHS Web site",
+          "ref": "164.408(b)",
+          "source": "https://www.ecfr.gov/current/title-45/section-164.408"
+        },
+        {
+          "key": "portal_required_fields",
+          "label": "Breach portal form",
+          "law_text": "Complete all required fields in the breach notification form",
+          "ref": "HHS breach reporting page"
+        }
+      ],
+      "note": "164.408 itself lists no fields; the HHS page says \"You must submit notifications to the Secretary using the online portal links below.\" The portal form fields were not read."
+    },
+    "in-cert-in-report": {
+      "article": "CERT-In Directions 28.04.2022 direction (ii) and (iv), Annexure I; CERT-In Incident Reporting Form",
+      "source": "https://www.cert-in.org.in/PDF/certinirform.pdf",
+      "items": [
+        {
+          "key": "reporter_role",
+          "label": "Reporter is affected entity or reporting for another",
+          "law_text": "the effected entity",
+          "ref": "Form"
+        },
+        {
+          "key": "reporter_contact",
+          "label": "Reporter contact information",
+          "law_text": "Contact Information of the Reporter",
+          "ref": "Form"
+        },
+        {
+          "key": "affected_entity",
+          "label": "Affected entity",
+          "law_text": "Affected entity",
+          "ref": "Form"
+        },
+        {
+          "key": "incident_type",
+          "label": "Incident type (Annexure I list)",
+          "law_text": "Incident Type",
+          "ref": "Form / Directions Annexure I"
+        },
+        {
+          "key": "critical_system",
+          "label": "Is the affected system critical",
+          "law_text": "Is the affected system/network critical to the organization’s mission? (Yes / No).",
+          "ref": "Form"
+        },
+        {
+          "key": "affected_system",
+          "label": "Basic information of affected system",
+          "law_text": "Basic Information of Affected System",
+          "ref": "Form"
+        },
+        {
+          "key": "description",
+          "label": "Brief description",
+          "law_text": "Brief description of Incident:",
+          "ref": "Form"
+        },
+        {
+          "key": "occurrence_time",
+          "label": "Occurrence date and time",
+          "law_text": "Occurrence date & time (dd/mm/yyyy hh:mm):",
+          "ref": "Form"
+        },
+        {
+          "key": "detection_time",
+          "label": "Detection date and time",
+          "law_text": "Detection date & time (dd/mm/yyyy hh:mm):",
+          "ref": "Form"
+        },
+        {
+          "key": "logs",
+          "label": "Logs",
+          "law_text": "These should be provided to CERT-In along with reporting of any incident or when ordered / directed by CERT-In.",
+          "ref": "Directions (iv)",
+          "source": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"
+        }
+      ],
+      "note": "The Directions list incident TYPES (Annexure I) and a Point of Contact format (Annexure II), not report fields. The form says: \"It is not mandatory to fill and/or sign this form. Incidents may also be reported by providing relevant information in the communication itself or in any other readable form.\" Affected-system sub-fields on the form: Domain/URL, IP Address, Operating System, Make/ Model/Cloud details, Affected Application details (If any), Location of affected system (including City, Region & Country), Network and name of ISP. Form and FAQ read via Wayback Machine copies of the official cert-in.org.in PDFs. \"effected\" is as printed on the form."
+    },
+    "us-ny-dfs-notice": {
+      "article": "23 NYCRR 500.17(a)",
+      "source": "https://www.dfs.ny.gov/system/files/documents/2026/10/NYCRR-part-500-Cybersecurity-Regulation_1.pdf",
+      "items": [
+        {
+          "key": "form",
+          "label": "DFS website form",
+          "law_text": "electronically in the form set forth on the department’s website",
+          "ref": "500.17(a)(1)"
+        },
+        {
+          "key": "requested_info",
+          "label": "Information requested",
+          "law_text": "any information requested regarding such incident",
+          "ref": "500.17(a)(2)"
+        },
+        {
+          "key": "updates",
+          "label": "Material changes and new information",
+          "law_text": "update the superintendent with material changes or new information previously unavailable",
+          "ref": "500.17(a)(2)"
+        }
+      ],
+      "note": "The regulation names no specific fields; they are set by the DFS portal form (not read)."
+    },
+    "us-ny-dfs-extortion-explanation": {
+      "article": "23 NYCRR 500.17(c)(2)",
+      "source": "https://www.dfs.ny.gov/system/files/documents/2026/10/NYCRR-part-500-Cybersecurity-Regulation_1.pdf",
+      "items": [
+        {
+          "key": "reasons",
+          "label": "Why payment was necessary",
+          "law_text": "a written description of the reasons payment was necessary",
+          "ref": "500.17(c)(2)"
+        },
+        {
+          "key": "alternatives",
+          "label": "Alternatives considered",
+          "law_text": "a description of alternatives to payment considered",
+          "ref": "500.17(c)(2)"
+        },
+        {
+          "key": "alternatives_diligence",
+          "label": "Diligence to find alternatives",
+          "law_text": "all diligence performed to find alternatives to payment",
+          "ref": "500.17(c)(2)"
+        },
+        {
+          "key": "compliance_diligence",
+          "label": "Sanctions compliance diligence",
+          "law_text": "all diligence performed to ensure compliance with applicable rules and regulations including those of the Office of Foreign Assets Control",
+          "ref": "500.17(c)(2)"
+        }
+      ]
+    }
+  }
+}

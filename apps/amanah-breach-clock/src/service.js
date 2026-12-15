@@ -239,7 +239,7 @@ function factTaskDescription(item) {
     type: "doc", version: 1,
     content: [
       para("Breach Clock needs this fact for the breach notice(s) below. Add the answer as a comment, then move this work item to Done: Breach Clock copies your latest comment into the notice drafts, with a link back here."),
-      ...item.needs.map((n) => para(`${n.law} ${n.stageLabel ? `${n.stageLabel} to the ${n.recipient}` : `notice to the ${n.audience === "regulator" ? "regulator" : "individuals"}`} (${n.article}), "${n.item}": the law says "${n.lawText}"`)),
+      ...item.needs.map((n) => para(`${n.law} ${n.stageLabel ? `${n.stageLabel} to ${n.recipient}` : `notice to the ${n.audience === "regulator" ? "regulator" : "individuals"}`} (${n.article}), "${n.item}": the law says "${n.lawText}"`)),
       para("If the answer is not known yet, say what is known and when the rest will be. Notices can be completed in phases."),
     ],
   };

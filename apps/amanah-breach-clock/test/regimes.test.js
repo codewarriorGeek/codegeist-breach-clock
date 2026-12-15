@@ -25,7 +25,7 @@ describe("regime clocks in the incident view", () => {
   it("run next to the privacy clocks, soonest first, with stage and recipient", () => {
     const v = assessIncident(settings, base, NOW);
     expect(v.clocks[0]).toMatchObject({ packId: "eu-dora-initial", stageLabel: "initial notification",
-      recipient: "DORA competent authority", assumed: "determination", state: "due-6h" });
+      recipient: "the DORA competent authority", assumed: "determination", state: "due-6h" });
     expect(v.clocks.some((c) => c.packId === "eu-gdpr")).toBe(true);
     expect(v.regimes.map((r) => [r.id, r.reportable])).toEqual([["eu-dora", null], ["us-hipaa", null]]);
     expect(v.regimes.find((r) => r.id === "us-hipaa").usesAffected).toBe(true);
@@ -38,7 +38,7 @@ describe("regime clocks in the incident view", () => {
   it("wording names the stage and the recipient", () => {
     const v = assessIncident(settings, base, NOW);
     expect(noticeTo(v.clocks[0])).toBe("initial notification to the DORA competent authority");
-    expect(whoFor(v.clocks[0])).toBe("DORA competent authority");
+    expect(whoFor(v.clocks[0])).toBe("the DORA competent authority");
     expect(noticeTo({ audience: "regulator" })).toBe("notice to the regulator");
   });
   it("the agent's facts list the profile duties and say when a start is assumed", () => {

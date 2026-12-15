@@ -94,5 +94,133 @@
   "title": "California Civil Code § 1798.82, California Legislative Information (as amended by SB 446, effective January 1, 2026)",
   "checked": "2026-12-07",
   "match": "faithful-shortening"
+ },
+ "eu-dora-initial:regulator": {
+  "article": "RTS (EU) 2025/301 Art. 5(1)(a), 5(2); DORA Art. 19(4)(a)",
+  "quote": "for the initial report: as early as possible, but in any case, within four hours from the classification of the ICT-related incident as a major ICT-related incident and no later than 24 hours from the moment the financial entity has become aware of the ICT-related incident",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+  "title": "Regulation (EU) 2022/2554 Art. 19; Commission Delegated Regulation (EU) 2025/301 Art. 5",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "eu-dora-intermediate:regulator": {
+  "article": "RTS (EU) 2025/301 Art. 5(1)(b); DORA Art. 19(4)(b)",
+  "quote": "for the intermediate report: at the latest within 72 hours from the submission of the initial notification, even where the status or the handling of the incident have not changed as referred to in Article 19(4), point (b), of Regulation (EU) 2022/2554. Financial entities shall submit an updated intermediate report without undue delay, and in any case when the regular activities have been recovered",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+  "title": "Regulation (EU) 2022/2554 Art. 19; Commission Delegated Regulation (EU) 2025/301 Art. 5",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "eu-dora-final:regulator": {
+  "article": "RTS (EU) 2025/301 Art. 5(1)(c); DORA Art. 19(4)(c)",
+  "quote": "for the final report: no later than one month after either the submission of the intermediate report, or, where applicable, after the latest updated intermediate report.",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+  "title": "Regulation (EU) 2022/2554 Art. 19; Commission Delegated Regulation (EU) 2025/301 Art. 5",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "eu-dora-clients:individuals": {
+  "article": "DORA Art. 19(3)",
+  "quote": "Where a major ICT-related incident occurs and has an impact on the financial interests of clients, financial entities shall, without undue delay as soon as they become aware of it, inform their clients about the major ICT-related incident and about the measures that have been taken to mitigate the adverse effects of such incident.",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2554",
+  "title": "Regulation (EU) 2022/2554 Art. 19; Commission Delegated Regulation (EU) 2025/301 Art. 5",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "eu-nis2-early-warning:regulator": {
+  "article": "NIS2 Art. 23(4)(a)",
+  "quote": "without undue delay and in any event within 24 hours of becoming aware of the significant incident, an early warning, which, where applicable, shall indicate whether the significant incident is suspected of being caused by unlawful or malicious acts or could have a cross-border impact",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+  "title": "Directive (EU) 2022/2555 Art. 23, as transposed by each Member State",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "eu-nis2-notification:regulator": {
+  "article": "NIS2 Art. 23(4)(b)",
+  "quote": "without undue delay and in any event within 72 hours of becoming aware of the significant incident, an incident notification, which, where applicable, shall update the information referred to in point (a) and indicate an initial assessment of the significant incident, including its severity and impact, as well as, where available, the indicators of compromise",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+  "title": "Directive (EU) 2022/2555 Art. 23, as transposed by each Member State",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "eu-nis2-final:regulator": {
+  "article": "NIS2 Art. 23(4)(d)",
+  "quote": "a final report not later than one month after the submission of the incident notification under point (b), including the following:",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+  "title": "Directive (EU) 2022/2555 Art. 23, as transposed by each Member State",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "eu-nis2-recipients:individuals": {
+  "article": "NIS2 Art. 23(1)",
+  "quote": "Where appropriate, entities concerned shall notify, without undue delay, the recipients of their services of significant incidents that are likely to adversely affect the provision of those services.",
+  "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+  "title": "Directive (EU) 2022/2555 Art. 23, as transposed by each Member State",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "us-sec-8k-filing:regulator": {
+  "article": "Form 8-K General Instruction B.1; Item 1.05(a); Instruction 1 to Item 1.05; Regulation S-T Rules 12 and 13",
+  "quote": "A report pursuant to Item 1.05 is to be filed within four business days after the registrant determines that it has experienced a material cybersecurity incident.",
+  "url": "https://www.sec.gov/files/form8-k.pdf",
+  "title": "Form 8-K Item 1.05 and General Instruction B.1 (17 CFR 249.308)",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "us-hipaa-individuals:individuals": {
+  "article": "45 CFR 164.404(b)",
+  "quote": "Except as provided in § 164.412, a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.404",
+  "title": "45 CFR 164.400-414",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "us-hipaa-hhs:regulator": {
+  "article": "45 CFR 164.408(b)",
+  "quote": "For breaches of unsecured protected health information involving 500 or more individuals, a covered entity shall, except as provided in § 164.412, provide the notification required by paragraph (a) of this section contemporaneously with the notice required by § 164.404(a) and in the manner specified on the HHS Web site.",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.408",
+  "title": "45 CFR 164.400-414",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "us-hipaa-hhs-log:regulator": {
+  "article": "45 CFR 164.408(c)",
+  "quote": "For breaches of unsecured protected health information involving less than 500 individuals, a covered entity shall maintain a log or other documentation of such breaches and, not later than 60 days after the end of each calendar year, provide the notification required by paragraph (a) of this section for breaches discovered during the preceding calendar year, in the manner specified on the HHS web site.",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.408",
+  "title": "45 CFR 164.400-414",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "us-hipaa-media:individuals": {
+  "article": "45 CFR 164.406",
+  "quote": "For a breach of unsecured protected health information involving more than 500 residents of a State or jurisdiction, a covered entity shall, following the discovery of the breach as provided in § 164.404(a)(2), notify prominent media outlets serving the State or jurisdiction. (b) Implementation specification: Timeliness of notification. Except as provided in § 164.412, a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.406",
+  "title": "45 CFR 164.400-414",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "us-hipaa-ba-covered-entity:regulator": {
+  "article": "45 CFR 164.410(b)",
+  "quote": "Except as provided in § 164.412, a business associate shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.",
+  "url": "https://www.ecfr.gov/current/title-45/section-164.410",
+  "title": "45 CFR 164.410",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "in-cert-in-report:regulator": {
+  "article": "CERT-In Directions No. 20(3)/2022-CERT-In (28 April 2022), direction (ii)",
+  "quote": "Any service provider, intermediary, data centre, body corporate and Government organisation shall mandatorily report cyber incidents as mentioned in Annexure I to CERT-In within 6 hours of noticing such incidents or being brought to notice about such incidents.",
+  "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+  "title": "CERT-In Directions No. 20(3)/2022-CERT-In, 28 April 2022, direction (ii)",
+  "checked": "2026-12-15",
+  "match": "verbatim"
+ },
+ "us-ny-dfs-notice:regulator": {
+  "article": "23 NYCRR 500.17(a)(1)",
+  "quote": "Each covered entity shall notify the superintendent electronically in the form set forth on the department’s website as promptly as possible but in no event later than 72 hours after determining that a cybersecurity incident has occurred at the covered entity, its affiliates, or a third-party service provider.",
+  "url": "https://www.dfs.ny.gov/system/files/documents/2026/10/NYCRR-part-500-Cybersecurity-Regulation_1.pdf",
+  "title": "23 NYCRR 500.17",
+  "checked": "2026-12-15",
+  "match": "verbatim"
  }
 }

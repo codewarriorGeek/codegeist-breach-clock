@@ -219,7 +219,8 @@ describe("judge mode demo incidents", () => {
     expect([phishing.packId, phishing.assumed, phishing.remaining]).toEqual(["eu-dora-initial", "determination", "2h 0m left"]);
     // The payment outage: initial notification filed, intermediate report running, no privacy clock.
     const outage = views[5].clocks.map((c) => [c.packId, c.state]);
-    expect(outage).toEqual([["eu-dora-initial", "notified"], ["eu-dora-intermediate", "running"], ["eu-dora-final", "running"]]);
+    expect(outage).toEqual([["eu-dora-initial", "notified"], ["eu-dora-intermediate", "running"], ["eu-dora-final", "running"],
+      ["eu-dora-clients", "no-fixed-deadline"]]);
     expect(views[5].clocks[1].deadlineUtc).toBe("2026-12-12T09:00:00Z");   // 72 h after the filing 27 h ago
   });
 });

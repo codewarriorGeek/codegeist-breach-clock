@@ -395,7 +395,7 @@ export function startCommentText(view, settings) {
  * "initial notification to the DORA competent authority".
  */
 export function noticeTo(c) {
-  if (c.stageLabel) return `${c.stageLabel} to the ${c.recipient}`;
+  if (c.stageLabel) return `${c.stageLabel} to ${c.recipient}`;
   return c.audience === "regulator" ? "notice to the regulator" : "notice to the individuals";
 }
 

@@ -477,5 +477,524 @@
    ],
    "notes": "Format rules (1798.82(d)(1)): plain language; title 'Notice of Data Breach'; information presented under the headings 'What Happened?', 'What Information Was Involved?', 'What We Are Doing', 'What You Can Do', and 'For More Information'; title and headings clearly and conspicuously displayed; format designed to call attention to the notice; text no smaller than 10-point type. The statutory model form adds '[Name of institution / logo]', 'Date:' and an 'Other Important Information' section, and gives 'For More Information' as 'Call [telephone number] or go to [internet website]'; using the model form or the headings is deemed compliant. Conditional items: date and law-enforcement-delay and description only 'if possible to determine'; credit bureau contacts only if SSN, driver's license or California ID number exposed; identity theft services only if the notifier was the source of the breach and SSN or ID numbers under (h)(1)(A)/(B) were exposed. Optional content (d)(3): what the business has done to protect individuals, advice on self-protection steps, and for biometric breaches instructions on notifying other entities that use the same biometric data. Timing: within 30 calendar days of discovery or notification (new since SB 446, 1 Jan 2026), subject to law-enforcement delay or time to determine scope and restore integrity. Methods (j): written, electronic (E-SIGN), or substitute notice (email + 30-day conspicuous website posting + statewide media) if cost over $250,000, over 500,000 people or insufficient contact info; credential-only breaches may use an electronic notice directing a password change (j)(4), but not to the compromised email account (j)(5). HIPAA covered entities complying with HITECH 13402(f) are deemed compliant with (d). Heading-to-item mapping is our interpretation, not in the statute: What Happened -> incident_description, breach_date, law_enforcement_delay; What Information Was Involved -> personal_info_types; What We Are Doing -> identity_theft_services_offer and optional protective steps; What You Can Do -> credit_bureau_contacts and optional advice; For More Information -> business_name_and_contact."
   }
+ },
+ "eu-dora-initial": {
+  "regulator": {
+   "article": "Delegated Regulation (EU) 2025/301 Art. 1 (general, all reports) and Art. 2 (initial notification)",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+   "verified": true,
+   "items": [
+    {
+     "key": "submission_type",
+     "label": "Type of submission",
+     "law_text": "the type of submission (initial notification, intermediate report, or final report)"
+    },
+    {
+     "key": "entity_identity",
+     "label": "Entity name, LEI and type",
+     "law_text": "the name of the financial entity, its LEI code, and the type of financial entity, as referred to in Article 2(1) of Regulation (EU) 2022/2554"
+    },
+    {
+     "key": "submitting_entity",
+     "label": "Submitting entity",
+     "law_text": "the name and identification code of the entity that submits the initial notification, or intermediate or final report, for the financial entity"
+    },
+    {
+     "key": "aggregated_entities",
+     "label": "Entities in an aggregated report",
+     "law_text": "where applicable, the names and LEI codes of all financial entities covered in the aggregated initial notification or intermediate or final report"
+    },
+    {
+     "key": "contact_persons",
+     "label": "Contact persons",
+     "law_text": "the contact details of the persons responsible for communicating with the competent authority on the major ICT-related incident"
+    },
+    {
+     "key": "parent_undertaking",
+     "label": "Parent undertaking",
+     "law_text": "where applicable, the identification of the parent undertaking of the group to which the financial entity belongs"
+    },
+    {
+     "key": "currency",
+     "label": "Currency of amounts",
+     "law_text": "where there is monetary impact, the currency the amounts are based on"
+    },
+    {
+     "key": "incident_reference",
+     "label": "Incident reference code",
+     "law_text": "the incident reference code assigned by the financial entity"
+    },
+    {
+     "key": "detection_and_classification",
+     "label": "Detection date/time and classification",
+     "law_text": "the date of detection, time of detection, and classification of the incident pursuant to Article 8 of Commission Delegated Regulation (EU) 2024/1772"
+    },
+    {
+     "key": "description",
+     "label": "Description",
+     "law_text": "a description of the ICT-related incident"
+    },
+    {
+     "key": "major_criteria",
+     "label": "Criteria for major classification",
+     "law_text": "the criteria, laid down in Articles 1 to 8 of Delegated Regulation (EU) 2024/1772, on the basis of which the financial entity classified the ICT-related incident as major"
+    },
+    {
+     "key": "member_states",
+     "label": "Member States impacted",
+     "law_text": "the Members States that are impacted by the ICT-related incident"
+    },
+    {
+     "key": "how_discovered",
+     "label": "How discovered",
+     "law_text": "information on how the ICT-related incident was discovered"
+    },
+    {
+     "key": "origin",
+     "label": "Origin",
+     "law_text": "where available, information about the origin of the ICT-related incident"
+    },
+    {
+     "key": "bcp_activated",
+     "label": "Business continuity plan activated",
+     "law_text": "information about whether the financial entity has activated a business continuity plan"
+    },
+    {
+     "key": "reclassification",
+     "label": "Reclassification to non-major",
+     "law_text": "where applicable, information about the reclassification of the ICT-related incident from major to non-major"
+    },
+    {
+     "key": "other",
+     "label": "Other relevant information",
+     "law_text": "where available, any other relevant information"
+    }
+   ]
+  }
+ },
+ "eu-dora-intermediate": {
+  "regulator": {
+   "article": "Delegated Regulation (EU) 2025/301 Art. 1 and Art. 3 (intermediate report)",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+   "verified": true,
+   "items": [
+    {
+     "key": "submission_type",
+     "label": "Type of submission",
+     "law_text": "the type of submission (initial notification, intermediate report, or final report)"
+    },
+    {
+     "key": "entity_identity",
+     "label": "Entity name, LEI and type",
+     "law_text": "the name of the financial entity, its LEI code, and the type of financial entity, as referred to in Article 2(1) of Regulation (EU) 2022/2554"
+    },
+    {
+     "key": "submitting_entity",
+     "label": "Submitting entity",
+     "law_text": "the name and identification code of the entity that submits the initial notification, or intermediate or final report, for the financial entity"
+    },
+    {
+     "key": "aggregated_entities",
+     "label": "Entities in an aggregated report",
+     "law_text": "where applicable, the names and LEI codes of all financial entities covered in the aggregated initial notification or intermediate or final report"
+    },
+    {
+     "key": "contact_persons",
+     "label": "Contact persons",
+     "law_text": "the contact details of the persons responsible for communicating with the competent authority on the major ICT-related incident"
+    },
+    {
+     "key": "parent_undertaking",
+     "label": "Parent undertaking",
+     "law_text": "where applicable, the identification of the parent undertaking of the group to which the financial entity belongs"
+    },
+    {
+     "key": "currency",
+     "label": "Currency of amounts",
+     "law_text": "where there is monetary impact, the currency the amounts are based on"
+    },
+    {
+     "key": "authority_reference",
+     "label": "Authority reference code",
+     "law_text": "where applicable, the incident reference code provided by the competent authority"
+    },
+    {
+     "key": "occurrence",
+     "label": "Date and time of occurrence",
+     "law_text": "the date and time of occurrence of the ICT-related incident"
+    },
+    {
+     "key": "recovery",
+     "label": "Date and time of recovery",
+     "law_text": "where applicable, the date and time when the financial entity has recovered its regular activities"
+    },
+    {
+     "key": "criteria_fulfilment",
+     "label": "How major criteria are met",
+     "law_text": "information about how the criteria laid down in Articles 1 to 8 of Delegated Regulation (EU) 2024/1772 have been fulfilled"
+    },
+    {
+     "key": "incident_type",
+     "label": "Type of incident",
+     "law_text": "the type of ICT-related incident"
+    },
+    {
+     "key": "threats_techniques",
+     "label": "Threats and techniques",
+     "law_text": "where applicable, the threats and techniques used by the threat actor"
+    },
+    {
+     "key": "functional_areas",
+     "label": "Affected functional areas and processes",
+     "law_text": "affected functional areas and business processes"
+    },
+    {
+     "key": "infrastructure",
+     "label": "Affected infrastructure components",
+     "law_text": "affected infrastructure components supporting business processes"
+    },
+    {
+     "key": "client_financial_impact",
+     "label": "Impact on clients' financial interest",
+     "law_text": "impact on the financial interest of clients"
+    },
+    {
+     "key": "other_authorities",
+     "label": "Reporting to other authorities",
+     "law_text": "information about reporting about the ICT-related incident to other authorities"
+    },
+    {
+     "key": "temporary_measures",
+     "label": "Temporary recovery actions",
+     "law_text": "temporary actions or measures taken or planned to be taken by the financial entity to recover from the ICT-related incident"
+    },
+    {
+     "key": "iocs",
+     "label": "Indicators of compromise",
+     "law_text": "where applicable, information on indicators of compromise"
+    }
+   ]
+  }
+ },
+ "eu-dora-final": {
+  "regulator": {
+   "article": "Delegated Regulation (EU) 2025/301 Art. 1 and Art. 4 (final report)",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+   "verified": true,
+   "items": [
+    {
+     "key": "submission_type",
+     "label": "Type of submission",
+     "law_text": "the type of submission (initial notification, intermediate report, or final report)"
+    },
+    {
+     "key": "entity_identity",
+     "label": "Entity name, LEI and type",
+     "law_text": "the name of the financial entity, its LEI code, and the type of financial entity, as referred to in Article 2(1) of Regulation (EU) 2022/2554"
+    },
+    {
+     "key": "submitting_entity",
+     "label": "Submitting entity",
+     "law_text": "the name and identification code of the entity that submits the initial notification, or intermediate or final report, for the financial entity"
+    },
+    {
+     "key": "aggregated_entities",
+     "label": "Entities in an aggregated report",
+     "law_text": "where applicable, the names and LEI codes of all financial entities covered in the aggregated initial notification or intermediate or final report"
+    },
+    {
+     "key": "contact_persons",
+     "label": "Contact persons",
+     "law_text": "the contact details of the persons responsible for communicating with the competent authority on the major ICT-related incident"
+    },
+    {
+     "key": "parent_undertaking",
+     "label": "Parent undertaking",
+     "law_text": "where applicable, the identification of the parent undertaking of the group to which the financial entity belongs"
+    },
+    {
+     "key": "currency",
+     "label": "Currency of amounts",
+     "law_text": "where there is monetary impact, the currency the amounts are based on"
+    },
+    {
+     "key": "root_causes",
+     "label": "Root causes",
+     "law_text": "information about the root causes of the ICT-related incident"
+    },
+    {
+     "key": "resolution_times",
+     "label": "Resolution dates and times",
+     "law_text": "dates and times when the ICT-related incident was resolved and the root cause(s) addressed"
+    },
+    {
+     "key": "resolution",
+     "label": "Resolution",
+     "law_text": "information on the resolution of the ICT-related incident"
+    },
+    {
+     "key": "resolution_authorities",
+     "label": "Information for resolution authorities",
+     "law_text": "where applicable, information relevant for resolution authorities"
+    },
+    {
+     "key": "costs_losses",
+     "label": "Costs, losses and recoveries",
+     "law_text": "information about direct and indirect costs and losses stemming from the ICT-related incident and information about financial recoveries"
+    },
+    {
+     "key": "recurring",
+     "label": "Recurring incidents",
+     "law_text": "where applicable, information about recurring ICT-related incidents"
+    }
+   ]
+  }
+ },
+ "eu-nis2-early-warning": {
+  "regulator": {
+   "article": "Directive (EU) 2022/2555 Art. 23(4)(a)",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+   "verified": true,
+   "items": [
+    {
+     "key": "suspected_malicious",
+     "label": "Suspected unlawful or malicious acts",
+     "law_text": "whether the significant incident is suspected of being caused by unlawful or malicious acts"
+    },
+    {
+     "key": "cross_border",
+     "label": "Possible cross-border impact",
+     "law_text": "could have a cross-border impact"
+    }
+   ]
+  }
+ },
+ "eu-nis2-notification": {
+  "regulator": {
+   "article": "Directive (EU) 2022/2555 Art. 23(4)(b) and 23(1)",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+   "verified": true,
+   "items": [
+    {
+     "key": "update_early_warning",
+     "label": "Update of early warning",
+     "law_text": "update the information referred to in point (a)"
+    },
+    {
+     "key": "initial_assessment",
+     "label": "Initial assessment, severity and impact",
+     "law_text": "an initial assessment of the significant incident, including its severity and impact"
+    },
+    {
+     "key": "iocs",
+     "label": "Indicators of compromise",
+     "law_text": "where available, the indicators of compromise"
+    },
+    {
+     "key": "cross_border_info",
+     "label": "Information on cross-border impact",
+     "law_text": "any information enabling the CSIRT or, where applicable, the competent authority to determine any cross-border impact of the incident"
+    }
+   ]
+  }
+ },
+ "eu-nis2-final": {
+  "regulator": {
+   "article": "Directive (EU) 2022/2555 Art. 23(4)(d)",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+   "verified": true,
+   "items": [
+    {
+     "key": "detailed_description",
+     "label": "Detailed description, severity and impact",
+     "law_text": "a detailed description of the incident, including its severity and impact"
+    },
+    {
+     "key": "root_cause",
+     "label": "Threat type or root cause",
+     "law_text": "the type of threat or root cause that is likely to have triggered the incident"
+    },
+    {
+     "key": "mitigation",
+     "label": "Mitigation measures",
+     "law_text": "applied and ongoing mitigation measures"
+    },
+    {
+     "key": "cross_border",
+     "label": "Cross-border impact",
+     "law_text": "where applicable, the cross-border impact of the incident"
+    }
+   ]
+  }
+ },
+ "us-sec-8k-filing": {
+  "regulator": {
+   "article": "Form 8-K Item 1.05(a), (b) and Instructions 2 and 4",
+   "source": "https://www.sec.gov/files/form8-k.pdf",
+   "verified": true,
+   "items": [
+    {
+     "key": "nature_scope_timing",
+     "label": "Nature, scope and timing",
+     "law_text": "the material aspects of the nature, scope, and timing of the incident"
+    },
+    {
+     "key": "material_impact",
+     "label": "Material impact",
+     "law_text": "the material impact or reasonably likely material impact on the registrant, including its financial condition and results of operations"
+    },
+    {
+     "key": "inline_xbrl",
+     "label": "Interactive Data File",
+     "law_text": "in an Interactive Data File in accordance with Rule 405 of Regulation S-T and the EDGAR Filer Manual"
+    },
+    {
+     "key": "unavailable_statement",
+     "label": "Statement that information is not yet available",
+     "law_text": "the registrant shall include a statement to this effect in the filing"
+    }
+   ]
+  }
+ },
+ "us-hipaa-individuals": {
+  "individuals": {
+   "article": "45 CFR 164.404(c)",
+   "source": "https://www.ecfr.gov/current/title-45/section-164.404",
+   "verified": true,
+   "items": [
+    {
+     "key": "what_happened",
+     "label": "What happened, breach and discovery dates",
+     "law_text": "A brief description of what happened, including the date of the breach and the date of the discovery of the breach, if known"
+    },
+    {
+     "key": "phi_types",
+     "label": "Types of PHI involved",
+     "law_text": "A description of the types of unsecured protected health information that were involved in the breach"
+    },
+    {
+     "key": "self_protection",
+     "label": "Steps individuals should take",
+     "law_text": "Any steps individuals should take to protect themselves from potential harm resulting from the breach"
+    },
+    {
+     "key": "entity_response",
+     "label": "What the entity is doing",
+     "law_text": "A brief description of what the covered entity involved is doing to investigate the breach, to mitigate harm to individuals, and to protect against any further breaches"
+    },
+    {
+     "key": "contact_procedures",
+     "label": "Contact procedures",
+     "law_text": "Contact procedures for individuals to ask questions or learn additional information, which shall include a toll-free telephone number, an e-mail address, Web site, or postal address"
+    },
+    {
+     "key": "plain_language",
+     "label": "Plain language",
+     "law_text": "The notification required by paragraph (a) of this section shall be written in plain language."
+    }
+   ]
+  }
+ },
+ "us-hipaa-hhs": {
+  "regulator": {
+   "article": "45 CFR 164.408(b) and (c)",
+   "source": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/breach-reporting/index.html",
+   "verified": true,
+   "items": [
+    {
+     "key": "hhs_manner",
+     "label": "Manner specified on HHS web site",
+     "law_text": "in the manner specified on the HHS Web site"
+    },
+    {
+     "key": "portal_required_fields",
+     "label": "Breach portal form",
+     "law_text": "Complete all required fields in the breach notification form"
+    }
+   ]
+  }
+ },
+ "in-cert-in-report": {
+  "regulator": {
+   "article": "CERT-In Directions 28.04.2022 direction (ii) and (iv), Annexure I; CERT-In Incident Reporting Form",
+   "source": "https://www.cert-in.org.in/PDF/certinirform.pdf",
+   "verified": true,
+   "items": [
+    {
+     "key": "reporter_role",
+     "label": "Reporter is affected entity or reporting for another",
+     "law_text": "the effected entity"
+    },
+    {
+     "key": "reporter_contact",
+     "label": "Reporter contact information",
+     "law_text": "Contact Information of the Reporter"
+    },
+    {
+     "key": "affected_entity",
+     "label": "Affected entity",
+     "law_text": "Affected entity"
+    },
+    {
+     "key": "incident_type",
+     "label": "Incident type (Annexure I list)",
+     "law_text": "Incident Type"
+    },
+    {
+     "key": "critical_system",
+     "label": "Is the affected system critical",
+     "law_text": "Is the affected system/network critical to the organization’s mission? (Yes / No)."
+    },
+    {
+     "key": "affected_system",
+     "label": "Basic information of affected system",
+     "law_text": "Basic Information of Affected System"
+    },
+    {
+     "key": "description",
+     "label": "Brief description",
+     "law_text": "Brief description of Incident:"
+    },
+    {
+     "key": "occurrence_time",
+     "label": "Occurrence date and time",
+     "law_text": "Occurrence date & time (dd/mm/yyyy hh:mm):"
+    },
+    {
+     "key": "detection_time",
+     "label": "Detection date and time",
+     "law_text": "Detection date & time (dd/mm/yyyy hh:mm):"
+    },
+    {
+     "key": "logs",
+     "label": "Logs",
+     "law_text": "These should be provided to CERT-In along with reporting of any incident or when ordered / directed by CERT-In."
+    }
+   ]
+  }
+ },
+ "us-ny-dfs-notice": {
+  "regulator": {
+   "article": "23 NYCRR 500.17(a)",
+   "source": "https://www.dfs.ny.gov/system/files/documents/2026/10/NYCRR-part-500-Cybersecurity-Regulation_1.pdf",
+   "verified": true,
+   "items": [
+    {
+     "key": "form",
+     "label": "DFS website form",
+     "law_text": "electronically in the form set forth on the department’s website"
+    },
+    {
+     "key": "requested_info",
+     "label": "Information requested",
+     "law_text": "any information requested regarding such incident"
+    },
+    {
+     "key": "updates",
+     "label": "Material changes and new information",
+     "law_text": "update the superintendent with material changes or new information previously unavailable"
+    }
+   ]
+  }
  }
 }
