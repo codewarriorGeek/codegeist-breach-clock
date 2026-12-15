@@ -136,12 +136,13 @@ export function noticeFacts({ view, clock, settings, incident }) {
 export function buildNotice({ view, clock, contents, settings, incident, issue, now = new Date() }) {
   const ar = clock.packId === "sa-pdpl";
   const law = view.laws.find((l) => l.id === clock.packId) || { name: clock.law, regulator: "" };
-  const recipient = clock.audience === "regulator" ? law.regulator : "Affected individuals";
+  const recipient = clock.recipient || (clock.audience === "regulator" ? law.regulator : "Affected individuals");
   const facts = noticeFacts({ view, clock, settings, incident });
   const overdue = clock.state === "overdue"
     || (clock.deadlineUtc && new Date(clock.deadlineUtc) < now);
   const audienceWord = clock.audience === "regulator" ? "regulator" : "individuals";
-  const title = `${issue.key} ${clock.law} ${clock.article} notice to the ${audienceWord} (draft)`;
+  const what = clock.stageLabel ? `${clock.stageLabel} to the ${clock.recipient}` : `notice to the ${audienceWord}`;
+  const title = `${issue.key} ${clock.law} ${clock.article} ${what} (draft)`;
 
   const row = (labelEn, arKey, value) => `<tr><th>${bilingual(labelEn, arKey, ar)}</th><td>${
     value ? escapeXml(value) : `<strong>${TO_COMPLETE}</strong>`}</td></tr>`;

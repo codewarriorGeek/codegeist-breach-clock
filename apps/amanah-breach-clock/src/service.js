@@ -5,7 +5,7 @@
  */
 import api, { route } from "@forge/api";
 import { kvs } from "@forge/kvs";
-import { DEFAULT_SETTINGS, assessIncident, normaliseSettings, pickClock } from "./core.js";
+import { DEFAULT_SETTINGS, assessIncident, noticeTo, normaliseSettings, pickClock } from "./core.js";
 import { buildNotice, countToComplete } from "./notice.js";
 import { factsFingerprint, readiness, withAudit } from "./readiness.js";
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
@@ -211,13 +211,13 @@ export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulat
     fingerprint: factsFingerprint(incident, settings) };
   const fresh = (await getIncident(issue.id)) || incident;
   await putIncident(issue.id, withAudit({ ...fresh, drafts: { ...(fresh.drafts || {}), [`${clock.packId}:${clock.audience}`]: record } },
-    by, `Drafted the ${clock.law} ${clock.article} notice to the ${clock.audience === "regulator" ? "regulator" : "individuals"} (Confluence draft)`));
+    by, `Drafted the ${clock.law} ${clock.article} ${noticeTo(clock)} (Confluence draft)`));
   const toComplete = countToComplete(body);
   await api.asUser().requestJira(route`/rest/api/3/issue/${issue.id}/comment`, {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     body: JSON.stringify({ body: { type: "doc", version: 1, content: [{ type: "paragraph", content: [
-      { type: "text", text: `Breach Clock drafted the ${clock.law} ${clock.article} notice to the ${clock.audience === "regulator" ? "regulator" : "individuals"} as a Confluence draft (${toComplete} items to complete). Nothing has been sent. ` },
+      { type: "text", text: `Breach Clock drafted the ${clock.law} ${clock.article} ${noticeTo(clock)} as a Confluence draft (${toComplete} items to complete). Nothing has been sent. ` },
       { type: "text", text: "Open the draft", marks: [{ type: "link", attrs: { href: url } }] },
     ] }] } }),
   });
@@ -239,7 +239,7 @@ function factTaskDescription(item) {
     type: "doc", version: 1,
     content: [
       para("Breach Clock needs this fact for the breach notice(s) below. Add the answer as a comment, then move this work item to Done: Breach Clock copies your latest comment into the notice drafts, with a link back here."),
-      ...item.needs.map((n) => para(`${n.law} notice to the ${n.audience === "regulator" ? "regulator" : "individuals"} (${n.article}), "${n.item}": the law says "${n.lawText}"`)),
+      ...item.needs.map((n) => para(`${n.law} ${n.stageLabel ? `${n.stageLabel} to the ${n.recipient}` : `notice to the ${n.audience === "regulator" ? "regulator" : "individuals"}`} (${n.article}), "${n.item}": the law says "${n.lawText}"`)),
       para("If the answer is not known yet, say what is known and when the rest will be. Notices can be completed in phases."),
     ],
   };

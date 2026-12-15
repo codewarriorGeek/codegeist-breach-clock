@@ -7,8 +7,8 @@
  */
 import React, { useEffect, useState } from "react";
 import ForgeReconciler, {
-  Box, Button, ButtonGroup, DynamicTable, Heading, Inline, Link, Lozenge, ProgressBar, SectionMessage,
-  Spinner, Stack, Strong, Text, User,
+  Box, Button, ButtonGroup, DatePicker, DynamicTable, Heading, Inline, Link, Lozenge, ProgressBar,
+  SectionMessage, Spinner, Stack, Strong, Text, Textfield, TimePicker, User,
 } from "@forge/react";
 import { invoke } from "@forge/bridge";
 import { StartForm } from "./start-form.jsx";
@@ -18,7 +18,7 @@ const STATE_LOZENGE = {
   "due-6h": { appearance: "removed", text: "Due in 6h" },
   "due-24h": { appearance: "moved", text: "Due in 24h" },
   running: { appearance: "inprogress", text: "Running" },
-  "no-fixed-deadline": { appearance: "default", text: "No fixed hours" },
+  "no-fixed-deadline": { appearance: "default", text: "No fixed deadline" },
   notified: { appearance: "success", text: "Filed" },
 };
 
@@ -99,14 +99,87 @@ function LawQuote({ clock }) {
   );
 }
 
+const ASSUMED = {
+  determination: "Start assumed: awareness",
+  "previous-stage": "From the previous deadline",
+  affected: "Assumed: count not recorded",
+};
+
+/**
+ * Reporting duties from the organisation profile: for each law, is this incident reportable
+ * under it, and when was it classified or determined. Undecided stays fail safe.
+ */
+function RegimeDuties({ view, incident, aware, timeZone, onUpdated }) {
+  const [busy, setBusy] = useState(null);
+  const [error, setError] = useState(null);
+  const [dates, setDates] = useState({});
+  const [affected, setAffected] = useState(view.affected === null ? "" : String(view.affected));
+  const save = async (key, payload) => {
+    setBusy(key);
+    setError(null);
+    try { onUpdated(await invoke("saveRegimeFacts", payload)); } catch (e) { setError(e.message); } finally { setBusy(null); }
+  };
+  const when = (id) => dates[id] || { date: aware.date, time: aware.time };
+  const setWhen = (id, part, value) => setDates((d) => ({ ...d, [id]: { ...when(id), [part]: value } }));
+  return (
+    <Stack space="space.100">
+      <Heading size="small">Reporting duties (organisation profile)</Heading>
+      <Text>These follow who your organisation is, not where the data lives. Undecided counts as reportable, so no deadline is missed.</Text>
+      {view.regimes.map((r) => {
+        const lz = r.reportable === false ? ["default", "Not reportable"] : r.reportable ? ["removed", "Reportable"] : ["moved", "Undecided: treated as reportable"];
+        return (
+          <Box key={r.id}>
+            <Stack space="space.050">
+              <Inline space="space.100" alignBlock="center">
+                <Strong>{r.name}</Strong>
+                <Lozenge appearance={lz[0]}>{lz[1]}</Lozenge>
+              </Inline>
+              <Text>{`Is this a ${r.incidentTerm}? Report to: ${r.regulator}.`}</Text>
+              {r.needsPersonalData && !incident.personalData && <Text>Only applies when personal data (health information) is involved.</Text>}
+              <ButtonGroup>
+                <Button spacing="compact" isDisabled={busy !== null} onClick={() => save(`${r.id}-yes`, { regimeId: r.id, reportable: true })}>Yes</Button>
+                <Button spacing="compact" isDisabled={busy !== null} onClick={() => save(`${r.id}-no`, { regimeId: r.id, reportable: false })}>No</Button>
+                {r.reportable !== null && <Button spacing="compact" appearance="subtle" isDisabled={busy !== null} onClick={() => save(`${r.id}-undo`, { regimeId: r.id, reportable: null })}>Undecided</Button>}
+              </ButtonGroup>
+              {r.determinationTerm && r.reportable !== false && (
+                <Stack space="space.050">
+                  <Text>{r.determinedAt ? `You ${r.determinationTerm} at ${r.determinedAt.replace("T", " ").slice(0, 16)} UTC.` : `When you ${r.determinationTerm} (${timeZone}). Until then the clock counts from awareness.`}</Text>
+                  <Inline space="space.100" alignBlock="center">
+                    <DatePicker value={when(r.id).date} onChange={(v) => setWhen(r.id, "date", v)} dateFormat="YYYY-MM-DD" />
+                    <TimePicker value={when(r.id).time} onChange={(v) => setWhen(r.id, "time", v)} timeIsEditable />
+                    <Button spacing="compact" isDisabled={busy !== null}
+                      onClick={() => save(`${r.id}-when`, { regimeId: r.id, determinedDate: when(r.id).date, determinedTime: when(r.id).time })}>
+                      {busy === `${r.id}-when` ? "Saving..." : "Record time"}
+                    </Button>
+                  </Inline>
+                </Stack>
+              )}
+            </Stack>
+          </Box>
+        );
+      })}
+      {view.regimes.some((r) => r.usesAffected) && (
+        <Inline space="space.100" alignBlock="center">
+          <Text>People affected:</Text>
+          <Textfield name="affected" type="number" value={affected} onChange={(e) => setAffected(e.target.value)} />
+          <Button spacing="compact" isDisabled={busy !== null} onClick={() => save("affected", { affected: affected === "" ? null : affected })}>
+            {busy === "affected" ? "Saving..." : "Record"}
+          </Button>
+        </Inline>
+      )}
+      {error && <SectionMessage appearance="error"><Text>{error}</Text></SectionMessage>}
+    </Stack>
+  );
+}
+
 function ClockTable({ clocks, timeZone, onUpdated, drafts, stale }) {
   const rows = clocks.map((c, i) => {
     const lz = STATE_LOZENGE[c.state] || STATE_LOZENGE.running;
     return {
       key: `clock-${i}`,
       cells: [
-        { key: "law", content: <Stack><Strong>{c.law}</Strong><Text>{c.article}</Text></Stack> },
-        { key: "who", content: c.audience === "regulator" ? "Regulator" : "Individuals" },
+        { key: "law", content: <Stack><Strong>{c.law}</Strong>{c.stageLabel && <Text>{c.stageLabel}</Text>}<Text>{c.article}</Text></Stack> },
+        { key: "who", content: c.recipient || (c.audience === "regulator" ? "Regulator" : "Individuals") },
         {
           key: "due",
           content: c.deadlineUtc ? (
@@ -116,6 +189,7 @@ function ClockTable({ clocks, timeZone, onUpdated, drafts, stale }) {
               {c.hijriEn && <Text>{c.hijriEn}</Text>}
               {c.hijriAr && <Text>{c.hijriAr}</Text>}
               {c.condition && <Text>{`Applies if: ${c.condition}`}</Text>}
+              {c.assumed && <Lozenge appearance="moved">{ASSUMED[c.assumed]}</Lozenge>}
               <LawQuote clock={c} />
             </Stack>
           ) : (
@@ -211,7 +285,7 @@ function Readiness({ readiness, drill, onUpdated }) {
   }));
   const itemRows = readiness.items.map((f) => {
     const [appearance, label] = FACT_LOZENGE[f.status];
-    const laws = [...new Set(f.needs.map((n) => `${n.law} ${n.audience === "regulator" ? "regulator" : "individuals"}`))];
+    const laws = [...new Set(f.needs.map((n) => `${n.law} ${n.stageLabel || (n.audience === "regulator" ? "regulator" : "individuals")}`))];
     return {
       key: `item-${f.key}`,
       cells: [
@@ -291,12 +365,15 @@ function Result({ incident, view, aware, settings, readiness, stale, drill, onRe
       )}
       {!incident.personalData && (
         <SectionMessage appearance="information" title="No personal data recorded">
-          <Text>No breach clocks run unless personal data is involved.</Text>
+          <Text>{view.regimes.length ? "No privacy-law clocks run without personal data. Reporting duties from your organisation profile still apply." : "No breach clocks run unless personal data is involved."}</Text>
         </SectionMessage>
       )}
       {view.clocks.length > 0 && (
         <ClockTable clocks={view.clocks} timeZone={settings.timeZone} onUpdated={onUpdated}
           drafts={incident.drafts} stale={stale} />
+      )}
+      {view.regimes.length > 0 && (
+        <RegimeDuties view={view} incident={incident} aware={aware} timeZone={settings.timeZone} onUpdated={onUpdated} />
       )}
       {readiness && incident.personalData && (
         <Readiness readiness={readiness} drill={drill} onUpdated={onUpdated} />

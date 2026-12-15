@@ -6,8 +6,12 @@ import {
   drillScore, factsFingerprint, filingMargin, readiness, requiredFacts, staleDrafts, withAudit,
 } from "../src/readiness.js";
 
+// The demo company's privacy settings, without the reporting duties added on 15 Dec (DORA):
+// these tests and the controls registered on 9 Dec are about the privacy laws.
+const PRIVACY_DEMO = { ...DEMO_SETTINGS, regimes: [] };
+
 const NOW = new Date("2026-12-07T12:00:00Z");
-const settings = { ...normaliseSettings(DEMO_SETTINGS), noticeSpaceKey: "BREACH" };
+const settings = { ...normaliseSettings(PRIVACY_DEMO), noticeSpaceKey: "BREACH" };
 
 function incident(extra = {}) {
   return { personalData: true, systemIds: ["core-banking"], awareAt: "2026-12-07T10:00:00.000Z",

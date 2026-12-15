@@ -4,7 +4,11 @@ import { DEMO_SETTINGS, assessIncident, normaliseSettings } from "../src/core.js
 import { buildNotice, countToComplete, escapeXml } from "../src/notice.js";
 import NOTICE_CONTENTS from "../src/notice-contents.json" with { type: "json" };
 
-const demo = normaliseSettings(DEMO_SETTINGS);
+// The demo company's privacy settings, without the reporting duties added on 15 Dec (DORA):
+// these tests and the controls registered on 9 Dec are about the privacy laws.
+const PRIVACY_DEMO = { ...DEMO_SETTINGS, regimes: [] };
+
+const demo = normaliseSettings(PRIVACY_DEMO);
 const incident = { personalData: true, systemIds: ["support-transcripts"], awareAt: "2026-12-05T00:10:00.000Z" };
 const issue = { key: "KAN-7", summary: "S3 <bucket> & transcripts", url: "https://example.atlassian.net/browse/KAN-7" };
 const contents = { article: "Art. 33(3)", source: "https://eur-lex.europa.eu/eli/reg/2016/679/oj", verified: true,

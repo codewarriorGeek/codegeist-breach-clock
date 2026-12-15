@@ -136,6 +136,11 @@ export function fromCopy(copy) {
     && typeof d?.url === "string" && ATLASSIAN_URL.test(d.url));
   if (drafts.length) r.drafts = Object.fromEntries(drafts.map(([k, d]) => [k, { title: short(d.title, 300), url: d.url.slice(0, 500),
     at: isTime(d.at) ? d.at : null, fingerprint: short(d.fingerprint, 40) }]));
+  const regimes = entries(copy.regimes).filter(([k, f]) => /^[a-z0-9-]{1,40}$/.test(k) && f && typeof f === "object");
+  if (regimes.length) r.regimes = Object.fromEntries(regimes.map(([k, f]) => [k, {
+    reportable: typeof f.reportable === "boolean" ? f.reportable : null,
+    determinedAt: isTime(f.determinedAt) ? f.determinedAt : null }]));
+  if (Number.isInteger(copy.affected) && copy.affected >= 0 && copy.affected <= 1e10) r.affected = copy.affected;
   const answers = entries(copy.answers).filter(([k, a]) => /^[a-z0-9_]+$/.test(k) && typeof a?.value === "string");
   if (answers.length) r.answers = Object.fromEntries(answers.map(([k, a]) => [k, { value: a.value.slice(0, ANSWER_MAX),
     at: isTime(a.at) ? a.at : null, sourceKey: short(a.sourceKey, 40) }]));

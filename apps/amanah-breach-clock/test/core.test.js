@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_SETTINGS, assessIncident, normaliseSettings, zonedToUtc } from "../src/core.js";
 
-const demo = normaliseSettings(DEMO_SETTINGS);
+// The demo company's privacy settings, without the reporting duties added on 15 Dec (DORA):
+// these tests and the controls registered on 9 Dec are about the privacy laws.
+const PRIVACY_DEMO = { ...DEMO_SETTINGS, regimes: [] };
+
+const demo = normaliseSettings(PRIVACY_DEMO);
 
 describe("zonedToUtc", () => {
   it("converts Riyadh wall time (UTC+3, no DST)", () => {
@@ -203,11 +207,19 @@ describe("judge mode demo incidents", () => {
   it("shows every clock state at once", async () => {
     const { DEMO_INCIDENTS, demoIncidentRecord } = await import("../src/core.js");
     const now = new Date("2026-12-10T12:00:00Z");
-    const states = DEMO_INCIDENTS.map((d) => {
-      const v = assessIncident(demo, demoIncidentRecord(d, now), now);
-      const fixed = v.clocks.filter((c) => c.deadlineUtc);
-      return fixed.length ? fixed[0].state : (v.clocks.length ? "open-ended" : "no-clock");
+    const full = normaliseSettings(DEMO_SETTINGS);   // judge mode loads DORA too
+    const views = DEMO_INCIDENTS.map((d) => assessIncident(full, demoIncidentRecord(d, now), now));
+    const states = views.map((v) => {
+      const open = v.clocks.filter((c) => c.deadlineUtc && c.state !== "notified");
+      return open.length ? open[0].state : (v.clocks.length ? "open-ended" : "no-clock");
     });
-    expect(states).toEqual(["due-24h", "due-6h", "overdue", "running", "no-clock"]);
+    expect(states).toEqual(["due-24h", "due-6h", "overdue", "due-6h", "no-clock", "running"]);
+    // The unconfirmed phishing incident: DORA initial notification fail safe, 4 hours from awareness.
+    const phishing = views[3].clocks[0];
+    expect([phishing.packId, phishing.assumed, phishing.remaining]).toEqual(["eu-dora-initial", "determination", "2h 0m left"]);
+    // The payment outage: initial notification filed, intermediate report running, no privacy clock.
+    const outage = views[5].clocks.map((c) => [c.packId, c.state]);
+    expect(outage).toEqual([["eu-dora-initial", "notified"], ["eu-dora-intermediate", "running"], ["eu-dora-final", "running"]]);
+    expect(views[5].clocks[1].deadlineUtc).toBe("2026-12-12T09:00:00Z");   // 72 h after the filing 27 h ago
   });
 });

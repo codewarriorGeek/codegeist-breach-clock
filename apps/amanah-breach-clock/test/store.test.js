@@ -105,4 +105,16 @@ describe("storage copies for the MCP tools in the Confluence installation", () =
     expect(r.done).toBeUndefined();
     expect(Object.keys(r.drafts)).toEqual(["uk-gdpr:regulator"]);
   });
+
+  it("reporting-duty facts in a copy are checked field by field", () => {
+    const r = store.fromCopy({ personalData: false, awareAt: "2026-12-08T10:00:00.000Z", systemIds: [],
+      regimes: { "eu-dora": { reportable: true, determinedAt: "2026-12-08T11:00:00.000Z", by: "x" },
+        "us-sec-8k": { reportable: "yes", determinedAt: "<script>" }, "BAD KEY": { reportable: true } },
+      affected: 12.5, done: { "eu-dora-initial:regulator": { at: "2026-12-08T12:00:00.000Z" } } });
+    expect(r.regimes).toEqual({ "eu-dora": { reportable: true, determinedAt: "2026-12-08T11:00:00.000Z" },
+      "us-sec-8k": { reportable: null, determinedAt: null } });
+    expect(r.affected).toBeUndefined();
+    expect(r.done).toEqual({ "eu-dora-initial:regulator": { at: "2026-12-08T12:00:00.000Z" } });
+    expect(store.fromCopy({ personalData: true, awareAt: "2026-12-08T10:00:00.000Z", systemIds: [], affected: 700 }).affected).toBe(700);
+  });
 });

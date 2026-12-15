@@ -15,7 +15,7 @@ import Resolver from "@forge/resolver";
 import api, { privacy, route } from "@forge/api";
 import { WhereConditions, kvs } from "@forge/kvs";
 import {
-  COUNTRIES, DEFAULT_SETTINGS, DEMO_INCIDENTS, DEMO_SETTINGS, assessIncident, demoIncidentRecord, autoIncident, hasIncidentLabel,
+  COUNTRIES, DEFAULT_SETTINGS, DEMO_INCIDENTS, DEMO_SETTINGS, REGIME_CHOICES, assessIncident, noticeTo, demoIncidentRecord, autoIncident, hasIncidentLabel,
   normaliseSettings, remindersDue, startCommentText, utcToZoned, zonedToUtc,
 } from "./core.js";
 import { captureFactAnswer, createFactTasks, createIssueAsUser, createNoticeDraft } from "./service.js";
@@ -23,6 +23,7 @@ import {
   deleteIncident, getIncident, getSettingsAnywhere, getStoredSettings, putIncident, saveSettingsRecord,
 } from "./store.js";
 import { drillScore, filingMargin, readiness, staleDrafts, withAudit } from "./readiness.js";
+import { applyRegimeFacts } from "./regime-facts.js";
 import { CHECK_EVERY_MS, RETRY_AFTER_MS, reportAndEraseClosedAccounts } from "./privacy.js";
 
 const resolver = new Resolver();
@@ -75,6 +76,7 @@ function issueFrom(context) {
 resolver.define("getSettings", async () => ({
   settings: await loadSettings(),
   countries: COUNTRIES,
+  regimes: REGIME_CHOICES,
   demo: DEMO_SETTINGS,
 }));
 
@@ -127,7 +129,7 @@ resolver.define("saveIncident", async ({ payload, context }) => {
     incident.startedAt = previous.startedAt;
   }
   // Keep what was already recorded: notices sent, drafts, answers, fact tasks, drill, history.
-  for (const k of ["done", "drafts", "answers", "factTasks", "audit", "drill"]) {
+  for (const k of ["done", "drafts", "answers", "factTasks", "audit", "drill", "regimes", "affected"]) {
     if (previous?.[k]) incident[k] = previous[k];
   }
   // Keep the record of reminders already posted unless the awareness time moved.
@@ -150,22 +152,38 @@ resolver.define("markNotified", async ({ payload, context }) => {
   const settings = await loadSettings();
   const clock = assessIncident(settings, incident).clocks.find((c) => c.packId === payload.packId && c.audience === payload.audience);
   if (payload.undo ? !done[clockKey] : !clock) throw new Error("There is no such notice on this issue");
-  const who = payload.audience === "regulator" ? "regulator" : "individuals";
+  const what = clock ? noticeTo(clock) : `notice to the ${payload.audience === "regulator" ? "regulator" : "individuals"}`;
   let next;
   if (payload.undo) {
     delete done[clockKey];
-    next = withAudit({ ...incident, done }, context.accountId, `Undid "filed" for the ${clock?.law || payload.packId} notice to the ${who}`);
+    next = withAudit({ ...incident, done }, context.accountId, `Undid "filed" for the ${clock?.law || payload.packId} ${what}`);
   } else {
     const at = new Date().toISOString();
     done[clockKey] = { by: context.accountId, at };
     const margin = clock ? filingMargin(clock, at) : null;
     next = withAudit({ ...incident, done }, context.accountId,
-      `Filed the ${clock?.law || payload.packId} notice to the ${who}${margin ? `, ${margin.label}` : ""}`);
+      `Filed the ${clock?.law || payload.packId} ${what}${margin ? `, ${margin.label}` : ""}`);
     if (clock) {
-      await postComment(issue.id, `Breach Clock: the ${clock.law} ${clock.article} notice to the ${who} was recorded as filed${
+      await postComment(issue.id, `Breach Clock: the ${clock.law} ${clock.article} ${what} was recorded as filed${
         margin ? `, ${margin.label} (deadline ${clock.deadlineLocal})` : ""}. Reminders for it have stopped.`);
     }
   }
+  await putIncident(issue.id, next);
+  return incidentModel(settings, next);
+});
+
+/**
+ * Record, for one reporting duty from the organisation profile, whether the incident is
+ * reportable under it and when it was classified or determined; and the number of people
+ * affected. Undecided stays fail safe (the clocks run, counted from awareness).
+ */
+resolver.define("saveRegimeFacts", async ({ payload, context }) => {
+  const issue = issueFrom(context);
+  await requireEditPermission(issue.key);
+  const incident = await getIncident(issue.id);
+  if (!incident) throw new Error("No breach clock on this issue");
+  const settings = await loadSettings();
+  const next = await applyRegimeFacts(incident, payload, settings, context.accountId);
   await putIncident(issue.id, next);
   return incidentModel(settings, next);
 });
@@ -196,16 +214,18 @@ resolver.define("listProjects", async ({ context }) => {
 });
 
 /**
- * Judge mode: load the demo settings, then create the five demo incidents in a project the
+ * Judge mode: load the demo settings, then create the six demo incidents in a project the
  * admin picks, with clocks already running in every state. Issues are created as the admin.
  */
 resolver.define("createDemoIncidents", async ({ payload, context }) => {
   requireAdminModule(context);
   const projectKey = String(payload.projectKey || "").trim();
   if (!projectKey) throw new Error("Pick a project for the demo incidents");
-  const settings = await saveSettingsRecord({ ...DEMO_SETTINGS, ...(await getStoredSettings() || {}),
+  const stored = await getStoredSettings() || {};
+  const settings = await saveSettingsRecord({ ...DEMO_SETTINGS, ...stored,
     markets: DEMO_SETTINGS.markets, controllerCountry: DEMO_SETTINGS.controllerCountry,
-    systems: DEMO_SETTINGS.systems });
+    systems: DEMO_SETTINGS.systems,
+    regimes: [...new Set([...(stored.regimes || []), ...DEMO_SETTINGS.regimes])] });
   const meta = await api.asUser().requestJira(route`/rest/api/3/issue/createmeta/${projectKey}/issuetypes`,
     { headers: { Accept: "application/json" } });
   if (!meta.ok) throw new Error(`Cannot create issues in ${projectKey} (${meta.status})`);
@@ -243,7 +263,7 @@ resolver.define("startDrill", async ({ payload, context }) => {
   const projectKey = String(payload.projectKey || "").trim();
   if (!projectKey) throw new Error("Pick a project for the drill");
   let settings = await loadSettings();
-  if (settings.systems.length === 0 && settings.markets.length === 0) {
+  if (settings.systems.length === 0 && settings.markets.length === 0 && (settings.regimes || []).length === 0) {
     settings = await saveSettingsRecord(DEMO_SETTINGS);
   }
   const created = await createIssueAsUser(projectKey, {
@@ -317,7 +337,7 @@ export async function onIssueEvent(event) {
   }
   if (await captureFactAnswer(issueId)) return;
   const settings = await loadSettings();
-  if (settings.systems.length === 0 && settings.markets.length === 0) return;
+  if (settings.systems.length === 0 && settings.markets.length === 0 && (settings.regimes || []).length === 0) return;
   if (await getIncident(issueId)) return;
   const { labels, created } = await issueLabelsAndCreated(event);
   if (!hasIncidentLabel(labels, settings)) return;

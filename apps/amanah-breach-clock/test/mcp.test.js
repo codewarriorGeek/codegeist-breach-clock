@@ -5,7 +5,11 @@ import {
   resolveSources,
 } from "../src/mcp.js";
 
-const settings = normaliseSettings(DEMO_SETTINGS);
+// The demo company's privacy settings, without the reporting duties added on 15 Dec (DORA):
+// these tests and the controls registered on 9 Dec are about the privacy laws.
+const PRIVACY_DEMO = { ...DEMO_SETTINGS, regimes: [] };
+
+const settings = normaliseSettings(PRIVACY_DEMO);
 
 describe("MCP tools", () => {
   it("finds Data Map systems by name, short name or id, and bare regions", () => {

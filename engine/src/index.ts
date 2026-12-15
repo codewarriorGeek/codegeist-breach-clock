@@ -50,3 +50,9 @@ export {
   isValidSaIban, isValidSaudiId, isValidSsn, luhnCheckDigit, normalizeSaMobile, panHolderType,
   saIbanCheckDigits, saudiIdCheckDigit, saudiIdKind, saudiMoiNumberKind, verhoeffCheckDigit,
 } from "./validators.js";
+
+export {
+  addMonths, addUsBusinessDays, isUsBusinessDay, loadRegimes, profileClocks, regimeById,
+  regimeClocks, regimeStageOf, usFederalHolidays, zonedInstant,
+  type Regime, type RegimeClock, type RegimeFacts, type RegimeOptions, type RegimeStage,
+} from "./regimes.js";

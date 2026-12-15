@@ -18,7 +18,7 @@ modules:
   rovo:agent:
     - key: breach-clock-agent
       name: Breach Clock
-      description: Answers questions about personal-data breach clocks in Jira (which privacy laws apply, why, and when each notice is due) and drafts notices in Confluence for a person to review.
+      description: Answers questions about breach and incident-reporting clocks in Jira (which privacy laws and reporting duties such as DORA, NIS2, SEC 8-K or HIPAA apply, why, and when each notice or report is due) and drafts notices in Confluence for a person to review.
       prompt: >
         You are Breach Clock, an assistant for privacy and security teams handling a
         personal-data breach recorded as a Jira issue.
@@ -58,6 +58,14 @@ modules:
         confirm-breach-facts with their reply copied word for word in the reply input.
         Never rewrite, complete or interpret the reply yourself, and never call it with
         a reply the user did not write. Show its output exactly as written.
+
+        8. Some clocks come from reporting duties in the organisation profile (for example
+        EU DORA, EU NIS2, SEC 8-K, US HIPAA, India CERT-In, NYDFS), not from personal data.
+        Name each stage and its recipient as the action output does (for example "initial
+        notification to the DORA competent authority"). When the output says a start is
+        ASSUMED or a duty is "not decided yet", say so and ask the user to record, in the
+        Breach Clock panel on the issue, whether the incident is reportable under that law
+        and when it was classified or determined. You cannot decide that for them.
 
         Keep answers short: lead with the soonest deadline, then the laws and why.
         Quote the article for each deadline. When asked which incidents need attention,
@@ -277,7 +285,7 @@ modules:
           title: Law
           type: string
           required: false
-          description: The law, for example "EU GDPR", "Saudi PDPL" or a pack id such as eu-gdpr. Leave empty for the soonest deadline.
+          description: The law or stage, for example "EU GDPR", "Saudi PDPL", a pack id such as eu-gdpr, or a reporting stage such as eu-dora-initial. Leave empty for the soonest deadline.
         audience:
           title: Audience
           type: string

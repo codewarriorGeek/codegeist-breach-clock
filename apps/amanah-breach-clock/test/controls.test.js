@@ -8,11 +8,15 @@ import {
   DEMO_SETTINGS, assessIncident, autoIncident, hasIncidentLabel, normaliseSettings, zonedToUtc,
 } from "../src/core.js";
 
+// The demo company's privacy settings, without the reporting duties added on 15 Dec (DORA):
+// these tests and the controls registered on 9 Dec are about the privacy laws.
+const PRIVACY_DEMO = { ...DEMO_SETTINGS, regimes: [] };
+
 const { controls } = JSON.parse(fs.readFileSync(new URL("./controls.json", import.meta.url)));
 const NOW = new Date("2026-12-06T00:00:00Z");
 
 function settingsOf(c) {
-  return normaliseSettings(c.settings === "DEMO" ? DEMO_SETTINGS : c.settings);
+  return normaliseSettings(c.settings === "DEMO" ? PRIVACY_DEMO : c.settings);
 }
 
 function view(c) {

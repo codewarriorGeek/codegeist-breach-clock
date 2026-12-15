@@ -1,3 +1,4 @@
+import { noticeTo } from "./core.js";
 /**
  * What the agent shows in the Jira agent session and posts as a comment. Pure functions over
  * the engine's view model (assessIncident), so every law, article and deadline shown comes
@@ -26,9 +27,9 @@ export function clocksMarkdown(view) {
   if (view.clocks.length === 0) return "No notification clock runs for this incident.";
   const rows = ["| Notice | Due | Time left | Law |", "|---|---|---|---|"];
   for (const c of view.clocks) {
-    const who = c.audience === "regulator" ? "Regulator" : "Individuals";
+    const who = c.stageLabel ? `${c.stageLabel} (${c.recipient})` : c.audience === "regulator" ? "Regulator" : "Individuals";
     const due = c.deadlineUtc ? `${md(c.deadlineLocal)}${c.hijriEn ? ` (${md(c.hijriEn)})` : ""}` : md(c.rule);
-    const left = c.state === "notified" ? "Notified" : c.state === "overdue" ? "**Overdue**" : md(c.remaining || "no fixed hours");
+    const left = c.state === "notified" ? "Notified" : c.state === "overdue" ? "**Overdue**" : md(c.remaining || "no fixed deadline");
     rows.push(`| ${who} | ${due} | ${left} | ${md(c.law)} ${md(c.article)} |`);
   }
   return rows.join("\n");
@@ -43,7 +44,7 @@ export function nextClock(view) {
 export function confirmPrompt({ settings, incident, view, suggestion, awareLocal }) {
   const lines = [`**Please confirm the facts before I draft any notice.** The clock is running fail-safe from **${md(awareLocal)}** (${utcLine(incident.awareAt)}).`];
   const n = nextClock(view);
-  if (n) lines.push(`With these facts the earliest deadline is **${md(n.deadlineLocal)}** (${md(n.law)} ${md(n.article)}, notice to the ${n.audience === "regulator" ? "regulator" : "individuals"}).`);
+  if (n) lines.push(`With these facts the earliest deadline is **${md(n.deadlineLocal)}** (${md(n.law)} ${md(n.article)}, ${md(noticeTo(n))}).`);
   if (settings.systems.length) {
     lines.push("", "Systems in your Data Map:");
     settings.systems.forEach((s, i) => {
@@ -71,7 +72,7 @@ export function summaryLines({ issueKey, view, incident, drafts, draftNote, conf
   lines.push(`Laws in scope: ${view.laws.map((l) => l.name).join(", ") || "none"}.`);
   for (const c of view.clocks.filter((x) => x.deadlineUtc)) {
     const state = c.state === "notified" ? "notified" : c.state === "overdue" ? "OVERDUE" : c.remaining;
-    lines.push(`- ${c.law} ${c.article}, notice to the ${c.audience === "regulator" ? "regulator" : "individuals"}: due ${c.deadlineLocal} (${state}).`);
+    lines.push(`- ${c.law} ${c.article}, ${noticeTo(c)}: due ${c.deadlineLocal} (${state}).`);
   }
   for (const d of drafts) lines.push(`Draft for review: ${d.title} (${d.toComplete} items to complete): ${d.url}`);
   if (draftNote) lines.push(draftNote);

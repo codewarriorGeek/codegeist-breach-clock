@@ -60,6 +60,11 @@ function App() {
       ? cur.markets.filter((m) => m !== code) : [...cur.markets, code],
   }));
 
+  const toggleRegime = (id) => setSettings((cur) => {
+    const list = cur.regimes || [];
+    return { ...cur, regimes: list.includes(id) ? list.filter((r) => r !== id) : [...list, id] };
+  });
+
   const addSystem = () => {
     if (!draft.name.trim() || !draft.region.trim()) {
       setMessage({ appearance: "warning", text: "A system needs a name and a cloud region" });
@@ -134,7 +139,7 @@ function App() {
 
       <SectionMessage appearance="discovery" title="Judge mode: try it in one minute">
         <Stack space="space.100">
-          <Text>Creates five fictional incidents in a project you choose, with clocks already running in every state, and loads the demo company (a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany). Or start a practice drill: one fictional incident whose clock starts now, scored out of 100.</Text>
+          <Text>Creates six fictional incidents in a project you choose, with clocks already running in every state, and loads the demo company (a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany, and an EU e-money licence, so DORA applies). Or start a practice drill: one fictional incident whose clock starts now, scored out of 100.</Text>
           {projects === null ? (
             <Box><Button onClick={loadProjects}>Choose a project</Button></Box>
           ) : (
@@ -161,6 +166,15 @@ function App() {
               isChecked={settings.markets.includes(c.code)} onChange={() => toggleMarket(c.code)} />
           ))}
         </Inline>
+      </Stack>
+
+      <Stack space="space.100">
+        <Heading size="small">Reporting duties (who your organisation is)</Heading>
+        <Text>Tick the incident-reporting laws that cover your organisation. They run on every incident, with or without personal data, until a person records that the incident is not reportable under that law.</Text>
+        {(data.regimes || []).map((r) => (
+          <Checkbox key={r.id} value={r.id} label={`${r.name}: ${r.label}`}
+            isChecked={(settings.regimes || []).includes(r.id)} onChange={() => toggleRegime(r.id)} />
+        ))}
       </Stack>
 
       <Inline space="space.300" shouldWrap>

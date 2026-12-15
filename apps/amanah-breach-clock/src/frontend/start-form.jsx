@@ -42,7 +42,7 @@ export function StartForm({ settings, onStarted, initial, onCancel }) {
     }
   };
 
-  if (settings.systems.length === 0 && settings.markets.length === 0) {
+  if (settings.systems.length === 0 && settings.markets.length === 0 && (settings.regimes || []).length === 0) {
     return (
       <SectionMessage appearance="information" title="Set up Breach Clock first">
         <Text>A Jira admin needs to add your markets and systems in Apps, Amanah Breach Clock.

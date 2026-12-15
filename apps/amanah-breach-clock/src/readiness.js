@@ -43,7 +43,7 @@ export function requiredFacts({ view, incident, settings }) {
       const key = factKey(item.key);
       if (key === "awareness") continue; // a core fact, shown with who confirmed it
       const entry = byKey.get(key) || { key, label: FACTS[key]?.label || item.label, needs: [], status: "missing" };
-      entry.needs.push({ law: clock.law, audience: clock.audience, article: contents.article || clock.article,
+      entry.needs.push({ law: clock.law, audience: clock.audience, stageLabel: clock.stageLabel || null, recipient: clock.recipient || null, article: contents.article || clock.article,
         item: item.label, lawText: item.law_text, source: contents.source || clock.source });
       const answer = (incident.answers || {})[key];
       const task = (incident.factTasks || {})[key];

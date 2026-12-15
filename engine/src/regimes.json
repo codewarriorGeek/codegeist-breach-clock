@@ -1,0 +1,267 @@
+{
+  "disclaimer": "Engineering aid, not legal advice. Each stage summarises an official source; confirm obligations with qualified counsel.",
+  "regimes": [
+    {
+      "id": "eu-dora",
+      "name": "Digital Operational Resilience Act",
+      "short_name": "EU DORA",
+      "jurisdiction": "EU",
+      "instrument": "Regulation (EU) 2022/2554 Art. 19; Commission Delegated Regulation (EU) 2025/301 Art. 5",
+      "profile_label": "EU financial entity under DORA (bank, payment or e-money institution, investment firm, insurer, crypto-asset service provider...)",
+      "applies_to": "Financial entities listed in DORA Art. 2(1), for major ICT-related incidents (Art. 19(1)).",
+      "incident_term": "major ICT-related incident",
+      "determination_term": "classified the incident as major",
+      "needs_personal_data": false,
+      "regulator": "Your DORA competent authority (Art. 46), e.g. BaFin, Central Bank of Ireland, AMF",
+      "regulator_url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "stages": [
+        {
+          "key": "initial", "label": "initial notification", "audience": "regulator",
+          "recipient": "DORA competent authority",
+          "from": "determination", "hours": 4, "cap_hours_from_awareness": 24,
+          "rule": "Within 4 hours from the classification of the ICT-related incident as major, but no later than 24 hours from the moment the financial entity has become aware of it.",
+          "article": "DORA Art. 19(4)(a); RTS (EU) 2025/301 Art. 5(1)",
+          "condition": "The incident is classified as major under the DORA classification criteria (Art. 18; RTS (EU) 2024/1772).",
+          "source": "https://eur-lex.europa.eu/eli/reg_del/2025/301/oj",
+          "verified": false
+        },
+        {
+          "key": "intermediate", "label": "intermediate report", "audience": "regulator",
+          "recipient": "DORA competent authority",
+          "from": "stage:initial", "hours": 72,
+          "rule": "Within 72 hours from the submission of the initial notification (and an updated report without undue delay when regular activities are recovered).",
+          "article": "DORA Art. 19(4)(b); RTS (EU) 2025/301 Art. 5(2)",
+          "condition": "After an initial notification of a major ICT-related incident.",
+          "source": "https://eur-lex.europa.eu/eli/reg_del/2025/301/oj",
+          "verified": false
+        },
+        {
+          "key": "final", "label": "final report", "audience": "regulator",
+          "recipient": "DORA competent authority",
+          "from": "stage:intermediate", "months": 1,
+          "rule": "No later than one month from the latest updated intermediate report.",
+          "article": "DORA Art. 19(4)(c); RTS (EU) 2025/301 Art. 5(3)",
+          "condition": "When the root cause analysis is complete.",
+          "source": "https://eur-lex.europa.eu/eli/reg_del/2025/301/oj",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "eu-nis2",
+      "name": "NIS2 Directive",
+      "short_name": "EU NIS2",
+      "jurisdiction": "EU",
+      "instrument": "Directive (EU) 2022/2555 Art. 23, as transposed by each Member State",
+      "profile_label": "Essential or important entity under NIS2 (EU)",
+      "applies_to": "Essential and important entities in the sectors of NIS2 Annexes I and II (Art. 3), under the national law of each Member State.",
+      "incident_term": "significant incident",
+      "determination_term": null,
+      "needs_personal_data": false,
+      "regulator": "Your national CSIRT or competent authority under NIS2",
+      "regulator_url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+      "stages": [
+        {
+          "key": "early-warning", "label": "early warning", "audience": "regulator",
+          "recipient": "CSIRT or competent authority",
+          "from": "awareness", "hours": 24,
+          "rule": "Without undue delay and in any event within 24 hours of becoming aware of the significant incident, an early warning.",
+          "article": "NIS2 Art. 23(4)(a)",
+          "condition": "The incident is significant (Art. 23(3)).",
+          "source": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+          "verified": false
+        },
+        {
+          "key": "notification", "label": "incident notification", "audience": "regulator",
+          "recipient": "CSIRT or competent authority",
+          "from": "awareness", "hours": 72,
+          "rule": "Without undue delay and in any event within 72 hours of becoming aware of the significant incident, an incident notification.",
+          "article": "NIS2 Art. 23(4)(b)",
+          "condition": "The incident is significant (Art. 23(3)). Trust service providers: within 24 hours.",
+          "source": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+          "verified": false
+        },
+        {
+          "key": "final", "label": "final report", "audience": "regulator",
+          "recipient": "CSIRT or competent authority",
+          "from": "stage:notification", "months": 1,
+          "rule": "A final report not later than one month after the submission of the incident notification.",
+          "article": "NIS2 Art. 23(4)(d)",
+          "condition": "If the incident is still ongoing, a progress report then, and the final report within one month of handling it (Art. 23(4)(e)).",
+          "source": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+          "verified": false
+        },
+        {
+          "key": "recipients", "label": "notice to service recipients", "audience": "individuals",
+          "recipient": "Recipients of your services",
+          "from": "awareness",
+          "rule": "Where appropriate, without undue delay, notify the recipients of the services of significant incidents likely to adversely affect the provision of those services.",
+          "article": "NIS2 Art. 23(1)",
+          "condition": "The incident is likely to adversely affect the provision of the services.",
+          "source": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "us-sec-8k",
+      "name": "SEC Form 8-K Item 1.05 (material cybersecurity incidents)",
+      "short_name": "SEC 8-K",
+      "jurisdiction": "US",
+      "instrument": "Form 8-K Item 1.05 and General Instruction B.1 (17 CFR 249.308)",
+      "profile_label": "US SEC registrant (files Form 8-K)",
+      "applies_to": "Companies that file reports with the SEC under the Securities Exchange Act of 1934 (Form 8-K), including foreign private issuers only through Form 6-K.",
+      "incident_term": "material cybersecurity incident",
+      "determination_term": "determined the incident to be material",
+      "needs_personal_data": false,
+      "regulator": "US Securities and Exchange Commission (EDGAR filing)",
+      "regulator_url": "https://www.sec.gov/files/form8-k.pdf",
+      "stages": [
+        {
+          "key": "filing", "label": "Form 8-K Item 1.05 filing", "audience": "regulator",
+          "recipient": "SEC (EDGAR), made public",
+          "from": "determination", "business_days": 4, "cutoff": "17:30", "calendar_zone": "America/New_York",
+          "rule": "Within four business days after the registrant determines that a cybersecurity incident is material. The materiality determination must be made without unreasonable delay after discovery.",
+          "article": "Form 8-K Item 1.05(a); General Instruction B.1; Instruction 1 to Item 1.05",
+          "condition": "The incident is determined to be material. Delay only if the US Attorney General determines disclosure poses a substantial risk to national security or public safety (Item 1.05(c)).",
+          "source": "https://www.sec.gov/files/form8-k.pdf",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "us-hipaa",
+      "name": "HIPAA Breach Notification Rule (covered entity)",
+      "short_name": "US HIPAA",
+      "jurisdiction": "US",
+      "instrument": "45 CFR 164.400-414",
+      "profile_label": "HIPAA covered entity (health plan, health care clearinghouse or provider)",
+      "applies_to": "Covered entities, for breaches of unsecured protected health information (45 CFR 164.404).",
+      "incident_term": "breach of unsecured protected health information",
+      "determination_term": null,
+      "needs_personal_data": true,
+      "regulator": "US Department of Health and Human Services, Office for Civil Rights (breach portal)",
+      "regulator_url": "https://ocrportal.hhs.gov/ocr/breach",
+      "stages": [
+        {
+          "key": "individuals", "label": "notice to individuals", "audience": "individuals",
+          "recipient": "Affected individuals",
+          "from": "awareness", "hours": 1440,
+          "rule": "Without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.",
+          "article": "45 CFR 164.404(b)",
+          "condition": "A breach of unsecured protected health information. A breach counts as discovered on the first day it is known, or by exercising reasonable diligence would have been known (164.404(a)(2)).",
+          "source": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D",
+          "verified": false
+        },
+        {
+          "key": "hhs", "label": "notice to HHS (500 or more people)", "audience": "regulator",
+          "recipient": "HHS OCR breach portal",
+          "from": "awareness", "hours": 1440, "min_affected": 500,
+          "rule": "For breaches involving 500 or more individuals, contemporaneously with the notice to individuals (within 60 calendar days of discovery).",
+          "article": "45 CFR 164.408(b)",
+          "condition": "500 or more individuals affected.",
+          "source": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D",
+          "verified": false
+        },
+        {
+          "key": "hhs-log", "label": "annual notice to HHS (under 500 people)", "audience": "regulator",
+          "recipient": "HHS OCR breach portal",
+          "from": "awareness", "days_after_year_end": 60, "max_affected_below": 500, "calendar_zone": "America/New_York",
+          "rule": "For breaches involving fewer than 500 individuals, not later than 60 days after the end of each calendar year, for breaches discovered during the preceding calendar year.",
+          "article": "45 CFR 164.408(c)",
+          "condition": "Fewer than 500 individuals affected.",
+          "source": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D",
+          "verified": false
+        },
+        {
+          "key": "media", "label": "notice to the media", "audience": "individuals",
+          "recipient": "Prominent media outlets in the State",
+          "from": "awareness", "hours": 1440, "min_affected": 501,
+          "rule": "For a breach involving more than 500 residents of a State or jurisdiction, notify prominent media outlets serving it without unreasonable delay and in no case later than 60 calendar days after discovery.",
+          "article": "45 CFR 164.406",
+          "condition": "More than 500 residents of one State or jurisdiction affected.",
+          "source": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "us-hipaa-ba",
+      "name": "HIPAA Breach Notification Rule (business associate)",
+      "short_name": "US HIPAA (BA)",
+      "jurisdiction": "US",
+      "instrument": "45 CFR 164.410",
+      "profile_label": "HIPAA business associate (you handle PHI for a covered entity)",
+      "applies_to": "Business associates of covered entities, for breaches of unsecured protected health information (45 CFR 164.410).",
+      "incident_term": "breach of unsecured protected health information",
+      "determination_term": null,
+      "needs_personal_data": true,
+      "regulator": "The covered entity you work for (it then notifies HHS and individuals)",
+      "regulator_url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D",
+      "stages": [
+        {
+          "key": "covered-entity", "label": "notice to the covered entity", "audience": "regulator",
+          "recipient": "The covered entity",
+          "from": "awareness", "hours": 1440,
+          "rule": "Without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.",
+          "article": "45 CFR 164.410(b)",
+          "condition": "A breach of unsecured protected health information held for a covered entity. Your business associate agreement may set a shorter period.",
+          "source": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "in-cert-in",
+      "name": "CERT-In Directions of 28 April 2022 (IT Act s. 70B(6))",
+      "short_name": "India CERT-In",
+      "jurisdiction": "IN",
+      "instrument": "CERT-In Directions No. 20(3)/2022-CERT-In, 28 April 2022, direction (ii)",
+      "profile_label": "Runs ICT systems or serves users in India (CERT-In 6-hour reporting)",
+      "applies_to": "Service providers, intermediaries, data centres, body corporates and Government organisations, for the cyber incidents listed in Annexure I.",
+      "incident_term": "reportable cyber incident (Annexure I)",
+      "determination_term": null,
+      "needs_personal_data": false,
+      "regulator": "CERT-In (Indian Computer Emergency Response Team), incident@cert-in.org.in",
+      "regulator_url": "https://www.cert-in.org.in/",
+      "stages": [
+        {
+          "key": "report", "label": "incident report", "audience": "regulator",
+          "recipient": "CERT-In",
+          "from": "awareness", "hours": 6,
+          "rule": "Mandatorily report cyber incidents to CERT-In within 6 hours of noticing such incidents or being brought to notice about such incidents.",
+          "article": "CERT-In Directions 2022, direction (ii)",
+          "condition": "The incident is one of the types in Annexure I (for example data breach, data leak, ransomware, unauthorised access).",
+          "source": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "us-ny-dfs",
+      "name": "NYDFS Cybersecurity Regulation (23 NYCRR 500)",
+      "short_name": "NYDFS 500",
+      "jurisdiction": "US-NY",
+      "instrument": "23 NYCRR 500.17",
+      "profile_label": "NYDFS-regulated (New York licensed bank, insurer or financial services company)",
+      "applies_to": "Covered entities: persons operating under a licence, registration or charter under the New York Banking, Insurance or Financial Services Law (500.1).",
+      "incident_term": "cybersecurity incident under 500.17(a)",
+      "determination_term": "determined that a reportable cybersecurity incident occurred",
+      "needs_personal_data": false,
+      "regulator": "New York State Department of Financial Services (DFS Portal)",
+      "regulator_url": "https://www.dfs.ny.gov/industry_guidance/cybersecurity",
+      "stages": [
+        {
+          "key": "notice", "label": "notice to the superintendent", "audience": "regulator",
+          "recipient": "NYDFS (DFS Portal)",
+          "from": "determination", "hours": 72,
+          "rule": "As promptly as possible but in no event later than 72 hours after determining that a cybersecurity incident has occurred at the covered entity, its affiliates, or a third-party service provider.",
+          "article": "23 NYCRR 500.17(a)(1)",
+          "condition": "A cybersecurity incident meeting 500.17(a) (for example notice required to another authority, material harm, or ransomware deployed in a material part of systems). Extortion payments: notice within 24 hours of payment and explanation within 30 days (500.17(c)).",
+          "source": "https://www.dfs.ny.gov/system/files/documents/2023/10/rf23_nycrr_part_500_amend02_20231101.pdf",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

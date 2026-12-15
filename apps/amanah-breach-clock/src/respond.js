@@ -19,7 +19,7 @@
  *   comment(adf) -> boolean, invoker: accountId | null,
  * }
  */
-import { assessIncident, autoIncident, utcToZoned } from "./core.js";
+import { assessIncident, autoIncident, noticeTo, utcToZoned } from "./core.js";
 import { factsFingerprint, readiness, withAudit } from "./readiness.js";
 import { buildNotice, countToComplete } from "./notice.js";
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
@@ -31,7 +31,7 @@ const REPLY_HINT = "Reply `confirm`, the system numbers such as `1, 3`, `aware 2
 const NOT_SET_UP = "Breach Clock is not set up on this site yet. A Jira admin opens **Apps > Amanah Breach Clock**, picks the markets and adds the Data Map (or loads the demo).";
 
 function notSetUp(settings) {
-  return settings.systems.length === 0 && settings.markets.length === 0;
+  return settings.systems.length === 0 && settings.markets.length === 0 && (settings.regimes || []).length === 0;
 }
 
 /** Step 1. Returns { text, state } where state is "input-required" | "done". */
@@ -176,7 +176,7 @@ export async function confirmResponse(io, reply, { now = new Date() } = {}) {
   const text = [
     `**Saved.** Affected systems: ${names}. Became aware: ${incident.awareAt.replace("T", " ").slice(0, 16)} UTC.`,
     clocksMarkdown(view),
-    n ? `**Next deadline: ${n.deadlineLocal}**, ${n.law} ${n.article} notice to the ${n.audience === "regulator" ? "regulator" : "individuals"} (${n.remaining || n.state}).`
+    n ? `**Next deadline: ${n.deadlineLocal}**, ${n.law} ${n.article} ${noticeTo(n)} (${n.remaining || n.state}).`
       : "No fixed-hour deadline is open.",
     ...drafts.map((d) => `- Draft for review: [${d.title}](${d.url}), ${d.toComplete} items to complete.`),
     note ? `_${note}_` : null,
