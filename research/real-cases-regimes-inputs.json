@@ -1,0 +1,446 @@
+{
+ "registered": "2026-12-15",
+ "rules": [
+  "Inputs are copied from research/real-cases-incident-regimes.json and are not edited after the runner first runs. Misses are reported, never fixed by editing inputs.",
+  "Dates have day precision. SEC: the determination is taken at 12:00 New York time and a filing counts if its EDGAR filing date is on or before the engine's deadline date. HIPAA and NYDFS: the clock starts at 00:00 UTC on the stated date; a notice on the deadline day itself is 'borderline' and counts as consistent with a finding of on time, never with late.",
+  "HIPAA uses the 60-day HHS notice for 500 or more people (the affected count is left unknown, so the engine keeps it, fail safe).",
+  "Traps: each SEC case is also scored with holidays ignored and from awareness, to show which naive methods would raise a false 'late'."
+ ],
+ "cases": [
+  {
+   "id": "navient-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-06-29",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "2026-06-08",
+   "filed": "2026-07-02",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-07-06"
+  },
+  {
+   "id": "adapthealth-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-06-27",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "not stated as a date; threat actor communication received 2026-06-15",
+   "filed": "2026-07-02",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-07-02"
+  },
+  {
+   "id": "amgen-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-07-29",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "July 2026 (month only)",
+   "filed": "2026-07-31",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-08-04"
+  },
+  {
+   "id": "astrana-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-09-22",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "not stated (\"recently became aware\")",
+   "filed": "2026-09-23",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-09-28"
+  },
+  {
+   "id": "ibc-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-12-02",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "2026-11-26",
+   "filed": "2026-12-08",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-12-08"
+  },
+  {
+   "id": "irhythm-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-06-10",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "2026-06-08",
+   "filed": "2026-06-15",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-06-16"
+  },
+  {
+   "id": "carecloud-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-03-24",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "2026-03-16",
+   "filed": "2026-03-27",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-03-30"
+  },
+  {
+   "id": "bitcoindepot-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-04-06",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "2026-03-23",
+   "filed": "2026-04-08",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-04-10"
+  },
+  {
+   "id": "westpharma-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-05-07",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "2026-05-04",
+   "filed": "2026-05-11",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-05-13"
+  },
+  {
+   "id": "cbfinancial-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-05-07",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "2026-05-05",
+   "filed": "2026-05-11",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-05-13"
+  },
+  {
+   "id": "crimsonwine-sec-2024",
+   "regime": "us-sec-8k",
+   "determined": "2024-07-25",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "2024-06-30",
+   "filed": "2024-07-25",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2024-07-31"
+  },
+  {
+   "id": "marinemax-sec-2024",
+   "regime": "us-sec-8k",
+   "determined": "2024-03-10",
+   "triggerBasis": "stated_in_8k",
+   "awareness": "2024-03-10",
+   "filed": "2024-03-12",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2024-03-14"
+  },
+  {
+   "id": "englobal-sec-2024",
+   "regime": "us-sec-8k",
+   "determined": "2024-11-25",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2024-11-25",
+   "filed": "2024-12-02",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2024-12-02"
+  },
+  {
+   "id": "halliburton-sec-2024",
+   "regime": "us-sec-8k",
+   "determined": "2024-08-30",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2024-08-21",
+   "filed": "2024-09-03",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2024-09-06"
+  },
+  {
+   "id": "lee-sec-2025",
+   "regime": "us-sec-8k",
+   "determined": "2025-02-12",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2025-02-03",
+   "filed": "2025-02-18",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2025-02-19"
+  },
+  {
+   "id": "riverfinancial-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-06-19",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2026-06-19",
+   "filed": "2026-06-25",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-06-25"
+  },
+  {
+   "id": "microsoft-sec-2024",
+   "regime": "us-sec-8k",
+   "determined": "2024-01-17",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2024-01-12",
+   "filed": "2024-01-19",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2024-01-23"
+  },
+  {
+   "id": "krispykreme-sec-2024",
+   "regime": "us-sec-8k",
+   "determined": "2024-12-11",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2024-11-29",
+   "filed": "2024-12-11",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2024-12-17"
+  },
+  {
+   "id": "coupang-sec-2025",
+   "regime": "us-sec-8k",
+   "determined": "2025-12-15",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2025-11-18",
+   "filed": "2025-12-16",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2025-12-19"
+  },
+  {
+   "id": "att-sec-2024",
+   "regime": "us-sec-8k",
+   "skip": "Justice Department delay periods are not published, so the deadline cannot be computed"
+  },
+  {
+   "id": "dataio-sec-2025",
+   "regime": "us-sec-8k",
+   "determined": "2025-08-16",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2025-08-16",
+   "filed": "2025-08-21",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2025-08-21"
+  },
+  {
+   "id": "keytronic-sec-2024",
+   "regime": "us-sec-8k",
+   "determined": "2024-05-06",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2024-05-06",
+   "filed": "2024-05-10",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2024-05-10"
+  },
+  {
+   "id": "unfi-sec-2025",
+   "regime": "us-sec-8k",
+   "determined": "2025-06-21",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2025-06-05",
+   "filed": "2025-06-26",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2025-06-26"
+  },
+  {
+   "id": "coinbase-sec-2025",
+   "regime": "us-sec-8k",
+   "determined": "2025-05-14",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2025-05-11",
+   "filed": "2025-05-15",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2025-05-20"
+  },
+  {
+   "id": "bostonscientific-sec-2026",
+   "regime": "us-sec-8k",
+   "determined": "2026-09-07",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2026-08-25",
+   "filed": "2026-09-08",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2026-09-11"
+  },
+  {
+   "id": "vf-sec-2023",
+   "regime": "us-sec-8k",
+   "determined": "2023-12-15",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2023-12-13",
+   "filed": "2023-12-18",
+   "expect": "on_time",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2023-12-21"
+  },
+  {
+   "id": "metamaterials-sec-2024",
+   "regime": "us-sec-8k",
+   "determined": "2024-07-25",
+   "triggerBasis": "cover_page_date",
+   "awareness": "2024-07-25",
+   "filed": "2024-08-01",
+   "expect": "late",
+   "expectSource": "our own arithmetic in the research file (no SEC finding exists on any of these filings)",
+   "researchDeadline": "2024-07-31"
+  },
+  {
+   "id": "presence-hhs-2017",
+   "regime": "us-hipaa",
+   "start": "2013-10-22",
+   "notified": "2014-01-31",
+   "expect": "late",
+   "expectSource": "the regulator's published finding"
+  },
+  {
+   "id": "jackson-hhs-2019",
+   "regime": "us-hipaa",
+   "start": "2013-01-14",
+   "notified": "2013-08-22",
+   "expect": "late",
+   "expectSource": "the regulator's published finding",
+   "note": "OCR states the report was due on or before 15 March 2013",
+   "regulatorDeadline": "2013-03-15"
+  },
+  {
+   "id": "osu-chs-hhs-2022",
+   "regime": "us-hipaa",
+   "start": "2017-11-07",
+   "notified": "2018-01-05",
+   "expect": "late",
+   "expectSource": "the regulator's published finding",
+   "note": "Only the malware date is published; OCR also cites earlier access from 25 Sep 2016 (a should-have-known finding)"
+  },
+  {
+   "id": "solara-hhs-2025",
+   "regime": "us-hipaa",
+   "start": "2019-06-28",
+   "notified": "2019-11-13",
+   "expect": "late",
+   "expectSource": "the regulator's published finding"
+  },
+  {
+   "id": "lvhn-hhs-2026",
+   "regime": "us-hipaa",
+   "start": "2023-02-04",
+   "notified": "2023-05-15",
+   "expect": "late",
+   "expectSource": "the regulator's published finding"
+  },
+  {
+   "id": "carnival-nydfs-2022",
+   "regime": "us-ny-dfs",
+   "start": "2019-05-22",
+   "notified": "2020-04-20",
+   "expect": "late",
+   "expectSource": "the regulator's published finding"
+  },
+  {
+   "id": "healthplex-nydfs-2025",
+   "regime": "us-ny-dfs",
+   "start": "2021-11-24",
+   "notified": "2022-04-08",
+   "expect": "late",
+   "expectSource": "the regulator's published finding"
+  },
+  {
+   "id": "farmers-nydfs-2025",
+   "regime": "us-ny-dfs",
+   "start": "2021-02-05",
+   "notified": "2021-03-19",
+   "expect": "late",
+   "expectSource": "the regulator's published finding",
+   "note": "The later of the two dates in the order is used (benefit of the doubt)"
+  },
+  {
+   "id": "infinity-nydfs-2025",
+   "regime": "us-ny-dfs",
+   "start": "2021-02-09",
+   "notified": "2021-04-14",
+   "expect": "late",
+   "expectSource": "the regulator's published finding"
+  },
+  {
+   "id": "delta-dental-nydfs-2026",
+   "regime": "us-ny-dfs",
+   "start": "2023-07-06",
+   "notified": "2023-12-15",
+   "expect": "late",
+   "expectSource": "the regulator's published finding",
+   "note": "The later date (exfiltration determined) is used"
+  },
+  {
+   "id": "travelers-nydfs-2024",
+   "regime": "us-ny-dfs",
+   "start": "2021-11-12",
+   "notified": "2021-11-15",
+   "expect": "on_time",
+   "expectSource": "the regulator's published finding",
+   "note": "Negative control: from the vendor notice (11 Nov) it would look late; DFS did not find it late"
+  },
+  {
+   "id": "residential-mortgage-nydfs-2021",
+   "regime": "us-ny-dfs",
+   "skip": "never notified within 72 hours"
+  },
+  {
+   "id": "national-securities-nydfs-2021",
+   "regime": "us-ny-dfs",
+   "skip": "never notified"
+  },
+  {
+   "id": "vision-upright-mri-hhs-2025",
+   "regime": "us-hipaa",
+   "skip": "individuals never notified"
+  },
+  {
+   "id": "coinbase-nydfs-2023",
+   "regime": "us-ny-dfs",
+   "skip": "no discovery date published"
+  },
+  {
+   "id": "rocket-mortgage-nydfs-2026",
+   "regime": "us-ny-dfs",
+   "skip": "seven events, notified only after a DFS examination"
+  },
+  {
+   "id": "pih-hhs-2025",
+   "regime": "us-hipaa",
+   "skip": "discovery date not published"
+  },
+  {
+   "id": "syracuse-asc-hhs-2025",
+   "regime": "us-hipaa",
+   "skip": "discovery date not published"
+  },
+  {
+   "id": "westernunion-fma-dora-2026",
+   "regime": "eu-dora",
+   "skip": "the FMA publishes no incident dates"
+  },
+  {
+   "id": "nis2-no-public-decision",
+   "regime": "eu-nis2",
+   "skip": "no public decision found"
+  },
+  {
+   "id": "certin-no-public-decision",
+   "regime": "in-cert-in",
+   "skip": "no public enforcement found"
+  }
+ ]
+}

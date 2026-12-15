@@ -1,0 +1,1774 @@
+[
+  {
+    "id": "navient-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Navient Corporation",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2026-06-08",
+      "awareness_quote": "On June 8, 2026, the Company became aware of a cybersecurity incident involving a third-party law firm",
+      "materiality_determination": "2026-06-29",
+      "determination_quote": "the Company determined the incident to be material on June 29, 2026",
+      "cover_page_date_of_earliest_event": "June 29, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-07-02",
+      "edgar_accepted": "2026-07-02 16:15:27 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-06-29",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2026-07-06",
+      "deadline_if_holidays_ignored": "2026-07-03",
+      "federal_holidays_in_window": [
+        "2026-07-03"
+      ],
+      "business_days_used": 3,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2026-06-12",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1593538/000114036126027441/ef20077249_8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1593538/000114036126027441/0001140361-26-027441-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Explicit materiality date (Monday). Window contains the Independence Day holiday observed Friday 3 July 2026 (4 July 2026 is a Saturday), so the deadline is Monday 6 July; filed on day 3. Third-party (law firm) incident: 21 days between awareness and determination."
+  },
+  {
+    "id": "adapthealth-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "AdaptHealth Corp.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "not stated as a date; threat actor communication received 2026-06-15",
+      "awareness_quote": "On June 15, 2026, the Company received a communication from a threat actor claiming to have obtained certain data",
+      "materiality_determination": "2026-06-27",
+      "determination_quote": "on June 27, 2026, the Company determined that the incident is material",
+      "cover_page_date_of_earliest_event": "June 27, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-07-02",
+      "edgar_accepted": "2026-07-02 16:01:45 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-06-27",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2026-07-02",
+      "deadline_if_holidays_ignored": "2026-07-02",
+      "federal_holidays_in_window": [],
+      "business_days_used": 4,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1725255/000110465926080297/ahco-20260627x8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1725255/000110465926080297/0001104659-26-080297-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Determination on a Saturday: the 4 business days run Mon 29 Jun to Thu 2 Jul. Filed on the last allowed day. Good weekend-start test."
+  },
+  {
+    "id": "amgen-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Amgen Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "July 2026 (month only)",
+      "awareness_quote": "In July 2026, Amgen Inc. (the \"Company\") identified unauthorized activity involving data stored in cloud environments",
+      "materiality_determination": "2026-07-29",
+      "determination_quote": "On July 29, 2026, ... the Company determined that this incident is material.",
+      "cover_page_date_of_earliest_event": "July 29, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-07-31",
+      "edgar_accepted": "2026-07-31 16:03:44 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-07-29",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2026-08-04",
+      "deadline_if_holidays_ignored": "2026-08-04",
+      "federal_holidays_in_window": [],
+      "business_days_used": 2,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/318154/000031815426000119/amgn-20260729.htm",
+      "https://www.sec.gov/Archives/edgar/data/318154/000031815426000119/0000318154-26-000119-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Explicit materiality date; awareness given only as a month."
+  },
+  {
+    "id": "astrana-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Astrana Health, Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "not stated (\"recently became aware\")",
+      "awareness_quote": "Astrana Health, Inc. (the \"Company\") recently became aware that its subsidiary Astrana Health Management, Inc. detected unusual activity",
+      "materiality_determination": "2026-09-22",
+      "determination_quote": "the Company has determined that the incident is material as of September 22, 2026",
+      "cover_page_date_of_earliest_event": "September 22, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-09-23",
+      "edgar_accepted": "2026-09-23 07:30:13 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-09-22",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2026-09-28",
+      "deadline_if_holidays_ignored": "2026-09-28",
+      "federal_holidays_in_window": [],
+      "business_days_used": 1,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1083446/000110465926109813/asth-20260922x8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1083446/000110465926109813/0001104659-26-109813-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Explicit materiality date; filed next morning."
+  },
+  {
+    "id": "ibc-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "International Bancshares Corporation",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2026-11-26",
+      "awareness_quote": "On November 26, 2026, International Bancshares Corporation ... became aware of a cybersecurity incident",
+      "materiality_determination": "2026-12-02",
+      "determination_quote": "On December 2, 2026, after considering the information then available ... the Company determined that the Incident is material",
+      "cover_page_date_of_earliest_event": "December 2, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-12-08",
+      "edgar_accepted": "2026-12-08 16:39:18 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-12-02",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2026-12-08",
+      "deadline_if_holidays_ignored": "2026-12-08",
+      "federal_holidays_in_window": [],
+      "business_days_used": 4,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2026-12-02",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/315709/000110465926135614/iboc-20261202x8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/315709/000110465926135614/0001104659-26-135614-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Awareness fell on Thanksgiving Day (26 Nov 2026). Determination Wednesday 2 Dec; deadline Tuesday 8 Dec; filed on the last allowed day."
+  },
+  {
+    "id": "irhythm-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "iRhythm Holdings, Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2026-06-08",
+      "awareness_quote": "On June 8, 2026, iRhythm Holdings, Inc. (the \"Company\") identified unauthorized activity",
+      "materiality_determination": "2026-06-10",
+      "determination_quote": "On June 10, 2026, the Company determined that the incident is material in light of the volume of the potentially affected data.",
+      "cover_page_date_of_earliest_event": "June 10, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-06-15",
+      "edgar_accepted": "2026-06-15 16:30:17 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-06-10",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2026-06-16",
+      "deadline_if_holidays_ignored": "2026-06-16",
+      "federal_holidays_in_window": [],
+      "business_days_used": 3,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2026-06-12",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1388658/000138865826000055/irtc-20260610.htm",
+      "https://www.sec.gov/Archives/edgar/data/1388658/000138865826000055/0001388658-26-000055-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Explicit determination (Wednesday); filed Monday, business day 3."
+  },
+  {
+    "id": "carecloud-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "CareCloud, Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2026-03-16",
+      "awareness_quote": "On March 16, 2026, CareCloud, Inc. (the \"Company\") experienced a temporary network disruption",
+      "materiality_determination": "2026-03-24",
+      "determination_quote": "On March 24, 2026, the Company nevertheless determined that the incident is material",
+      "cover_page_date_of_earliest_event": "March 24, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-03-27",
+      "edgar_accepted": "2026-03-27 17:00:09 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-03-24",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2026-03-30",
+      "deadline_if_holidays_ignored": "2026-03-30",
+      "federal_holidays_in_window": [],
+      "business_days_used": 3,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2026-03-20",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1582982/000149315226013239/form8-k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1582982/000149315226013239/0001493152-26-013239-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Explicit determination 8 days after the incident; filed business day 3, accepted 17:00 (before the 17:30 EDGAR cut-off, so same filing date)."
+  },
+  {
+    "id": "bitcoindepot-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Bitcoin Depot Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2026-03-23",
+      "awareness_quote": "On March 23, 2026, Bitcoin Depot Inc. (the \"Company\") discovered that an unauthorized party gained access",
+      "materiality_determination": "2026-04-06",
+      "determination_quote": "On April 6, 2026, the Company nevertheless determined that the incident is material",
+      "cover_page_date_of_earliest_event": "April 6, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-04-08",
+      "edgar_accepted": "2026-04-08 16:39:27 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-04-06",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2026-04-10",
+      "deadline_if_holidays_ignored": "2026-04-10",
+      "federal_holidays_in_window": [],
+      "business_days_used": 2,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2026-03-27",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1901799/000119312526147772/btm-20260406.htm",
+      "https://www.sec.gov/Archives/edgar/data/1901799/000119312526147772/0001193125-26-147772-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Explicit determination 14 days after discovery. If counted from discovery, the 4-business-day deadline would have been 27 March and the filing would look late; counted from determination it is on time. Good Friday (3 Apr 2026) is not a federal holiday."
+  },
+  {
+    "id": "westpharma-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "West Pharmaceutical Services, Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2026-05-04",
+      "awareness_quote": "Upon initial detection of an intrusion on May 4, 2026",
+      "materiality_determination": "2026-05-07",
+      "determination_quote": "On May 7, 2026, West Pharmaceutical Services, Inc. (the \"Company\") determined that the Company has experienced a material cybersecurity attack",
+      "cover_page_date_of_earliest_event": "May 7, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-05-11",
+      "edgar_accepted": "2026-05-11 17:06:38 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-05-07",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2026-05-13",
+      "deadline_if_holidays_ignored": "2026-05-13",
+      "federal_holidays_in_window": [],
+      "business_days_used": 2,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2026-05-08",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/105770/000010577026000068/wst-20260507.htm",
+      "https://www.sec.gov/Archives/edgar/data/105770/000010577026000068/0000105770-26-000068-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Explicit determination (Thursday); filed Monday. 8-K/A filed 2026-05-20."
+  },
+  {
+    "id": "cbfinancial-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "CB Financial Services, Inc. (Community Bank)",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2026-05-05",
+      "awareness_quote": "On May 5, 2026, Community Bank ... became aware of an internal incident involving the handling of certain non-public customer information using an unauthorized artificial intelligence-based software application.",
+      "materiality_determination": "2026-05-07",
+      "determination_quote": "on May 7, 2026, the Company determined the event to be material",
+      "cover_page_date_of_earliest_event": "May 7, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-05-11",
+      "edgar_accepted": "2026-05-11 16:15:31 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-05-07",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2026-05-13",
+      "deadline_if_holidays_ignored": "2026-05-13",
+      "federal_holidays_in_window": [],
+      "business_days_used": 2,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2026-05-11",
+      "verdict_if_counted_from_awareness": "on time"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1605301/000160530126000021/cbfv-20260507.htm",
+      "https://www.sec.gov/Archives/edgar/data/1605301/000160530126000021/0001605301-26-000021-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Explicit determination; incident is an employee using an unauthorized AI tool with customer data (not an external attack)."
+  },
+  {
+    "id": "crimsonwine-sec-2024",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Crimson Wine Group, Ltd",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2024-06-30",
+      "awareness_quote": "on June 30, 2024, the Company detected a cybersecurity incident",
+      "materiality_determination": "2024-07-25",
+      "determination_quote": "On July 25, 2024, the Company determined that the cybersecurity incident has likely had a material impact on the Company's business operations.",
+      "cover_page_date_of_earliest_event": "July 25, 2024"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2024-07-25",
+      "edgar_accepted": "2024-07-25 17:27:01 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2024-07-25",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2024-07-31",
+      "deadline_if_holidays_ignored": "2024-07-31",
+      "federal_holidays_in_window": [],
+      "business_days_used": 0,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2024-07-05",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1562151/000156215124000032/cwgl-20240725.htm",
+      "https://www.sec.gov/Archives/edgar/data/1562151/000156215124000032/0001562151-24-000032-index.htm"
+    ],
+    "confidence": "primary-confirmed",
+    "notes": "Initial (non-1.05) 8-K filed 5 July 2024 per the text; Item 1.05 filed the same day as the determination, accepted 3 minutes before the 17:30 cut-off."
+  },
+  {
+    "id": "marinemax-sec-2024",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "MarineMax, Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2024-03-10",
+      "awareness_quote": "MarineMax, Inc. (the \"Company\") determined on March 10, 2024, that it experienced a \"cybersecurity incident\"",
+      "materiality_determination": "2024-03-10",
+      "determination_quote": "determined on March 10, 2024, that it experienced a \"cybersecurity incident,\" as defined in applicable Securities and Exchange Commission rules",
+      "cover_page_date_of_earliest_event": "March 10, 2024"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2024-03-12",
+      "edgar_accepted": "2024-03-12 16:42:10 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2024-03-10",
+      "trigger_basis": "stated_in_8k",
+      "deadline_4_business_days": "2024-03-14",
+      "deadline_if_holidays_ignored": "2024-03-14",
+      "federal_holidays_in_window": [],
+      "business_days_used": 2,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2024-03-14",
+      "verdict_if_counted_from_awareness": "on time"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1057060/000095017024030041/hzo-20240310.htm",
+      "https://www.sec.gov/Archives/edgar/data/1057060/000095017024030041/0000950170-24-030041-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger partly inferred",
+    "notes": "Determination on a Sunday. The stated determination is that an incident occurred, not explicitly that it is material; cover-page date is the same day. 8-K/A filed 2024-04-01."
+  },
+  {
+    "id": "englobal-sec-2024",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "ENGlobal Corporation",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2024-11-25",
+      "awareness_quote": "On November 25, 2024, ENGlobal Corporation (the \"Company\") became aware of a cybersecurity incident.",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover page gives Date of earliest event reported: November 25, 2024",
+      "cover_page_date_of_earliest_event": "November 25, 2024"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2024-12-02",
+      "edgar_accepted": "2024-12-02 16:28:26 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2024-11-25",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2024-12-02",
+      "deadline_if_holidays_ignored": "2024-11-29",
+      "federal_holidays_in_window": [
+        "2024-11-28"
+      ],
+      "business_days_used": 4,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2024-12-02",
+      "verdict_if_counted_from_awareness": "on time"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/933738/000165495424015098/eng_8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/933738/000165495424015098/0001654954-24-015098-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "HOLIDAY TEST. Thanksgiving (28 Nov 2024) is in the window, so the deadline is Monday 2 Dec and the filing is on the last allowed day. An engine that ignores federal holidays gives 29 Nov and wrongly says late. Trigger date is the cover-page event date (inferred to be the determination date)."
+  },
+  {
+    "id": "halliburton-sec-2024",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Halliburton Company",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2024-08-21",
+      "awareness_quote": "on August 21, 2024, Halliburton Company (the \"Company\") became aware that an unauthorized third party gained access to certain of its systems.",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover page gives Date of earliest event reported: August 30, 2024",
+      "cover_page_date_of_earliest_event": "August 30, 2024"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2024-09-03",
+      "edgar_accepted": "2024-09-03 06:01:25 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2024-08-30",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2024-09-06",
+      "deadline_if_holidays_ignored": "2024-09-05",
+      "federal_holidays_in_window": [
+        "2024-09-02"
+      ],
+      "business_days_used": 1,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2024-08-27",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/45012/000004501224000052/hal-20240830.htm",
+      "https://www.sec.gov/Archives/edgar/data/45012/000004501224000052/0000045012-24-000052-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "Earlier 8-K disclosed the incident (text: \"As previously disclosed in a Current Report on Form 8-K\"). Item 1.05 cover date is Friday 30 Aug; Labor Day (2 Sep 2024) is in the window. Counted from awareness (21 Aug) the filing would look late; counted from the cover-page date it is on time."
+  },
+  {
+    "id": "lee-sec-2025",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Lee Enterprises, Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2025-02-03",
+      "awareness_quote": "On February 3, 2025, Lee Enterprises, Inc. (\"Lee\" or the \"Company\") experienced a systems outage caused by a cybersecurity attack.",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover page gives Date of Report (Date of earliest event reported): February 12, 2025",
+      "cover_page_date_of_earliest_event": "February 12, 2025"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2025-02-18",
+      "edgar_accepted": "2025-02-14 18:18:25 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2025-02-12",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2025-02-19",
+      "deadline_if_holidays_ignored": "2025-02-18",
+      "federal_holidays_in_window": [
+        "2025-02-17"
+      ],
+      "business_days_used": 3,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2025-02-07",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/58361/000162828025005855/lee-20250212.htm",
+      "https://www.sec.gov/Archives/edgar/data/58361/000162828025005855/0001628280-25-005855-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "FILING-DATE TEST. Accepted Friday 14 Feb 2025 at 18:18, after the 17:30 cut-off, so EDGAR dated it Tuesday 18 Feb (Monday 17 Feb was Presidents Day). On time either way (deadline 19 Feb). An engine must use the EDGAR filing date, not the acceptance timestamp, and skip the holiday."
+  },
+  {
+    "id": "riverfinancial-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "River Financial Corporation (River Bank & Trust)",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2026-06-19",
+      "awareness_quote": "River identified the activity on or about June 19, 2026, and determined that ransomware had been deployed",
+      "materiality_determination": null,
+      "determination_quote": "not stated; River says \"River has not yet determined whether the incident is reasonably likely to materially impact its business\"; cover gives Date of earliest event reported: June 19, 2026",
+      "cover_page_date_of_earliest_event": "June 19, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-06-25",
+      "edgar_accepted": "2026-06-25 16:52:09 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-06-19",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2026-06-25",
+      "deadline_if_holidays_ignored": "2026-06-25",
+      "federal_holidays_in_window": [],
+      "business_days_used": 4,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2026-06-25",
+      "verdict_if_counted_from_awareness": "on time"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1641601/000119312526282946/ck0001641601-20260619.htm",
+      "https://www.sec.gov/Archives/edgar/data/1641601/000119312526282946/0001193125-26-282946-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "HOLIDAY TEST. Trigger day is Juneteenth (Fri 19 Jun 2026, federal holiday); the 4 business days run 22 to 25 Jun; filed on the last day. River filed under 1.05 before determining materiality, so the trigger is the cover date, not a materiality determination. Four 8-K/As followed (6, 10, 17, 30 Jul 2026)."
+  },
+  {
+    "id": "microsoft-sec-2024",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Microsoft Corporation",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2024-01-12",
+      "awareness_quote": "On January 12, 2024, Microsoft (the \"Company\" or \"we\") detected that beginning in late November 2023, a nation-state associated threat actor had gained access",
+      "materiality_determination": null,
+      "determination_quote": "not stated; \"The Company has not yet determined whether the incident is reasonably likely to materially impact\"; cover gives January 17, 2024",
+      "cover_page_date_of_earliest_event": "January 17, 2024"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2024-01-19",
+      "edgar_accepted": "2024-01-19 16:39:35 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2024-01-17",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2024-01-23",
+      "deadline_if_holidays_ignored": "2024-01-23",
+      "federal_holidays_in_window": [],
+      "business_days_used": 2,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2024-01-19",
+      "verdict_if_counted_from_awareness": "on time"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/789019/000119312524011295/d708866d8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/789019/000119312524011295/0001193125-24-011295-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "HOLIDAY TEST (from detection). Counted from detection (Fri 12 Jan) with MLK Day (15 Jan 2024) skipped, the deadline is Fri 19 Jan, the filing day; ignoring the holiday gives 18 Jan (false late). Microsoft filed under 1.05 without a materiality determination."
+  },
+  {
+    "id": "krispykreme-sec-2024",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Krispy Kreme, Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2024-11-29",
+      "awareness_quote": "On November 29, 2024, Krispy Kreme, Inc. (the \"Company\") was notified regarding unauthorized activity on a portion of its information technology systems.",
+      "materiality_determination": null,
+      "determination_quote": "not stated; XBRL cover date (DocumentPeriodEndDate) is December 11, 2024",
+      "cover_page_date_of_earliest_event": "December 11, 2024"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2024-12-11",
+      "edgar_accepted": "2024-12-11 06:06:35 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2024-12-11",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2024-12-17",
+      "deadline_if_holidays_ignored": "2024-12-17",
+      "federal_holidays_in_window": [],
+      "business_days_used": 0,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2024-12-05",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1857154/000185715424000123/dnut-20241211.htm",
+      "https://www.sec.gov/Archives/edgar/data/1857154/000185715424000123/0001857154-24-000123-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "AWARENESS-VS-DETERMINATION TEST. Counted from awareness (29 Nov, the day after Thanksgiving) the deadline would be 5 Dec and the filing would look 4 business days late; the rule runs from the materiality determination, which the 8-K does not date (cover date = filing date)."
+  },
+  {
+    "id": "coupang-sec-2025",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Coupang, Inc. (Coupang Corp., Korean subsidiary)",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2025-11-18",
+      "awareness_quote": "On November 18, 2025, Coupang Corp. ... became aware of a cybersecurity incident involving unauthorized access to customer accounts",
+      "materiality_determination": null,
+      "determination_quote": "not stated; XBRL cover date is December 15, 2025",
+      "cover_page_date_of_earliest_event": "December 15, 2025"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2025-12-16",
+      "edgar_accepted": "2025-12-16 16:13:34 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2025-12-15",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2025-12-19",
+      "deadline_if_holidays_ignored": "2025-12-19",
+      "federal_holidays_in_window": [],
+      "business_days_used": 1,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2025-11-24",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1834584/000183458425000196/cpng-20251215.htm",
+      "https://www.sec.gov/Archives/edgar/data/1834584/000183458425000196/0001834584-25-000196-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "About 4 weeks between awareness and the cover-page date; filed next day. 8-K/A filed 2025-12-29. The same incident had Korean regulatory reporting (not checked here)."
+  },
+  {
+    "id": "att-sec-2024",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "AT&T Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2024-04-19",
+      "awareness_quote": "On April 19, 2024, AT&T Inc. (\"AT&T\") learned that a threat actor claimed to have unlawfully accessed and copied AT&T call logs.",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover/period of report is May 6, 2024",
+      "cover_page_date_of_earliest_event": "May 6, 2024"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2024-07-12",
+      "edgar_accepted": "2024-07-12 06:25:23 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_per_company_statement_with_DOJ_delay",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2024-05-06",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2024-05-10",
+      "deadline_if_holidays_ignored": "2024-05-10",
+      "federal_holidays_in_window": [],
+      "business_days_used": 46,
+      "verdict": "not computable: the DOJ delay periods are not published in the 8-K; without the delay the filing would be 46 business days after the cover date",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2024-04-25",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/732717/000073271724000046/t-20240506.htm",
+      "https://www.sec.gov/Archives/edgar/data/732717/000073271724000046/0000732717-24-000046-index.htm"
+    ],
+    "confidence": "primary-confirmed; delay periods not published",
+    "notes": "NATIONAL-SECURITY DELAY TEST (Item 1.05(c)). Text: \"On May 9, 2024, and again on June 5, 2024, the U.S. Department of Justice determined that, under Item 1.05(c) of Form 8-K, a delay in providing public disclosure was warranted. AT&T is now timely filing this report.\" Without the delay the deadline from the cover date would be 10 May 2024. The 8-K does not state the length of each DOJ delay, so our engine cannot reproduce \"timely\" without that input. AT&T also says the incident is not reasonably likely to be material."
+  },
+  {
+    "id": "dataio-sec-2025",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Data I/O Corporation",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2025-08-16",
+      "awareness_quote": "On August 16, 2025, Data I/O Corporation (the \"Company\") experienced a ransomware incident",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover gives August 16, 2025; text says the incident \"does not appear to have had a material impact\"",
+      "cover_page_date_of_earliest_event": "August 16, 2025"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2025-08-21",
+      "edgar_accepted": "2025-08-21 17:20:05 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2025-08-16",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2025-08-21",
+      "deadline_if_holidays_ignored": "2025-08-21",
+      "federal_holidays_in_window": [],
+      "business_days_used": 4,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2025-08-21",
+      "verdict_if_counted_from_awareness": "on time"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/351998/000165495425009925/daio_8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/351998/000165495425009925/0001654954-25-009925-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "Trigger on a Saturday; deadline Thu 21 Aug; accepted 17:20 on the last day (10 minutes before the cut-off)."
+  },
+  {
+    "id": "keytronic-sec-2024",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Key Tronic Corporation",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2024-05-06",
+      "awareness_quote": "On May 6, 2024, Key Tronic Corporation (the \"Company\") detected unauthorized third party access",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover gives May 6, 2024",
+      "cover_page_date_of_earliest_event": "May 6, 2024"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2024-05-10",
+      "edgar_accepted": "2024-05-09 20:17:42 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2024-05-06",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2024-05-10",
+      "deadline_if_holidays_ignored": "2024-05-10",
+      "federal_holidays_in_window": [],
+      "business_days_used": 4,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2024-05-10",
+      "verdict_if_counted_from_awareness": "on time"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/719733/000071973324000015/ktcc-20240506.htm",
+      "https://www.sec.gov/Archives/edgar/data/719733/000071973324000015/0000719733-24-000015-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "Accepted Thu 9 May at 20:17 (after 17:30), so EDGAR filing date is Fri 10 May, the last allowed day."
+  },
+  {
+    "id": "unfi-sec-2025",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "United Natural Foods, Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2025-06-05",
+      "awareness_quote": "on June 5, 2025, United Natural Foods, Inc. (the \"Company\") became aware of unauthorized activity on certain information technology (IT) systems.",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover gives June 21, 2025; text: \"management believes that the incident is reasonably likely to have a material impact\"",
+      "cover_page_date_of_earliest_event": "June 21, 2025"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2025-06-26",
+      "edgar_accepted": "2025-06-26 16:46:51 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2025-06-21",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2025-06-26",
+      "deadline_if_holidays_ignored": "2025-06-26",
+      "federal_holidays_in_window": [],
+      "business_days_used": 4,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2025-06-11",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1020859/000102085925000036/unfi-20250621.htm",
+      "https://www.sec.gov/Archives/edgar/data/1020859/000102085925000036/0001020859-25-000036-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "First disclosed in an 8-K filed 9 June 2025 (per the text; item not checked). Item 1.05 cover date is a Saturday; deadline Thu 26 Jun; filed on the last allowed day."
+  },
+  {
+    "id": "coinbase-sec-2025",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Coinbase Global, Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2025-05-11",
+      "awareness_quote": "On May 11, 2025, Coinbase, Inc. ... received an email communication from an unknown threat actor claiming to have obtained information about certain Coinbase customer accounts",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover gives May 14, 2025",
+      "cover_page_date_of_earliest_event": "May 14, 2025"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2025-05-15",
+      "edgar_accepted": "2025-05-15 06:52:12 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2025-05-14",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2025-05-20",
+      "deadline_if_holidays_ignored": "2025-05-20",
+      "federal_holidays_in_window": [],
+      "business_days_used": 1,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2025-05-15",
+      "verdict_if_counted_from_awareness": "on time"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000094/coin-20250514.htm",
+      "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000094/0001679788-25-000094-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "Extortion email on a Sunday; on time from either the email date or the cover date."
+  },
+  {
+    "id": "bostonscientific-sec-2026",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Boston Scientific Corporation",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2026-08-25",
+      "awareness_quote": "on August 25, 2026, Boston Scientific Corporation (the \"Company\") identified a cybersecurity incident",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover gives September 7, 2026; text: \"the Company has determined that the incident is likely to have a material impact\"",
+      "cover_page_date_of_earliest_event": "September 7, 2026"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2026-09-08",
+      "edgar_accepted": "2026-09-08 06:15:57 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2026-09-07",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2026-09-11",
+      "deadline_if_holidays_ignored": "2026-09-11",
+      "federal_holidays_in_window": [],
+      "business_days_used": 1,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2026-08-31",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/885725/000088572526000059/bsx-20260907.htm",
+      "https://www.sec.gov/Archives/edgar/data/885725/000088572526000059/0000885725-26-000059-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "Cover date is Labor Day (7 Sep 2026). Earlier 8-K filed 26 Aug 2026 (per text)."
+  },
+  {
+    "id": "vf-sec-2023",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "V.F. Corporation",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2023-12-13",
+      "awareness_quote": "On December 13, 2023, VF Corporation (\"VF\" or the \"Company\") detected unauthorized occurrences on a portion of its information technology (IT) systems.",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover gives December 15, 2023",
+      "cover_page_date_of_earliest_event": "December 15, 2023"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2023-12-18",
+      "edgar_accepted": "2023-12-18 06:37:32 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "on_time_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2023-12-15",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2023-12-21",
+      "deadline_if_holidays_ignored": "2023-12-21",
+      "federal_holidays_in_window": [],
+      "business_days_used": 1,
+      "verdict": "on time",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2023-12-19",
+      "verdict_if_counted_from_awareness": "on time"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/103379/000095012323011228/d659095d8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/103379/000095012323011228/0000950123-23-011228-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger inferred from cover page",
+    "notes": "Filed on 18 Dec 2023, the day Item 1.05 took effect for most registrants. 8-K/A filed 2024-01-18."
+  },
+  {
+    "id": "metamaterials-sec-2024",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05; General Instruction B.1 (file within four business days after the registrant determines the incident is material)",
+    "entity": "Meta Materials Inc.",
+    "country": "US",
+    "aware_or_determined_at": {
+      "awareness_or_detection": "2024-07-25",
+      "awareness_quote": "On July 25, 2024, Meta Materials Inc. (the \"Company\") became aware that its website, email system and other related information technology (IT) systems were significantly disrupted",
+      "materiality_determination": null,
+      "determination_quote": "not stated; cover gives July 25, 2024; text says the action \"does not appear to have had a material impact\"",
+      "cover_page_date_of_earliest_event": "July 25, 2024"
+    },
+    "notified_at": {
+      "edgar_filing_date": "2024-08-01",
+      "edgar_accepted": "2024-08-01 16:30:49 (EDGAR acceptance time, US Eastern)"
+    },
+    "regulator_finding": "none: no SEC action on the timing of this filing found; record-only case",
+    "outcome": "apparent_late_by_record",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": {
+      "trigger_date_used": "2024-07-25",
+      "trigger_basis": "cover_page_date",
+      "deadline_4_business_days": "2024-07-31",
+      "deadline_if_holidays_ignored": "2024-07-31",
+      "federal_holidays_in_window": [],
+      "business_days_used": 5,
+      "verdict": "late",
+      "note": "computed by us from the dates above and the US federal holiday calendar (OPM); not stated by the SEC or the company",
+      "deadline_if_counted_from_awareness": "2024-07-31",
+      "verdict_if_counted_from_awareness": "late (but the rule does not run from awareness)"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1431959/000095017024089345/mmat-20240725.htm",
+      "https://www.sec.gov/Archives/edgar/data/1431959/000095017024089345/0000950170-24-089345-index.htm"
+    ],
+    "confidence": "primary-confirmed; trigger unknown",
+    "notes": "NEGATIVE-LOOKING CASE, NO FINDING. If the cover date (25 Jul, Thu) were the trigger, the deadline is Wed 31 Jul and the filing (1 Aug) is 1 business day late. But the company did not say it determined materiality, so the true trigger is unknown; the SEC took no action that we found. Use only as a flag test, not as ground truth."
+  },
+  {
+    "id": "sec-item105-enforcement-search",
+    "regime": "SEC Form 8-K Item 1.05",
+    "law_article": "Form 8-K Item 1.05",
+    "entity": "(none found)",
+    "country": "US",
+    "aware_or_determined_at": null,
+    "notified_at": null,
+    "regulator_finding": "No SEC enforcement action charging a late Item 1.05 filing was found (searched SEC press releases and news coverage to Dec 2026). The nearest actions are the 22 Oct 2024 settled orders against Unisys ($4,000,000), Avaya ($1,000,000), Check Point ($995,000) and Mimecast ($990,000) for misleading cyber disclosures about the SolarWinds-related compromise; the press release does not mention Item 1.05 or filing timing, and the conduct predates Item 1.05.",
+    "outcome": "no_public_decision_found",
+    "fine": null,
+    "decision_date": null,
+    "sources": [
+      "https://www.sec.gov/newsroom/press-releases/2024-174",
+      "https://www.sec.gov/newsroom/speeches-statements/peirce-uyeda-statement-solarwinds-102224"
+    ],
+    "confidence": "search result; absence cannot be proven",
+    "notes": "So every SEC row in this file is a record-only check (8-K text plus EDGAR filing date), not a regulator verdict."
+  },
+  {
+    "id": "presence-hhs-2017",
+    "regime": "HIPAA breach notification (60 days)",
+    "law_article": "HIPAA Breach Notification Rule, 45 C.F.R. 164.404 (individuals), 164.406 (media), 164.408 (HHS; 500+ individuals): without unreasonable delay and no later than 60 calendar days after discovery",
+    "entity": "Presence Health (Presence St. Joseph Medical Center)",
+    "country": "US",
+    "regulator": "HHS Office for Civil Rights (OCR)",
+    "aware_or_determined_at": {
+      "discovery": "2013-10-22",
+      "quote": "date of discovery 22 October 2013 (resolution agreement)"
+    },
+    "notified_at": {
+      "hhs": "2014-01-31",
+      "individuals": "101 days after discovery per agreement",
+      "media": "106 days after discovery per agreement"
+    },
+    "regulator_finding": "late: HHS notified 101 calendar days after discovery; first OCR action for untimely breach notice",
+    "outcome": "late",
+    "fine": {
+      "amount": 475000,
+      "currency": "USD",
+      "type": "settlement"
+    },
+    "decision_date": "2017-01-09",
+    "computed_check": {
+      "deadline_60_days": "2013-12-21",
+      "days_after_discovery": 101,
+      "days_late": 41,
+      "note": "computed by us"
+    },
+    "sources": [
+      "https://web.archive.org/web/2017id_/https://www.hhs.gov/sites/default/files/presence-ra-cap.pdf",
+      "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/presence/index.html"
+    ],
+    "quote": "did not notify HHS until January 31, 2014, which was 101 calendar days",
+    "confidence": "primary-confirmed",
+    "notes": "Same case as presence-hhs-2017 in real-cases.json, repeated here so the HIPAA set is complete."
+  },
+  {
+    "id": "jackson-hhs-2019",
+    "regime": "HIPAA breach notification (60 days)",
+    "law_article": "HIPAA Breach Notification Rule, 45 C.F.R. 164.404 (individuals), 164.406 (media), 164.408 (HHS; 500+ individuals): without unreasonable delay and no later than 60 calendar days after discovery",
+    "entity": "Jackson Health System (Miami, FL)",
+    "country": "US",
+    "regulator": "HHS Office for Civil Rights (OCR)",
+    "aware_or_determined_at": {
+      "discovery": "2012-12 / 2013-01-14",
+      "quote": "NPD para 35: \"A JHS employee discovered a loss of paper records ... in December 2012 and reported the matter to a JHS supervisor on or before December 31, 2012.\" Para 36: \"On January 14, 2013, a JHS employee reported to a JHS supervisor that two boxes of emergency room patient records went missing\""
+    },
+    "notified_at": {
+      "hhs": "2013-08-22 (addendum covering the December 2012 loss: 2016-06-07)"
+    },
+    "regulator_finding": "late: \"JHS failed to provide timely and accurate notification to the Secretary of HHS\" (164.408); OCR says the report \"was due to HHS on or before March 15, 2013\"",
+    "outcome": "late",
+    "fine": {
+      "amount": 2154000,
+      "currency": "USD",
+      "type": "civil money penalty (covers all violations, not only notification)"
+    },
+    "decision_date": "2019-10-23",
+    "computed_check": {
+      "deadline_stated_by_ocr": "2013-03-15",
+      "days_after_2013-01-14": 220,
+      "days_after_deadline": 160,
+      "note": "computed by us; inferred trigger 2013-01-14"
+    },
+    "sources": [
+      "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/jackson/index.html",
+      "https://www.hhs.gov/sites/default/files/jackson-health-system-notice-of-proposed-determination_508.pdf",
+      "https://www.hhs.gov/sites/default/files/jackson-health-system-notice-of-final-determination_508.pdf"
+    ],
+    "quote": "this Report was due to HHS on or before March 15, 2013",
+    "confidence": "primary-confirmed (read via browser; hhs.gov blocks plain fetches)",
+    "notes": "The NPD does not say which date the 60 days run from. 14 Jan 2013 + 60 days = 15 Mar 2013 exactly, so OCR appears to have counted from the 14 Jan report (our inference). The NPD text at para 39 is garbled but reads as \"160 days late\", which matches 15 Mar to 22 Aug 2013. Penalty for 164.408 counted as 31 days (22 Jul to 22 Aug 2013), a limitation-period effect, not the lateness."
+  },
+  {
+    "id": "osu-chs-hhs-2022",
+    "regime": "HIPAA breach notification (60 days)",
+    "law_article": "HIPAA Breach Notification Rule, 45 C.F.R. 164.404 (individuals), 164.406 (media), 164.408 (HHS; 500+ individuals): without unreasonable delay and no later than 60 calendar days after discovery",
+    "entity": "Oklahoma State University, Center for Health Sciences (OSU-CHS)",
+    "country": "US",
+    "regulator": "HHS Office for Civil Rights (OCR)",
+    "aware_or_determined_at": {
+      "discovery": "not published for the November 2017 malware; 2016-09-25 for earlier access",
+      "quote": "Agreement: \"OSU-CHS reported that on November 7, 2017, an unauthorized third party gained access to an OSU-CHS web server by uploading malware.\" and \"OSU-CHS later reported that, on September 25, 2016, it discovered that an unauthorized user had previously accessed the same server, with the first date of access occurring on March 9, 2016.\""
+    },
+    "notified_at": {
+      "hhs": "2018-01-05",
+      "individuals": "not published",
+      "media": "not published"
+    },
+    "regulator_finding": "late: press release cites \"failure to provide timely breach notification to affected individuals and HHS\"; agreement lists noncompliance with 164.404 and 164.408",
+    "outcome": "late",
+    "fine": {
+      "amount": 875000,
+      "currency": "USD",
+      "type": "settlement"
+    },
+    "decision_date": "2022-07-14",
+    "computed_check": {
+      "days_from_2017-11-07": 59,
+      "days_from_2016-09-25": 467,
+      "note": "computed by us"
+    },
+    "sources": [
+      "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/osu-ra-cap/index.html",
+      "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/osu/index.html"
+    ],
+    "quote": "failure to provide timely breach notification to affected individuals and HHS",
+    "confidence": "primary-confirmed (press release read from HHS web archive)",
+    "notes": "CONSTRUCTIVE-DISCOVERY TEST. Counted from the incident date first reported (7 Nov 2017) the HHS report on 5 Jan 2018 is day 59, which looks on time; OCR still found it untimely. The published discovery date (25 Sep 2016, earlier access to the same server) is 467 days before the report. OCR does not say which date it used (our inference: the 2016 discovery)."
+  },
+  {
+    "id": "solara-hhs-2025",
+    "regime": "HIPAA breach notification (60 days)",
+    "law_article": "HIPAA Breach Notification Rule, 45 C.F.R. 164.404 (individuals), 164.406 (media), 164.408 (HHS; 500+ individuals): without unreasonable delay and no later than 60 calendar days after discovery",
+    "entity": "Solara Medical Supplies, LLC",
+    "country": "US",
+    "regulator": "HHS Office for Civil Rights (OCR)",
+    "aware_or_determined_at": {
+      "discovery": "2019-06-28",
+      "quote": "\"Following its discovery of a breach of PHI on June 28, 2019\" (agreement)"
+    },
+    "notified_at": {
+      "hhs": "2019-11-13 (second report 2020-01-17 for misaddressed letters)",
+      "individuals": "not published",
+      "media": "not published"
+    },
+    "regulator_finding": "late to individuals (164.404), media (164.406) and HHS (164.408): \"Solara did not provide timely notification to each individual ... in no case later than 60 calendar days after discovery of the breach\"",
+    "outcome": "late",
+    "fine": {
+      "amount": 3000000,
+      "currency": "USD",
+      "type": "settlement (signed 2024-12-11)"
+    },
+    "decision_date": "2025-01-14",
+    "computed_check": {
+      "deadline_60_days": "2019-08-27",
+      "days_after_discovery": 138,
+      "days_late": 78,
+      "note": "computed by us"
+    },
+    "sources": [
+      "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/solara-ra-cap/index.html",
+      "https://www.hhs.gov/about/news/2025/01/14/hhs-office-civil-rights-settles-hipaa-phishing-cybersecurity-investigation-solara-medical-supplies-3000000.html"
+    ],
+    "quote": "failed to provide timely breach notification to individuals, HHS, and the media",
+    "confidence": "primary-confirmed (read via browser)",
+    "notes": "Cleanest HIPAA case: explicit discovery date and HHS report date."
+  },
+  {
+    "id": "pih-hhs-2025",
+    "regime": "HIPAA breach notification (60 days)",
+    "law_article": "HIPAA Breach Notification Rule, 45 C.F.R. 164.404 (individuals), 164.406 (media), 164.408 (HHS; 500+ individuals): without unreasonable delay and no later than 60 calendar days after discovery",
+    "entity": "PIH Health, Inc. (California)",
+    "country": "US",
+    "regulator": "HHS Office for Civil Rights (OCR)",
+    "aware_or_determined_at": {
+      "discovery": "not published (breach occurred 2019-06-11 to 2019-06-21)",
+      "quote": "agreement: \"breach occurred between June 11 and June 21, 2019\""
+    },
+    "notified_at": {
+      "hhs": "2020-01-10",
+      "individuals": "not published",
+      "media": "not published"
+    },
+    "regulator_finding": "late: \"Failure to notify affected individuals, the HHS Secretary, and the media of a breach of unsecured protected health information within 60 days of its discovery\"",
+    "outcome": "late",
+    "fine": {
+      "amount": 600000,
+      "currency": "USD",
+      "type": "settlement (signed 2025-01-28)"
+    },
+    "decision_date": "2025-04-23",
+    "computed_check": {
+      "days_from_2019-06-21": 203,
+      "note": "computed by us; discovery date unknown"
+    },
+    "sources": [
+      "https://www.hhs.gov/press-room/ocr-hipaa-racap-pih.html",
+      "https://www.hhs.gov/sites/default/files/ocr-hipaa-racap-pih.pdf"
+    ],
+    "quote": "within 60 days of discovery of the breach (see 45 C.F.R. 164.404(a))",
+    "confidence": "primary-confirmed (read via browser)",
+    "notes": "Discovery date not published, so the engine can only be checked loosely: HHS report is 203 days after the last breach day."
+  },
+  {
+    "id": "syracuse-asc-hhs-2025",
+    "regime": "HIPAA breach notification (60 days)",
+    "law_article": "HIPAA Breach Notification Rule, 45 C.F.R. 164.404 (individuals), 164.406 (media), 164.408 (HHS; 500+ individuals): without unreasonable delay and no later than 60 calendar days after discovery",
+    "entity": "Syracuse ASC, LLC (Specialty Surgery Center of Central New York)",
+    "country": "US",
+    "regulator": "HHS Office for Civil Rights (OCR)",
+    "aware_or_determined_at": {
+      "discovery": "not published (breach 2021-03-14 to 2021-03-31)",
+      "quote": "agreement: breach \"from March 14, 2021, through March 31, 2021\""
+    },
+    "notified_at": {
+      "hhs": "2021-10-14",
+      "individuals": "not published",
+      "media": "not published"
+    },
+    "regulator_finding": "late: \"Syracuse failed to provide notification to the individuals affected by the breach in a timely manner. See 45 C.F.R. 164.404(b).\" and the same for the Secretary (164.408(b))",
+    "outcome": "late",
+    "fine": {
+      "amount": 250000,
+      "currency": "USD",
+      "type": "settlement (signed 2025-04-02 and 2025-04-17)"
+    },
+    "decision_date": "2025-07-23",
+    "computed_check": {
+      "days_from_2021-03-31": 197,
+      "note": "computed by us; discovery date unknown"
+    },
+    "sources": [
+      "https://www.hhs.gov/press-room/ocr-hipaa-racap-syracuse-asc.html",
+      "https://www.hhs.gov/sites/default/files/ocr-hipaa-racap-syracuse-asc.pdf"
+    ],
+    "quote": "failed to timely notify affected individuals and the Secretary of the breach",
+    "confidence": "primary-confirmed (read via browser)",
+    "notes": "Discovery date not published (ransomware)."
+  },
+  {
+    "id": "vision-upright-mri-hhs-2025",
+    "regime": "HIPAA breach notification (60 days)",
+    "law_article": "HIPAA Breach Notification Rule, 45 C.F.R. 164.404 (individuals), 164.406 (media), 164.408 (HHS; 500+ individuals): without unreasonable delay and no later than 60 calendar days after discovery",
+    "entity": "Vision Upright MRI, LLC (San Jose, CA)",
+    "country": "US",
+    "regulator": "HHS Office for Civil Rights (OCR)",
+    "aware_or_determined_at": {
+      "discovery": "not published",
+      "quote": "none"
+    },
+    "notified_at": {
+      "hhs": "not published",
+      "individuals": "not made before the agreement (CAP requires notice within 60 days of the Effective Date)",
+      "media": "not published"
+    },
+    "regulator_finding": "late / not notified: \"VUM failed to notify affected individuals of a breach within 60 days of discovery of the breach (see 45 C.F.R. 164.404(a))\"; 21,778 individuals",
+    "outcome": "not_notified",
+    "fine": {
+      "amount": null,
+      "currency": "USD",
+      "type": "settlement",
+      "note": "press release says \"paid $5,000\"; agreement says \"$25,000 (Resolution Amount)\": conflict on HHS pages, unresolved"
+    },
+    "decision_date": "2025-05-15",
+    "computed_check": null,
+    "sources": [
+      "https://www.hhs.gov/press-room/hhs-hipaa-investigate-vum.html",
+      "https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/hhs-ocr-hipaa-racap-vum/index.html"
+    ],
+    "quote": "failed to complete timely breach notification, within 60 days of discovering the breach, to the 21,778 individuals affected",
+    "confidence": "primary-confirmed (read via browser)",
+    "notes": "Unsecured PACS server. No dates published apart from OCR notifying VUM of its investigation on 1 Dec 2020. Use as a \"never notified\" control."
+  },
+  {
+    "id": "lvhn-hhs-2026",
+    "regime": "HIPAA breach notification (60 days)",
+    "law_article": "HIPAA Breach Notification Rule, 45 C.F.R. 164.404 (individuals), 164.406 (media), 164.408 (HHS; 500+ individuals): without unreasonable delay and no later than 60 calendar days after discovery",
+    "entity": "Lehigh Valley Health Network (LVHN), Pennsylvania",
+    "country": "US",
+    "regulator": "HHS Office for Civil Rights (OCR)",
+    "aware_or_determined_at": {
+      "discovery": "2023-02-04",
+      "quote": "press release: \"on February 4, 2023, LVHN discovered suspicious activity in their IT system that was subsequently determined to be ransomware\" (agreement says only \"in February 2023\")"
+    },
+    "notified_at": {
+      "hhs": "2023-05-15",
+      "individuals": "began March 2023 (no completion date)",
+      "media": "not published"
+    },
+    "regulator_finding": "late: \"LVHN failed to timely notify affected individuals of a breach ... See 45 C.F.R. 164.404(b)\" and \"failed to timely notify the Secretary ... 164.408(b)\"",
+    "outcome": "late",
+    "fine": {
+      "amount": 800000,
+      "currency": "USD",
+      "type": "settlement (signed 2026-10-08 and 2026-10-09)"
+    },
+    "decision_date": "2026-10-29",
+    "computed_check": {
+      "deadline_60_days": "2023-04-05",
+      "days_after_discovery": 100,
+      "days_late": 40,
+      "note": "computed by us from the press-release discovery date"
+    },
+    "sources": [
+      "https://www.hhs.gov/press-room/hhs-ocr-settles-ransomware-investigation-lehigh-valley-health-network.html",
+      "https://www.hhs.gov/sites/default/files/ocr-ra-cap-lvhn.pdf"
+    ],
+    "quote": "LVHN failed to timely notify the Secretary of a breach of unsecured PHI",
+    "confidence": "primary-confirmed (read via browser)",
+    "notes": "OCR does not state a day count. Note the trigger may be the date the activity was determined to be ransomware, not 4 Feb; the agreement does not give that date."
+  },
+  {
+    "id": "carnival-nydfs-2022",
+    "regime": "NYDFS 23 NYCRR 500.17(a) (72 hours)",
+    "law_article": "23 NYCRR 500.17(a): notify the Superintendent within 72 hours of a determination that a reportable cybersecurity event has occurred",
+    "entity": "Carnival Corporation and subsidiaries",
+    "country": "US-NY",
+    "regulator": "New York State Department of Financial Services",
+    "aware_or_determined_at": {
+      "stated": "2019-05-22",
+      "quote": "became aware of suspicious email activity via a service desk ticket (order)"
+    },
+    "notified_at": "2020-04-20",
+    "regulator_finding": "late: aware May 2019 but did not notify DFS until April 2020",
+    "outcome": "late",
+    "fine": {
+      "amount": 5000000,
+      "currency": "USD",
+      "note": "covers several violations, not only late notice"
+    },
+    "decision_date": "2022-06-23",
+    "computed_check": null,
+    "sources": [
+      "https://www.dfs.ny.gov/system/files/documents/2022/06/ea20220623_carnival_co.pdf",
+      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202206241"
+    ],
+    "quote": "Though the Carnival Companies became aware of the First Cyber Event in May 2019",
+    "confidence": "primary-confirmed",
+    "notes": "Same case as carnival-nydfs-2022 in real-cases.json, repeated here for completeness."
+  },
+  {
+    "id": "residential-mortgage-nydfs-2021",
+    "regime": "NYDFS 23 NYCRR 500.17(a) (72 hours)",
+    "law_article": "23 NYCRR 500.17(a): notify the Superintendent within 72 hours of a determination that a reportable cybersecurity event has occurred",
+    "entity": "Residential Mortgage Services, Inc.",
+    "country": "US-NY",
+    "regulator": "New York State Department of Financial Services",
+    "aware_or_determined_at": {
+      "stated": "2019-03-06",
+      "quote": "\"On March 6, 2019, Residential Mortgage learned that the email account of an employee ... was compromised by an unauthorized intruder the prior day.\""
+    },
+    "notified_at": "no DFS notice date stated; first disclosed to DFS examiners about 18 months later; other state agencies notified by the last week of December 2020",
+    "regulator_finding": "late / not notified: unable to give notice \"to any state agency - including the Department within 72 hours\"; order recites the 72-hour rule of 500.17(a)(1) but has no numbered 500.17(a) violation paragraph",
+    "outcome": "not_notified",
+    "fine": {
+      "amount": 1500000,
+      "currency": "USD",
+      "note": "covers several violations, not only late notice"
+    },
+    "decision_date": "2021-03-03",
+    "computed_check": null,
+    "sources": [
+      "https://www.dfs.ny.gov/system/files/documents/2021/03/ea20210303_residential_mortgage_0.pdf",
+      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202103031"
+    ],
+    "quote": "Department licensees must notify DFS within 72 hours of a determination that a Cybersecurity Event requiring notice to another agency has occurred",
+    "confidence": "primary-confirmed",
+    "notes": "Order signature line reads \"this ___ day of , 2021\"; date taken from file name and press release."
+  },
+  {
+    "id": "national-securities-nydfs-2021",
+    "regime": "NYDFS 23 NYCRR 500.17(a) (72 hours)",
+    "law_article": "23 NYCRR 500.17(a): notify the Superintendent within 72 hours of a determination that a reportable cybersecurity event has occurred",
+    "entity": "National Securities Corporation",
+    "country": "US-NY",
+    "regulator": "New York State Department of Financial Services",
+    "aware_or_determined_at": {
+      "stated": "2018-04-12 and 2019-03-06 (two events)",
+      "quote": "\"On April 12, 2018, National Securities' IT department identified emails from the Chief Financial Officer that were being forwarded by rule to an external account.\" and \"on March 6, 2019, National Securities learned that an unauthorized threat actor gained access\""
+    },
+    "notified_at": "never notified DFS for either event (notified four state attorneys general; for the second event also IRS, SEC, FBI and a sheriff)",
+    "regulator_finding": "violation: \"The Company failed to timely notify the Department of the April 2018 Cyber Event, in violation of 23 NYCRR 500.17(a)\" (same for the March 2019 event)",
+    "outcome": "not_notified",
+    "fine": {
+      "amount": 3000000,
+      "currency": "USD",
+      "note": "covers several violations, not only late notice"
+    },
+    "decision_date": "2021-04-12",
+    "computed_check": null,
+    "sources": [
+      "https://www.dfs.ny.gov/system/files/documents/2021/04/ea20210412_national_securities_corp.pdf",
+      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202104141"
+    ],
+    "quote": "The Company failed to timely notify the Department of the April 2018 Cyber Event",
+    "confidence": "primary-confirmed",
+    "notes": "Signed 9 and 12 April 2021. Two events, both never reported."
+  },
+  {
+    "id": "coinbase-nydfs-2023",
+    "regime": "NYDFS 23 NYCRR 500.17(a) (72 hours)",
+    "law_article": "23 NYCRR 500.17(a): notify the Superintendent within 72 hours of a determination that a reportable cybersecurity event has occurred",
+    "entity": "Coinbase, Inc.",
+    "country": "US-NY",
+    "regulator": "New York State Department of Financial Services",
+    "aware_or_determined_at": {
+      "stated": "not stated (event in about April 2021; reported to US Secret Service 2021-05-19)",
+      "quote": "order: duty to report \"within 72 hours of its being discovered\"; \"reported the same event to the United States Secret Service on May 19, 2021\""
+    },
+    "notified_at": "2021-09-17",
+    "regulator_finding": "violation: \"Coinbase failed to properly report a cybersecurity incident to the Department, in violation of 23 NYCRR 500.17\"",
+    "outcome": "late",
+    "fine": {
+      "amount": 50000000,
+      "currency": "USD",
+      "note": "covers several violations, not only late notice"
+    },
+    "decision_date": "2023-01-04",
+    "computed_check": {
+      "days_from_2021-05-19": 121,
+      "note": "computed by us; lower bound"
+    },
+    "sources": [
+      "https://www.dfs.ny.gov/system/files/documents/2023/01/ea20230104_coinbase.pdf",
+      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202301041"
+    ],
+    "quote": "Coinbase did not report this event to the Department until September 17, 2021, five months after the event occurred.",
+    "confidence": "primary-confirmed",
+    "notes": "Mainly a BSA/AML order: $50M penalty plus $50M compliance investment. Discovery date not stated; the Secret Service report date (19 May 2021) is a lower bound for awareness (our inference), giving at least 121 days."
+  },
+  {
+    "id": "healthplex-nydfs-2025",
+    "regime": "NYDFS 23 NYCRR 500.17(a) (72 hours)",
+    "law_article": "23 NYCRR 500.17(a): notify the Superintendent within 72 hours of a determination that a reportable cybersecurity event has occurred",
+    "entity": "Healthplex, Inc.",
+    "country": "US-NY",
+    "regulator": "New York State Department of Financial Services",
+    "aware_or_determined_at": {
+      "stated": "2021-11-24",
+      "quote": "\"Healthplex first became aware of the Cyber Event on November 24, 2021\""
+    },
+    "notified_at": "2022-04-08",
+    "regulator_finding": "violation: \"Healthplex failed to notify the Department of the Cyber Event within seventy-two hours, in violation of 23 NYCRR 500.17(a).\"",
+    "outcome": "late",
+    "fine": {
+      "amount": 2000000,
+      "currency": "USD",
+      "note": "covers several violations, not only late notice"
+    },
+    "decision_date": "2025-08-14",
+    "computed_check": {
+      "deadline_72h": "2021-11-27",
+      "days_after_awareness": 135,
+      "note": "computed by us; no hour given"
+    },
+    "sources": [
+      "https://www.dfs.ny.gov/system/files/documents/2025/08/Healthplex-Consent-Order_FINAL.pdf",
+      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20250814"
+    ],
+    "quote": "Healthplex reported the Cyber Event to the Department on April 8, 2022.",
+    "confidence": "primary-confirmed",
+    "notes": "Signed 6 and 14 Aug 2025. Clean case with both dates."
+  },
+  {
+    "id": "farmers-nydfs-2025",
+    "regime": "NYDFS 23 NYCRR 500.17(a) (72 hours)",
+    "law_article": "23 NYCRR 500.17(a): notify the Superintendent within 72 hours of a determination that a reportable cybersecurity event has occurred",
+    "entity": "Farmers Insurance Exchange",
+    "country": "US-NY",
+    "regulator": "New York State Department of Financial Services",
+    "aware_or_determined_at": {
+      "stated": "2021-02-05 (para 29) or 2021-02-01 (para 14)",
+      "quote": "para 29: \"Farmers determined NPI was exposed on the Consumer Tool on February 5, 2021\"; para 14: \"On February 1, 2021 ... Farmers identified suspicious spikes in quoting activity ... and subsequently determined that DLNs were exposed\""
+    },
+    "notified_at": "2021-03-19",
+    "regulator_finding": "violation: \"Farmers failed to timely notify the Department of the Cyber Event, in violation of 23 NYCRR 500.17(a).\"",
+    "outcome": "late",
+    "fine": {
+      "amount": 2775000,
+      "currency": "USD",
+      "note": "covers several violations, not only late notice"
+    },
+    "decision_date": "2025-10-14",
+    "computed_check": {
+      "days_from_2021-02-05": 42,
+      "days_from_2021-02-01": 46,
+      "note": "computed by us"
+    },
+    "sources": [
+      "https://www.dfs.ny.gov/system/files/documents/2025/10/ea20251014-co-farmers-ins-exchange.pdf",
+      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20251014"
+    ],
+    "quote": "did not submit a notice of the Cyber Event to the Department until March 19, 2021.",
+    "confidence": "primary-confirmed",
+    "notes": "Two candidate trigger dates in the same order; late either way (42 or 46 days). Auto-insurer prefill (driver licence number) batch."
+  },
+  {
+    "id": "infinity-nydfs-2025",
+    "regime": "NYDFS 23 NYCRR 500.17(a) (72 hours)",
+    "law_article": "23 NYCRR 500.17(a): notify the Superintendent within 72 hours of a determination that a reportable cybersecurity event has occurred",
+    "entity": "Infinity Insurance Company",
+    "country": "US-NY",
+    "regulator": "New York State Department of Financial Services",
+    "aware_or_determined_at": {
+      "stated": "2021-02-09",
+      "quote": "\"Infinity discovered the Cyber Event on February 9, 2021\""
+    },
+    "notified_at": "2021-04-14",
+    "regulator_finding": "violation: \"Infinity failed to timely notify the Department of the Cyber Event, in violation of 23 NYCRR 500.17(a).\"",
+    "outcome": "late",
+    "fine": {
+      "amount": 2250000,
+      "currency": "USD",
+      "note": "covers several violations, not only late notice"
+    },
+    "decision_date": "2025-10-14",
+    "computed_check": {
+      "deadline_72h": "2021-02-12",
+      "days_after_discovery": 64,
+      "note": "computed by us; trigger is discovery, determination date not separately stated"
+    },
+    "sources": [
+      "https://www.dfs.ny.gov/system/files/documents/2025/10/ea20251014-co-infinity-ins-company.pdf",
+      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20251014"
+    ],
+    "quote": "Infinity discovered the Cyber Event on February 9, 2021, but did not notify the Department until April 14, 2021.",
+    "confidence": "primary-confirmed",
+    "notes": "Same press release as Farmers; DFS says only these two of eight auto insurers failed to report timely."
+  },
+  {
+    "id": "delta-dental-nydfs-2026",
+    "regime": "NYDFS 23 NYCRR 500.17(a) (72 hours)",
+    "law_article": "23 NYCRR 500.17(a): notify the Superintendent within 72 hours of a determination that a reportable cybersecurity event has occurred",
+    "entity": "Delta Dental Insurance Company and Delta Dental of New York, Inc.",
+    "country": "US-NY",
+    "regulator": "New York State Department of Financial Services",
+    "aware_or_determined_at": {
+      "stated": "2023-06-01 (webshell) / by 2023-07-06 (exfiltration determined)",
+      "quote": "\"having identified the presence of a webshell on June 1, 2023, and having determined by July 6, 2023, that data had been exfiltrated\""
+    },
+    "notified_at": "2023-12-15",
+    "regulator_finding": "violation: \"The Companies failed to provide timely notice of the Cybersecurity Event to the Department, in violation of 23 NYCRR 500.17(a).\"",
+    "outcome": "late",
+    "fine": {
+      "amount": 2250000,
+      "currency": "USD",
+      "note": "covers several violations, not only late notice"
+    },
+    "decision_date": "2026-04-29",
+    "computed_check": {
+      "days_from_2023-06-01": 197,
+      "days_from_2023-07-06": 162,
+      "note": "computed by us"
+    },
+    "sources": [
+      "https://www.dfs.ny.gov/system/files/documents/2026/04/Delta-Dental-Consent-Order.pdf",
+      "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20260430"
+    ],
+    "quote": "the Companies did not notify the Department of the Cybersecurity Event until December 15, 2023.",
+    "confidence": "primary-confirmed",
+    "notes": "MOVEit-related. Two candidate triggers (detection vs determination of exfiltration); late from either (197 or 162 days). Good test of \"determination\" wording."
+  },
+  {
+    "id": "rocket-mortgage-nydfs-2026",
+    "regime": "NYDFS 23 NYCRR 500.17(a) (72 hours)",
+    "law_article": "23 NYCRR 500.17(a): notify the Superintendent within 72 hours of a determination that a reportable cybersecurity event has occurred",
+    "entity": "Rocket Mortgage, LLC",
+    "country": "US-NY",
+    "regulator": "New York State Department of Financial Services",
+    "aware_or_determined_at": {
+      "stated": "seven events, 2019-12-18 to 2021-08-08 (each with a stated discovery date)",
+      "quote": "e.g. \"Cybersecurity Event V108403 occurred and was discovered by Rocket Mortgage on December 18, 2019\"; V96006 \"occurred on August 8, 2021, and Rocket Mortgage discovered the unauthorized access to two email inboxes the same day\""
+    },
+    "notified_at": "six events: 2021-10-26 (after DFS found them in its October 2021 examination); V108403: 2022-05-23",
+    "regulator_finding": "violation: \"Rocket Mortgage failed to timely notify the Department of the Cybersecurity Events, in violation of 23 NYCRR 500.17(a).\"",
+    "outcome": "late",
+    "fine": {
+      "amount": 2000000,
+      "currency": "USD",
+      "note": "covers several violations, not only late notice"
+    },
+    "decision_date": "2026-11-19",
+    "computed_check": {
+      "shortest_gap_days": "79 (V96006: 2021-08-08 to 2021-10-26)",
+      "longest_gap_days": "887 (V108403)",
+      "note": "computed by us"
+    },
+    "sources": [
+      "https://www.dfs.ny.gov/system/files/documents/2026/11/ea20261119-order-rocket-mortgage.pdf",
+      "https://www.dfs.ny.gov/PR20261119"
+    ],
+    "quote": "The Company notified DFS on October 26, 2021.",
+    "confidence": "primary-confirmed",
+    "notes": "Multi-event case. Events: V96001 began 2020-01-06 (four accesses, each discovered within 24 h); V96002 2020-04-24; V96003 2020-06-29; V96004 occurred 2021-01-06, discovered 2021-01-08; V96005 2021-04-16; V96006 2021-08-08; all notified 2021-10-26. V108403 discovered 2019-12-18, reported 2022-05-23 (887 days). Signed 16 and 19 Nov 2026."
+  },
+  {
+    "id": "travelers-nydfs-2024",
+    "regime": "NYDFS 23 NYCRR 500.17(a) (72 hours)",
+    "law_article": "23 NYCRR 500.17(a): notify the Superintendent within 72 hours of a determination that a reportable cybersecurity event has occurred",
+    "entity": "The Travelers Indemnity Company",
+    "country": "US-NY",
+    "regulator": "New York State Department of Financial Services",
+    "aware_or_determined_at": {
+      "stated": "2021-11-11 (vendor notice) / 2021-11-12 (confirmed)",
+      "quote": "\"On November 11, 2021, Travelers' third-party pre-fill provider notified Travelers that there was a spike in household driver reports being accessed ... Travelers confirmed the report was accurate on November 12, 2021.\""
+    },
+    "notified_at": "2021-11-15",
+    "regulator_finding": "NOT found late: the order says Travelers \"reported a Cybersecurity Event to the Department as required by 23 NYCRR 500.17(b)\" [sic, as quoted] and lists no 500.17(a) timeliness violation",
+    "outcome": "on_time",
+    "fine": {
+      "amount": 1200000,
+      "currency": "USD",
+      "note": "covers several violations, not only late notice"
+    },
+    "decision_date": "2024-11-25",
+    "computed_check": {
+      "days_from_2021-11-11": 4,
+      "days_from_2021-11-12": 3,
+      "note": "computed by us"
+    },
+    "sources": [
+      "https://www.dfs.ny.gov/industry-guidance/enforcement-discipline/ea20241125-the-travelers-indemnity-company"
+    ],
+    "quote": "on November 15, 2021, The Travelers Indemnity Company reported a Cybersecurity Event to the Department",
+    "confidence": "primary-confirmed",
+    "notes": "NEGATIVE CONTROL / BOUNDARY. 4 calendar days after the vendor notice (Thu) but about 3 days after confirmation (Fri 12 Nov) to Mon 15 Nov; no hours given. An engine counting from first notice would say late; DFS did not. Penalty is for other violations (MFA etc.). Order cites \"500.17(b)\" for the notice, which looks like a citation slip in the order; we quote it as written."
+  },
+  {
+    "id": "westernunion-fma-dora-2026",
+    "regime": "EU DORA major ICT incident reporting (Art. 19(4); initial within 4 h of classification, max 24 h from awareness)",
+    "law_article": "Regulation (EU) 2022/2554 Art. 19(4) with Delegated Regulation (EU) 2025/301 Art. 5(1)(a)-(c)",
+    "entity": "Western Union International Bank GmbH",
+    "country": "AT",
+    "regulator": "Finanzmarktaufsicht (FMA), Austria",
+    "aware_or_determined_at": null,
+    "notified_at": null,
+    "regulator_finding": "late: \"repeated breaches of the reporting obligations pursuant to Article 19 (4) of Regulation (EU) 2022/2554 ... in conjunction with Article 5 (1) lits. a-c of Delegated Regulation (EU) 2025/301\"; \"The credit institution has made several delayed initial and intermediate reports in relation to such incidents.\" Penal order legally final.",
+    "outcome": "late",
+    "fine": {
+      "amount": 42000,
+      "currency": "EUR",
+      "note": null
+    },
+    "decision_date": "2026-07-14 (announcement date)",
+    "computed_check": null,
+    "sources": [
+      "https://www.fma.gv.at/en/announcement-fma-imposes-sanction-on-western-union-international-bank-gmbh-for-breaches-of-dora-notification-obligations/"
+    ],
+    "quote": "The credit institution has made several delayed initial and intermediate reports in relation to such incidents.",
+    "confidence": "primary-confirmed (FMA page read via a browser-based fetch; FMA blocks plain fetches)",
+    "notes": "Only DORA late-reporting decision found. No incident dates, classification times or report times are published, so it cannot be used to test the 4 h / 24 h arithmetic, only as proof that late DORA reports are sanctioned. FMA sanctions list checked back to March 2026; no other DORA sanction found there."
+  },
+  {
+    "id": "nis2-no-public-decision",
+    "regime": "EU NIS2 (24 h early warning, 72 h notification, Art. 23)",
+    "law_article": "Directive (EU) 2022/2555 Art. 23 and national transpositions",
+    "entity": "(none found)",
+    "country": "EU",
+    "aware_or_determined_at": null,
+    "notified_at": null,
+    "regulator_finding": "No published decision citing a late NIS2 early warning or notification was found (searched English, Italian ACN / D.Lgs. 138/2024 and Czech NUKIB sources). Closest primary item: a NUKIB freedom-of-information reply dated 3 June 2026 says one fine of CZK 110,000 was imposed under the NIS2-era Czech act (Act 264/2025 Sb., in force 1 Nov 2025) but names neither the entity nor the offence.",
+    "outcome": "no_public_decision_found",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": null,
+    "sources": [
+      "https://nukib.gov.cz/download/uredni_deska/odpovedi_106/2026_10_Informace-ke-kontrolni-a-sankcni-praxi-NUKIB.pdf"
+    ],
+    "confidence": "search result; absence cannot be proven",
+    "notes": "NIS1-era: UK second post-implementation review (27 Jul 2022) says no NIS penalty notices had been issued (https://www.gov.uk/government/publications/second-post-implementation-review-of-the-network-and-information-systems-regulations-2018/second-post-implementation-review-of-the-network-and-information-systems-regulations-2018). Czech NUKIB fines under the old Act 181/2014 are published only as totals (1 in 2021, 3 in 2022, 3 in 2023, 3 in 2024, 2 to 31 Oct 2025), so none can be tied to late notification."
+  },
+  {
+    "id": "certin-no-public-decision",
+    "regime": "India CERT-In Directions of 28 April 2022 (report within 6 hours)",
+    "law_article": "IT Act 2000 s.70B(6)/(7); CERT-In Directions No. 20(3)/2022-CERT-In",
+    "entity": "(none found)",
+    "country": "IN",
+    "aware_or_determined_at": null,
+    "notified_at": null,
+    "regulator_finding": "No public prosecution, penalty or named notice under s.70B(7) for late incident reporting was found.",
+    "outcome": "no_public_decision_found",
+    "fine": null,
+    "decision_date": null,
+    "computed_check": null,
+    "sources": [],
+    "confidence": "search result; absence cannot be proven",
+    "notes": "A MediaNama report of a CERT-In RTI reply says CERT-In \"has not sought status of compliance from all the entities\"; secondary only, primary reply not opened, so not relied on."
+  }
+]
