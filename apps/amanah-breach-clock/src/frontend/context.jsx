@@ -68,7 +68,7 @@ function App() {
         <Stack space="space.050">
           <Lozenge appearance={appearance}>{label}</Lozenge>
           <Strong>{next.remaining}</Strong>
-          <Text>{`Next: notify the regulator by ${next.deadlineLocal}`}</Text>
+          <Text>{`Next: ${next.stageLabel ? `${next.stageLabel} to the ${next.recipient}` : next.audience === "regulator" ? "notify the regulator" : "notify the individuals"} by ${next.deadlineLocal}`}</Text>
           <Text>{laws.join(", ")}</Text>
           <Button spacing="compact" isDisabled={busy} onClick={markNext}>
             {laws.length > 1 ? "Mark these filed" : "Mark filed"}

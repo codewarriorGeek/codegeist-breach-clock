@@ -85,3 +85,23 @@ describe("recording regime facts", () => {
     expect(() => applyRegimeFacts(incident, {}, settings, "a")).toThrow(/Nothing to record/);
   });
 });
+
+describe("a duty ticked after an incident started", () => {
+  const later = normaliseSettings({ ...DEMO_SETTINGS, regimes: ["eu-dora"], regimesSince: { "eu-dora": "2026-12-06T00:00:00Z" } });
+  const old = { ...base, startedAt: "2026-12-05T03:20:00Z" };
+  it("does not start clocks (or reminders) on older incidents until a person says yes", () => {
+    const v = assessIncident(later, old, NOW);
+    expect(v.clocks.some((c) => c.regimeId)).toBe(false);
+    expect(v.regimes[0]).toMatchObject({ id: "eu-dora", addedLater: true, reportable: null });
+    const yes = applyRegimeFacts(old, { regimeId: "eu-dora", reportable: true }, later, "a");
+    expect(assessIncident(later, yes, NOW).clocks.some((c) => c.regimeId === "eu-dora")).toBe(true);
+  });
+  it("applies fail safe to incidents started after it was ticked", () => {
+    const v = assessIncident(later, { ...base, awareAt: "2026-12-06T01:00:00Z", startedAt: "2026-12-06T01:05:00Z" }, new Date("2026-12-06T02:00:00Z"));
+    expect(v.clocks.some((c) => c.regimeId === "eu-dora")).toBe(true);
+  });
+  it("normaliseSettings keeps dates only for ticked duties", () => {
+    const s = normaliseSettings({ regimes: ["eu-nis2"], regimesSince: { "eu-nis2": "2026-12-15T10:00:00Z", "eu-dora": "2026-12-01T00:00:00Z", bad: 1 } });
+    expect(s.regimesSince).toEqual({ "eu-nis2": "2026-12-15T10:00:00Z" });
+  });
+});

@@ -152,7 +152,8 @@ function RegimeDuties({ view, incident, aware, timeZone, onUpdated }) {
       <Heading size="small">Reporting duties (organisation profile)</Heading>
       <Text>These follow who your organisation is, not where the data lives. Undecided counts as reportable, so no deadline is missed.</Text>
       {view.regimes.map((r) => {
-        const lz = r.reportable === false ? ["default", "Not reportable"] : r.reportable ? ["removed", "Reportable"] : ["moved", "Undecided: treated as reportable"];
+        const lz = r.reportable === false ? ["default", "Not reportable"] : r.reportable ? ["removed", "Reportable"]
+          : r.addedLater ? ["default", "Added to the profile after this incident started: decide"] : ["moved", "Undecided: treated as reportable"];
         return (
           <Box key={r.id}>
             <Stack space="space.050">

@@ -45,6 +45,8 @@ export const DEFAULT_SETTINGS = {
   factOwner: null,
   systems: [],
   regimes: [],
+  /** When each duty was ticked (set by saveSettingsRecord); see assessIncident. */
+  regimesSince: {},
   requireApproval: false,
 };
 
@@ -116,7 +118,9 @@ export function normaliseSettings(input) {
   }
   const factOwner = s.factOwner && /^[A-Za-z0-9:_-]{1,128}$/.test(String(s.factOwner)) ? String(s.factOwner) : null;
   return { markets, controllerCountry: controller, timeZone, incidentLabel, dpoContact,
-    noticeSpaceKey, factOwner, systems, regimes, requireApproval: Boolean(s.requireApproval) };
+    noticeSpaceKey, factOwner, systems, regimes, requireApproval: Boolean(s.requireApproval),
+    regimesSince: Object.fromEntries(regimes.filter((r) => typeof s.regimesSince?.[r] === "string"
+      && !Number.isNaN(Date.parse(s.regimesSince[r]))).map((r) => [r, s.regimesSince[r]])) };
 }
 
 function slug(text) {
@@ -282,10 +286,15 @@ export function assessIncident(settings, incident, now = new Date()) {
   // involved (HIPAA excepted), unless a person recorded that the incident is not reportable
   // under that law. Undecided counts as reportable: fail safe, as everywhere else.
   const regimeFacts = incident.regimes || {};
+  // A duty ticked after this incident started applies only once a person says it is reportable,
+  // so ticking a duty never floods older open incidents with overdue reminders.
+  const started = Date.parse(incident.startedAt || incident.awareAt || "") || 0;
   const regimes = (settings.regimes || []).map((id) => {
     const r = loadRegimes().find((x) => x.id === id);
     const f = regimeFacts[id] || {};
+    const since = Date.parse((settings.regimesSince || {})[id] || "") || 0;
     return {
+      addedLater: since > started,
       id, name: r.short_name, fullName: r.name, incidentTerm: r.incident_term,
       determinationTerm: r.determination_term, regulator: r.regulator, regulatorUrl: r.regulator_url,
       appliesTo: r.applies_to, needsPersonalData: r.needs_personal_data,
@@ -295,7 +304,7 @@ export function assessIncident(settings, incident, now = new Date()) {
     };
   });
   if (incident.awareAt) {
-    const active = regimes.filter((r) => r.reportable !== false).map((r) => r.id);
+    const active = regimes.filter((r) => (r.addedLater ? r.reportable === true : r.reportable !== false)).map((r) => r.id);
     const filedAt = Object.fromEntries(Object.entries(incident.done || {})
       .map(([k, d]) => [k.split(":")[0], d?.at || null]));
     const determinedAt = Object.fromEntries(regimes.map((r) => [r.id, r.determinedAt]));
@@ -459,7 +468,9 @@ export function clockFactsText(issue, incident, view) {
     lines.push("Reporting duties from the organisation profile:");
     for (const r of view.regimes) {
       const status = r.reportable === false ? "recorded as NOT reportable"
-        : r.reportable === true ? "recorded as reportable" : "not decided yet, so treated as reportable (fail safe)";
+        : r.reportable === true ? "recorded as reportable"
+          : r.addedLater ? "added to the profile after this incident started; no clock until a person records that it is reportable"
+            : "not decided yet, so treated as reportable (fail safe)";
       lines.push(`- ${r.name} (${r.incidentTerm}; report to ${r.regulator}): ${status}${r.determinedAt ? `; ${r.determinationTerm} at ${r.determinedAt.replace("T", " ").slice(0, 16)} UTC` : ""}.`);
     }
     if (view.regimes.some((r) => r.usesAffected)) lines.push(`People affected: ${view.affected ?? "not recorded"}.`);

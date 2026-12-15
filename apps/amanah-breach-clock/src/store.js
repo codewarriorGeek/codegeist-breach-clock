@@ -60,7 +60,12 @@ export async function getStoredSettings() {
 
 /** Save the settings and copy them to the Jira app property. Returns the normalised settings. */
 export async function saveSettingsRecord(raw) {
-  const settings = normaliseSettings(raw);
+  // Record when each reporting duty was first ticked (kept while it stays ticked).
+  const before = (await kvs.get("settings")) || {};
+  const now = new Date().toISOString();
+  const since = Object.fromEntries((raw?.regimes || []).map((id) => [id,
+    (before.regimes || []).includes(id) && before.regimesSince?.[id] ? before.regimesSince[id] : now]));
+  const settings = normaliseSettings({ ...raw, regimesSince: since });
   await kvs.set("settings", settings);
   if (JSON.stringify(settings).length <= PROPERTY_MAX) {
     await putJson(route`/rest/forge/1/app/properties/${SETTINGS_PROPERTY}`, settings, "the settings");
