@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public", "img")
 os.makedirs(out, exist_ok=True)
-for name, *_ in g.SHOTS:
+for name in [n for n, *_ in g.SHOTS] + ["dora-clocks", "dora-duties"]:
     p = os.path.join(g.RAW, name + ".png")
     if os.path.exists(p):
         im = Image.open(p).convert("RGB")

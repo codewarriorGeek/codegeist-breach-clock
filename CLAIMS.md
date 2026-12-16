@@ -25,6 +25,7 @@ Every number this project states, with the command that reproduces it. A claim t
 | Reporting-duty clocks (hours, calendar months, US business days with federal holidays and the 17:30 New York cutoff, 60 days after year end, DORA 24-hour cap and late classification) | 29 engine tests | `cd engine && npx vitest run test/regimes.test.ts` |
 | Pre-registered reporting-duty controls: expectations committed (e9ea9a2, 15 Dec 2026) before the runner existed | 11 of 12 as registered. All 12 registered deadlines match. R01 listed 3 DORA duties; the app shows a 4th with no fixed deadline (notice to clients, DORA Art. 19(3)), found in the word-for-word check after the controls were written. The expectation is not edited; the difference is pinned in the runner | `cd apps/amanah-breach-clock && npx vitest run test/controls-regimes.test.js` |
 | Tamper-evident history: SHA-256 chain, edits, removals and reordering detected, trimmed histories still checkable, closed-account erasure does not break it; four-eyes approval bound to the draft and its facts | 6 + 4 tests | `npx vitest run test/history.test.js test/approvals.test.js`; offline check: `node scripts/verify-history.mjs history.json` |
+| Video totals (proof card, 16 Dec 2026 cut) | 53 of 53 rules = 12 of 12 (privacy laws) + 41 of 41 (reporting duties); 49 of 51 real cases = 13 of 14 (EU and UK rulings) + 36 of 37 (SEC filings, HHS and NYDFS actions); 5,471 tests = 5,345 engine + 126 app | rows above |
 
 ### Errata (pre-registered files are not edited; corrections are recorded here)
 

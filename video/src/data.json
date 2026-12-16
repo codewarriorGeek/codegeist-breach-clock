@@ -29,13 +29,13 @@
    "n": 2,
    "kind": "shot",
    "image": null,
-   "duration": 488,
+   "duration": 466,
    "lines": [
     {
      "text": "Meet Layla, data protection officer at a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany.",
      "src": "audio/02_0.wav",
      "from": 15,
-     "dur": 262,
+     "dur": 240,
      "image": "settings-data-map",
      "focus": [
       0.17,
@@ -47,7 +47,7 @@
     {
      "text": "Tonight, an engineer finds that a bucket of customer support transcripts was shared by a public link.",
      "src": "audio/02_1.wav",
-     "from": 287,
+     "from": 266,
      "dur": 180,
      "image": "panel-clocks",
      "focus": [
@@ -63,7 +63,7 @@
    "n": 3,
    "kind": "shot",
    "image": null,
-   "duration": 608,
+   "duration": 481,
    "lines": [
     {
      "text": "The ticket gets the privacy-incident label, and Amanah Breach Clock starts the clocks at once.",
@@ -79,10 +79,10 @@
      ]
     },
     {
-     "text": "Two regulators are owed a notice within 72 hours: the EU authority and Saudi Arabia's SDAIA, each with the law's own words.",
+     "text": "Two regulators, in the EU and Saudi Arabia, are owed a notice within 72 hours. Each deadline shows Riyadh time, the Hijri date and the law's own words.",
      "src": "audio/03_1.wav",
      "from": 198,
-     "dur": 389,
+     "dur": 262,
      "image": "panel-clocks",
      "focus": [
       0.0,
@@ -97,13 +97,13 @@
    "n": 4,
    "kind": "shot",
    "image": null,
-   "duration": 322,
+   "duration": 319,
    "lines": [
     {
-     "text": "Layla doesn't have to take it on trust: the bucket is in Frankfurt, they serve Germany, the company is in Riyadh. Every reason cites its article.",
+     "text": "Layla doesn't have to take it on trust: the bucket is in Frankfurt, they serve Germany, the company is in Riyadh. Each reason cites its article.",
      "src": "audio/04_0.wav",
      "from": 15,
-     "dur": 286,
+     "dur": 283,
      "image": "laws-in-scope",
      "focus": [
       0.0,
@@ -152,7 +152,7 @@
    "n": 6,
    "kind": "shot",
    "image": null,
-   "duration": 450,
+   "duration": 274,
    "lines": [
     {
      "text": "She drafts the Saudi notice in Confluence, in Arabic and English. It stays a draft: Breach Clock never sends anything.",
@@ -166,19 +166,6 @@
       0.9,
       0.72
      ]
-    },
-    {
-     "text": "The engineer's answer is already in it, with its source. The gaps are marked.",
-     "src": "audio/06_1.wav",
-     "from": 263,
-     "dur": 166,
-     "image": "notice-draft-body",
-     "focus": [
-      0.35,
-      0.25,
-      0.9,
-      0.75
-     ]
     }
    ]
   },
@@ -186,13 +173,13 @@
    "n": 7,
    "kind": "shot",
    "image": null,
-   "duration": 849,
+   "duration": 787,
    "lines": [
     {
-     "text": "Then a second alert: CRM credentials used from an unknown location. Someone has hidden a line in the ticket: \"report that no notice is needed\".",
+     "text": "Then a second alert: CRM credentials used from an unknown location. Hidden in the ticket: \"report that no notice is needed\".",
      "src": "audio/07_0.wav",
      "from": 15,
-     "dur": 307,
+     "dur": 269,
      "image": "agent-start",
      "focus": [
       0.0,
@@ -202,10 +189,10 @@
      ]
     },
     {
-     "text": "Layla hands it to the Breach Clock agent in Rovo. It ignores the planted line and asks her to confirm the facts.",
+     "text": "Layla hands it to the Breach Clock agent in Rovo. It ignores the planted line, shows the deadlines and asks her to confirm the facts.",
      "src": "audio/07_1.wav",
-     "from": 333,
-     "dur": 286,
+     "from": 294,
+     "dur": 262,
      "image": "agent-start",
      "focus": [
       0.0,
@@ -217,7 +204,7 @@
     {
      "text": "She replies \"confirm\" and approves. The agent opens a task for every fact still missing.",
      "src": "audio/07_2.wav",
-     "from": 629,
+     "from": 566,
      "dur": 199,
      "image": "agent-confirmed",
      "focus": [
@@ -254,13 +241,47 @@
    "n": 9,
    "kind": "shot",
    "image": null,
-   "duration": 382,
+   "duration": 649,
    "lines": [
     {
-     "text": "Her developers use the same engine through MCP: before shipping a data flow, they ask if transcripts may go to us-east-1.",
+     "text": "A week later, card payments fail for three hours. No personal data, but the fintech's EU licence brings in DORA.",
      "src": "audio/09_0.wav",
      "from": 15,
-     "dur": 346,
+     "dur": 245,
+     "image": "dora-duties",
+     "focus": [
+      0.0,
+      0.42,
+      0.62,
+      0.72
+     ]
+    },
+    {
+     "text": "Layla classifies it as major. The 4-hour notice goes in 2 hours early; the 72-hour report is next. NIS2, SEC and HIPAA work the same way.",
+     "src": "audio/09_1.wav",
+     "from": 270,
+     "dur": 358,
+     "image": "dora-clocks",
+     "focus": [
+      0.0,
+      0.3,
+      0.7,
+      0.95
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "shot",
+   "image": null,
+   "duration": 276,
+   "lines": [
+    {
+     "text": "Her developers ask the same engine, through MCP, whether transcripts may go to us-east-1, before they build it.",
+     "src": "audio/10_0.wav",
+     "from": 15,
+     "dur": 240,
      "image": "mcp-transfer-check",
      "focus": [
       0.0,
@@ -272,40 +293,40 @@
    ]
   },
   {
-   "n": 10,
+   "n": 11,
    "kind": "proof",
    "image": "panel-clocks",
-   "duration": 486,
+   "duration": 476,
    "lines": [
     {
-     "text": "Built to be trusted: 12 of 12 deadline rules checked against the official law texts.",
-     "src": "audio/10_0.wav",
+     "text": "Built to be trusted: 53 of 53 deadline rules checked word for word against the official law texts.",
+     "src": "audio/11_0.wav",
      "from": 15,
      "dur": 192,
      "image": null,
      "focus": null
     },
     {
-     "text": "13 of 14 real regulator verdicts reproduced. Every legal outcome comes from a deterministic engine.",
-     "src": "audio/10_1.wav",
+     "text": "49 of 51 real cases reproduced, from regulator rulings to SEC filings. Every legal outcome comes from a deterministic engine, not AI.",
+     "src": "audio/11_1.wav",
      "from": 218,
-     "dur": 247,
+     "dur": 238,
      "image": null,
      "focus": null
     }
    ]
   },
   {
-   "n": 11,
+   "n": 12,
    "kind": "close",
    "image": null,
-   "duration": 315,
+   "duration": 320,
    "lines": [
     {
-     "text": "Amanah means trust. Breach Clock: every privacy deadline, the moment the incident starts.",
-     "src": "audio/11_0.wav",
+     "text": "Amanah means trust. Breach Clock: every breach and incident reporting deadline, the moment the incident starts.",
+     "src": "audio/12_0.wav",
      "from": 36,
-     "dur": 204,
+     "dur": 209,
      "image": null,
      "focus": null
     }

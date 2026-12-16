@@ -125,9 +125,9 @@ const Brand: React.FC<{ s: Scene; close?: boolean }> = ({ s, close }) => {
 };
 
 const PROOF: [string, string][] = [
-  ["12 of 12", "deadline rules checked against the official law texts"],
-  ["13 of 14", "real regulator verdicts reproduced"],
-  ["5,405", "automated tests pass (5,316 engine, 89 app)"],
+  ["53 of 53", "deadline rules checked word for word against the law"],
+  ["49 of 51", "real cases reproduced (rulings and filings)"],
+  ["5,471", "automated tests pass (5,345 engine, 126 app)"],
 ];
 
 const Proof: React.FC<{ s: Scene }> = ({ s }) => {
