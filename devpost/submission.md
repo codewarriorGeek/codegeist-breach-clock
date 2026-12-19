@@ -95,7 +95,9 @@ forge, jira, confluence, rovo, rovo-agents, rovo-mcp, javascript, react, forge-u
 
 ## Who it is for, and price
 
-Privacy leads, DPOs and security teams at companies serving customers in several countries: for example a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany (the demo company). Free on the Atlassian Marketplace; source code under the MIT License.
+Privacy leads, DPOs and security teams at companies serving customers in several countries: for example a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany (the demo company). Free today on the Atlassian Marketplace; source code under the MIT License.
+
+**Planned price** (after the hackathon, through Atlassian's own billing): free for sites of up to 10 users; larger sites pay USD 1.50 per user per month for the first 100 users, USD 1.00 for the next 150, USD 0.50 up to 1,000 and USD 0.25 above. A 100-person company pays USD 150 a month; a 1,000-person company about USD 675. That sits in the range of established compliance apps on the Marketplace (USD 1.20 to 1.80 per user at 100 users, public price lists read 19 Dec 2026) and under a third of the one other breach-reporting app's entry price (USD 4.90). Atlassian bills for every user on the site, not only the privacy team, so the price per user has to stay low. The buyer is the privacy or security lead, and the comparison they make is a missed deadline: Booking.com paid EUR 475,000 for a late notice.
 
 ---
 
