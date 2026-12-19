@@ -1,8 +1,8 @@
 # Amanah Breach Clock
 
-**Every privacy deadline, the moment the incident starts.** A Forge app for Jira and Confluence, by Awani LLC.
+**Every breach and incident reporting deadline, the moment the incident starts.** A Forge app for Jira and Confluence, by Awani LLC.
 
-When a Jira incident touches personal data, Breach Clock works out which privacy laws apply, why, and when each notice is due. It starts the clocks on the issue, reminds the team before each deadline and drafts the notices in Confluence for a person to review. It never sends anything.
+When a Jira incident starts, Breach Clock works out which laws apply, why, and when each notice is due: privacy laws when personal data is involved, and the reporting duties your organisation is under (for example EU DORA, EU NIS2, SEC 8-K, HIPAA). It starts the clocks on the issue, reminds the team before each deadline and drafts the notices in Confluence for a person to review. It never sends anything.
 
 *Engineering aid, not legal advice.*
 
@@ -23,22 +23,24 @@ Go to **Jira settings > Apps > Amanah Breach Clock** and fill in:
 | Time zone for deadlines (IANA) | For example `Asia/Riyadh` or `Europe/Berlin` |
 | Contact point for notices | Name, role and email that notices should give |
 | Confluence space key for notice drafts | The space where drafts are created (needed for "Draft notice") |
+| Reporting duties (who your organisation is) | Tick the duties that apply to your organisation: EU DORA, EU NIS2, SEC 8-K Item 1.05, HIPAA (covered entity or business associate), India CERT-In, NYDFS 500.17 |
+| Four-eyes rule (optional) | A second person must approve a notice draft before it can be marked filed |
 | Incident label | The label that starts the clocks (default `privacy-incident`) |
 | Fact tasks go to (privacy lead) | The person who gets the fact tasks |
 | Data Map | The systems that hold personal data, with their cloud regions and data categories |
 
 Click **Save settings**.
 
-To try it without real data, use **Judge mode: try it in one minute**: choose a project and click **Create demo incidents**. You get five fictional incidents covering every clock state and a fictional demo company.
+To try it without real data, use **Judge mode: try it in one minute**: choose a project and click **Create demo incidents**. You get six fictional incidents covering every clock state, one of them a DORA payment outage, and a fictional demo company.
 
 ## Use it on an incident
 
 1. **Start the clock.** Add the incident label to a Jira issue. The clocks start at once, counted from when the issue was created (fail-safe).
 2. **Confirm the details.** In the **Breach Clock** panel, click **Confirm details**, choose the affected systems and set the time you became aware. The deadlines are recalculated.
-3. **Read the clocks.** One clock per law and audience (regulator, individuals), with the deadline in your time zone, its status, and the official quote of the rule with its link and check date. Laws not in scope are listed too.
+3. **Read the clocks.** One clock per law and audience (regulator, individuals), and one per stage for staged duties such as DORA's initial, intermediate and final reports, with the deadline in your time zone, its status, and the official quote of the rule with its link and check date. Laws not in scope are listed too. Under **Reporting duties**, a person records whether the incident is reportable and when that was decided; an undecided duty counts as reportable, so no deadline is missed.
 4. **Get ready to file.** Under **Filing readiness**, see which facts each notice still needs and click **Ask for N missing fact(s)** to create a task for each. Answers are copied back when a task is done.
 5. **Draft the notice.** Click **Draft notice** on a clock. An unpublished Confluence draft is created with the items still to complete marked. Saudi PDPL drafts are in Arabic and English.
-6. **Record the filing.** After you file on the regulator's portal, click **Mark filed**. The margin before the deadline is recorded.
+6. **Record the filing.** After you file on the regulator's portal, click **Mark filed**. The margin before the deadline is recorded. The **History** shows every step with a tamper check, and you can search by the next deadline in JQL (`breachClockNextDue`).
 
 Reminders are posted on the issue 24 hours and 6 hours before each deadline, and when it is overdue.
 
@@ -61,9 +63,13 @@ With Rovo MCP enabled for your organisation, coding agents can call seven tools:
 
 ## Laws covered
 
-EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP and California. Every deadline rule was checked word for word against the official text on 7 December 2026.
+**Privacy laws** (apply by where the data and the people are): EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP and California.
 
-**Not covered:** NIS2, DORA, HIPAA, SEC cybersecurity disclosure (Form 8-K Item 1.05), other US state breach laws and sector rules. Confirm obligations with qualified counsel.
+**Reporting duties** (apply by who your organisation is, ticked in the settings): EU DORA, EU NIS2, SEC Form 8-K Item 1.05, US HIPAA for covered entities and for business associates, India CERT-In and NYDFS 23 NYCRR 500.17.
+
+Every deadline rule was checked word for word against the official text (privacy laws on 7 December 2026, reporting duties on 15 December 2026). The app shows the quote, the link and the check date on every clock.
+
+**Not covered:** other US state breach laws, UK NIS, national variations of NIS2, telecom and payment-card rules. DORA's weekend and bank-holiday relief is not applied (the earlier date is shown), and SEC closures outside federal holidays are not counted. Confirm obligations with qualified counsel.
 
 ## Support
 

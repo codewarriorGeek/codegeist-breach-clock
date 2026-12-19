@@ -27,7 +27,7 @@ TEMPLATE = """<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="Breach notification clocks for Jira: which privacy laws apply, why, and when each notice is due.">
+<meta name="description" content="Breach and incident reporting clocks for Jira: which laws apply, why, and when each notice is due.">
 <link rel="icon" href="/logo-144.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">

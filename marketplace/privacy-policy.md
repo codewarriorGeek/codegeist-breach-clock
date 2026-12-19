@@ -1,6 +1,6 @@
 # Amanah Breach Clock: privacy policy
 
-Effective 11 December 2026. Provider: Awani LLC (Ohio, USA). Contact: privacy@fawzai.com.
+Effective 11 December 2026, updated 19 December 2026. Provider: Awani LLC (Ohio, USA). Contact: privacy@fawzai.com.
 
 Amanah Breach Clock ("the app") is a Forge app for Jira and Confluence Cloud. This policy explains what
 data the app handles and where it stays.
@@ -13,9 +13,9 @@ services, and the developer receives none of your site's content.
 ## What the app reads
 
 - Jira issues you mark as privacy incidents (summary, description, labels, dates), to decide which
-  privacy laws apply and when each notice is due.
+  laws apply and when each notice is due.
 - The settings your admin enters (markets served, the Data Map of systems and regions, time zone,
-  the Confluence space for drafts, the fact owner).
+  the Confluence space for drafts, the fact owner, the reporting duties your organisation is under).
 - Confluence space information, to create notice drafts in the space your admin chose.
 
 ## What the app stores, and where
@@ -23,12 +23,13 @@ services, and the developer receives none of your site's content.
 All of it stays inside your Atlassian site:
 
 - Incident records and settings in Forge storage for your site. A record holds the facts your team
-  confirmed (affected systems, time of awareness), links to the notice drafts and fact tasks, the
+  confirmed (affected systems, time of awareness, whether each reporting duty applies and when that
+  was decided, the number of people affected if entered), links to the notice drafts and fact tasks, the
   answers your team gave in fact tasks (the text of the answering comment, up to 2,000 characters,
   which may contain personal data your team typed; restricted comments are never copied), and an
   audit history. The settings hold the contact point for notices (a name, role and email your admin
   enters). Records and settings contain the Atlassian account IDs of the people who started,
-  confirmed, drafted, filed or answered, of fact task assignees and of the privacy lead. No names,
+  confirmed, drafted, approved, filed or answered, of fact task assignees and of the privacy lead. No names,
   emails or other profile data from Atlassian accounts are stored. Once a week the app reports these
   account IDs to Atlassian's personal data reporting API and removes the IDs of closed accounts,
   leaving a note in the history.
