@@ -8,7 +8,7 @@ When a Jira incident touches personal data, or hits an organisation that must re
 
 | | |
 |---|---|
-| Demo video (under 5 minutes) | *link added when the video is published, by 19 Dec 2026* |
+| Demo video (2:56) | https://youtu.be/MixYW1U0Blc |
 | Install link for judges | In the private testing instructions on Devpost (Jira and Confluence; valid through judging) |
 | Open skill for any coding agent | https://github.com/codewarriorGeek/breach-clock-skill |
 | Evidence for every number below | [CLAIMS.md](CLAIMS.md) |
@@ -67,7 +67,7 @@ What each step should look like is in the [screenshots](#screenshots) above.
 | **Design** | One panel on the issue that answers "who, why, by when" first, then the details. A judge mode that fills a site in one click. Every clock shows its source quote. Drafting is never blocked: notices can be drafted in phases, as GDPR Art. 33(4) allows. |
 | **Potential impact** | Privacy leads, security teams and DPOs at companies serving several countries. Practitioners describe the same gap in public (see `research/practitioner-evidence.md`). Tested against 14 timed real enforcement decisions by EU and UK regulators (13 of 14 verdicts match) and 37 real SEC, HHS and NYDFS cases (36 of 37 match). |
 | **Innovation** | Cross-jurisdiction breach clocks inside the ticket, with the law quoted on every clock. The same engine answers developers through MCP before a risky data flow is built, and opens a privacy review for the privacy team. |
-| **Presentation** | A video under 3 minutes, narrated over the real app on a live site: a leaked bucket from clock to filed notice, and a phishing incident handled by the agent, which ignores a planted instruction. Every number in this README and the video is in [CLAIMS.md](CLAIMS.md) with the command that reproduces it. |
+| **Presentation** | A video under 3 minutes, narrated over the real app on a live site: a leaked bucket from clock to filed notice, a phishing incident handled by the agent (which ignores a planted instruction), and a payment outage under DORA. Every number in this README and the video is in [CLAIMS.md](CLAIMS.md) with the command that reproduces it. |
 
 ### Bonus prizes
 

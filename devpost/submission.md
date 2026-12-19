@@ -1,7 +1,9 @@
 # Devpost submission draft (Codegeist 2026)
 
+**Video link (Unlisted, uploaded 19 Dec 2026):** https://youtu.be/MixYW1U0Blc
+
 Paste into the Devpost form section by section. Every number is in CLAIMS.md. Items in [brackets]
-are filled in on the day: the video link (by 19 Dec), the Marketplace link (by 15 Dec), the
+are filled in on the day: the Marketplace status and the
 topical hook (checked on 19 Dec). No em dashes; say "AI agent", never a model or vendor name.
 
 ---
