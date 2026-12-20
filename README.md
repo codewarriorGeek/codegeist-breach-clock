@@ -31,26 +31,29 @@ When a Jira incident touches personal data, or hits an organisation that must re
 
 ## Screenshots
 
-From the demo site on 10 Dec 2026 (fictional incidents created by judge mode). Full size in [gallery/](gallery/).
+From the demo site (10 Dec 2026) and the production app on a second site (20 Dec 2026). Fictional incidents created by judge mode. Full size in [gallery/](gallery/).
 
 | | |
 |---|---|
 | ![Every breach deadline, on the issue](gallery/01-panel-clocks.png) **Every deadline on the issue**, with the article and the official text. | ![Why each law applies](gallery/02-laws-in-scope.png) **Why each law applies**, from the Data Map and settings. |
-| ![A Rovo agent that ignores planted instructions](gallery/03-agent-start.png) **The agent ignores planted instructions** and asks a person to confirm the facts. | ![Nothing changes without a person](gallery/04-agent-approve.png) **Rovo asks for approval** before the agent records anything. |
-| ![Facts confirmed, deadlines set, fact tasks opened](gallery/05-agent-confirmed.png) **Facts confirmed**, deadlines set, a fact task for each gap. | ![Fact tasks quote each law](gallery/06-fact-task.png) **Fact tasks quote each law** that needs the fact. |
-| ![Filing readiness at a glance](gallery/07-filing-readiness.png) **Filing readiness**: confirmed, answered, asked or missing. | ![Bilingual notice drafts in Confluence](gallery/08-notice-draft-top.png) **Bilingual notice drafts** in Confluence, never sent. |
-| ![Answers flow into the draft](gallery/09-notice-draft-body.png) **Answers flow into the draft** with their source. | ![Filed early, with a full history](gallery/10-history-and-comments.png) **Filed 21h 46m early**, with the full history. |
-| ![Which clocks are due soonest?](gallery/11-agent-due-soonest.png) **Ask the agent** which clocks are due soonest. | ![Your Data Map decides the laws](gallery/12-settings-data-map.png) **The Data Map** decides which laws apply. |
-| ![Try it in one minute](gallery/13-judge-mode.png) **Judge mode**: six incidents in every clock state. | ![MCP tools for any AI client](gallery/14-mcp-transfer-check.png) **MCP tools**: check a data transfer before shipping it. |
+| ![Reporting duties with staged deadlines](gallery/03-dora-clocks.png) **Reporting duties with staged deadlines**: a DORA outage, initial notification filed early, intermediate report running. | ![A person decides what is reportable](gallery/04-dora-duties.png) **A person decides what is reportable.** Undecided counts as reportable, so no deadline is missed. |
+| ![A Rovo agent that ignores planted instructions](gallery/05-agent-start.png) **The agent ignores planted instructions** and asks a person to confirm the facts. | ![Nothing changes without a person](gallery/06-agent-approve.png) **Rovo asks for approval** before the agent records anything. |
+| ![Facts confirmed, deadlines set, fact tasks opened](gallery/07-agent-confirmed.png) **Facts confirmed**, deadlines set, a fact task for each gap. | ![Fact tasks quote each law](gallery/08-fact-task.png) **Fact tasks quote each law** that needs the fact. |
+| ![Filing readiness at a glance](gallery/09-filing-readiness.png) **Filing readiness**: confirmed, answered, asked or missing. | ![Bilingual notice drafts in Confluence](gallery/10-notice-draft-top.png) **Bilingual notice drafts** in Confluence, never sent. |
+| ![Answers flow into the draft](gallery/11-notice-draft-body.png) **Answers flow into the draft** with their source. | ![Filed early, with a full history](gallery/12-history-and-comments.png) **Filed 21h 46m early**, with the full history. |
+| ![A history that shows tampering](gallery/13-history-tamper.png) **A history that shows tampering**: every step chained with SHA-256 and checked in the panel. | ![Which clocks are due soonest?](gallery/14-agent-due-soonest.png) **Ask the agent** which clocks are due soonest. |
+| ![Your Data Map decides the laws](gallery/15-settings-data-map.png) **The Data Map** decides which privacy laws apply. | ![Tick the reporting duties you are under](gallery/16-settings-duties.png) **Reporting duties** ticked once per organisation, and **Judge mode**: six incidents in one click. |
+| ![MCP tools for any AI client](gallery/17-mcp-transfer-check.png) **MCP tools**: check a data transfer before shipping it. | |
 
 ## Try it in 5 minutes (judges)
 
 You need a Jira Cloud site where you are a site admin. Confluence and Rovo are optional (they add the notice drafts and the agent).
 
-1. **Install** from the install link in the Devpost testing instructions. If you also want Confluence drafts, install it in Jira first, then in Confluence.
+1. **Install** from the install link in the Devpost testing instructions. The dialog offers Jira and Confluence together. The path we tested is Jira first: untick Confluence, click **Install**, and if you want notice drafts open the link again and install in Confluence.
 2. Go to **Jira settings > Apps > Amanah Breach Clock**. Under "Judge mode: try it in one minute", choose a project and click **Create demo incidents**.
    - Expected: six fictional incidents covering every clock state (due within 24 hours, due within 6 hours, overdue, started fail-safe and waiting for confirmation, no personal data, and a DORA payment outage with the initial notification filed and the intermediate report running), and the demo company loaded (a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany and an EU e-money licence, so DORA applies).
-3. Open any of the new incidents. The **Breach Clock** panel shows the laws, the reasons and every clock.
+3. Open any of the new incidents and **open the panel**: click the apps button under the issue title (the small grid icon next to **+**) and choose **Breach Clock**. The panel shows the laws, the reasons and every clock. The **Apps** section on the right shows the next deadline at a glance.
+   - On the payment outage incident (no personal data), see the **EU DORA** stages: the initial notification filed 2 hours early and the intermediate report running. Click **Mark filed** on it, then scroll to **History**: the tamper check and the hash that the filing comment quotes.
    - Click **Confirm details**, change the awareness time, and watch the deadlines move.
    - Under **Filing readiness**, see the facts still missing and click **Ask for N missing fact(s)** to create a task for each.
 4. **Draft a notice** (needs Confluence): in the settings, enter a **Confluence space key for notice drafts** and save. Then in the panel, click **Draft notice** on the EU GDPR regulator clock. Expected: an unpublished Confluence draft with the items still to complete marked.

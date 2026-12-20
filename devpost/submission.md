@@ -107,15 +107,16 @@ Privacy leads, DPOs and security teams at companies serving customers in several
 
 You need a Jira Cloud site where you are a site admin. Confluence and Rovo are optional.
 
-1. Install from the install link (in the README). For Confluence drafts, install it in Jira first, then in Confluence.
+1. Install from this link: [JUDGES' INSTALL LINK, pasted into the private testing instructions only]. The dialog offers Jira and Confluence together. The path we tested is Jira first: untick Confluence, click Install, and for notice drafts open the link again and install in Confluence.
 2. Go to **Jira settings > Apps > Amanah Breach Clock**. Under "Judge mode: try it in one minute", choose a project and click **Create demo incidents**. Expected: six fictional incidents, one in each clock state (one is a DORA payment outage with the initial notification filed and the intermediate report running), and the demo company loaded.
-3. Open any new incident and click the **Breach Clock** app button under the title to add the panel. Expected: the laws, the reasons, and every clock with its quote. The sidebar shows the next deadline.
+3. Open any new incident and open the panel: click the apps button under the issue title (the small grid icon next to **+**) and choose **Breach Clock**. Expected: the laws, the reasons, and every clock with its quote. The **Apps** section on the right shows the next deadline.
+3a. Open the payment outage incident (no personal data). Expected: the EU DORA stages, with the initial notification filed 2 hours early and the intermediate report running. Click **Mark filed** on it and scroll to **History**. Expected: "Tamper check passed", 2 chained entries, and a comment on the issue that quotes the same hash.
 4. Under **Filing readiness**, click **Ask for N missing fact(s)**. Expected: one task per fact, assigned to the privacy lead. Add a comment to one task and move it to Done: the answer appears in the readiness list.
 5. Confluence: enter a space key under **Confluence space key for notice drafts** in the settings and save. Then click **Draft notice** on a clock. Expected: an unpublished draft with the gaps marked [To complete].
 6. Rovo: on the phishing demo incident, click **Start work** under Agent sessions and pick **Breach Clock**. Expected: it lists the laws and deadlines, ignores the planted instruction in the description, and asks you to confirm the facts. Reply "confirm" and approve.
 7. Optional: **Start a practice drill** in the settings, scored out of 100.
 
-Video: [link]. Source code and evidence: [GitHub link if public, else "available on request"]. Every number: CLAIMS.md.
+Video: https://youtu.be/MixYW1U0Blc . Source code and evidence: https://github.com/codewarriorGeek/codegeist-breach-clock [make the repo public before submitting]. Every number: CLAIMS.md. App ID: ari:cloud:ecosystem::app/728a1c44-54a2-4909-bd25-e1937d6d1c5e
 
 ---
 
