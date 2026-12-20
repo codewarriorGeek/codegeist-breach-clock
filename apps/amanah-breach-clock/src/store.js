@@ -19,6 +19,7 @@
 import api, { route } from "@forge/api";
 import { kvs } from "@forge/kvs";
 import { DEFAULT_SETTINGS, assessIncident, normaliseSettings } from "./core.js";
+import { chained, continueChain } from "./history.js";
 
 export const SETTINGS_PROPERTY = "breach-clock-settings";
 export const INCIDENT_PROPERTY = "breach-clock";
@@ -170,12 +171,40 @@ export async function nextDeadline(record) {
   }
 }
 
+/** The live incident record, or null (also null after a reset: see resetRecord). */
 export async function getIncident(issueId) {
-  return (await kvs.get(`incident:${issueId}`)) || null;
+  const record = (await kvs.get(`incident:${issueId}`)) || null;
+  return record && !record.reset ? record : null;
+}
+
+/**
+ * Reset a clock without losing its trail: the facts go, the history stays under the same key
+ * as { reset: true, resetAt, audit }, with `entry` appended. A clock started later on the same
+ * issue continues this history (putIncident), so a reset can never hide what came before it.
+ * Returns the kept history.
+ */
+export async function resetRecord(issueId, entry) {
+  const key = `incident:${issueId}`;
+  const record = (await kvs.get(key)) || {};
+  const audit = [...(record.audit || []), chained(record.audit || [], entry)].slice(-200);
+  await kvs.set(key, { reset: true, resetAt: entry.at, audit });
+  try {
+    const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}/properties/${INCIDENT_PROPERTY}`,
+      { method: "DELETE" });
+    if (!res.ok && res.status !== 404) console.warn(`Breach Clock: removing the copy on ${issueId} failed (${res.status})`);
+  } catch (e) {
+    console.warn(`Breach Clock: removing the copy on ${issueId} failed: ${e.message}`);
+  }
+  return audit;
 }
 
 /** Save an incident record and copy it to the issue property. */
 export async function putIncident(issueId, record) {
+  const current = await kvs.get(`incident:${issueId}`);
+  if (current?.reset && current.audit?.length) {
+    // First save after a reset: the new clock's history continues the one kept by the reset.
+    record = { ...record, audit: continueChain(current.audit, record.audit || []) };
+  }
   await kvs.set(`incident:${issueId}`, record);
   await putJson(route`/rest/api/3/issue/${issueId}/properties/${INCIDENT_PROPERTY}`, incidentCopy(record, await nextDeadline(record)),
     `the incident record of issue ${issueId}`);

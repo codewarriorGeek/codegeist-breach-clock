@@ -7,7 +7,7 @@
   /terms/      marketplace/terms.md
 
 Usage: python3 marketplace/site/build.py <out-dir>
-Deploy: rsync -a <out-dir>/ user@host:/var/www/breachclock.fawzai.com/
+Deploy: copy <out-dir>/ to the web root of the site's server.
 """
 import os, shutil, sys
 import markdown

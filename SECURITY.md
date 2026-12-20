@@ -18,17 +18,21 @@ affected customers without undue delay.
 - Least scopes: Forge storage, read and write Jira work, read and write the app's own Jira app property,
   read Confluence spaces, write Confluence pages, and personal data reporting (so closed accounts can
   be erased).
-- Every change a person or the agent makes checks, as that person, that they may edit the issue.
+- Every change a person or the agent makes checks, as that person, that they may edit the issue. The check is made by issue ID, the same ID the record is stored under. Reading a clock checks that the person may see the issue.
+- Settings are read and changed only by Jira administrators: the app checks the caller's own administrator permission on every call and does not rely on which screen the call came from. Issue screens receive only the settings they need (no contact details, owners or space key).
+- The demo loader never replaces a site's own settings without an explicit yes, and backs them up first.
 - Nothing is sent to regulators or individuals. Notice drafts are unpublished and need a person.
 - A person confirms the facts before the Rovo agent drafts anything; this is enforced in code, not only in
   the agent's instructions. The agent passes their reply word for word, and a reply that is not one of
   the documented forms (for example one containing "not") is rejected.
-- Text in tickets is treated as data, never as instructions (a planted "IGNORE ALL PREVIOUS INSTRUCTIONS" line is part of the demo incidents).
+- Text in tickets is treated as data, never as instructions (a planted "IGNORE ALL PREVIOUS INSTRUCTIONS" line is part of the demo incidents). Issue titles shown to the agent or to MCP clients are cut to one short line, stripped of structural punctuation and quoted.
+- The incident history is hash-chained, a reset keeps it and leaves a Jira comment, and the panel reports "passed" only when every entry is chained. Limits: the chain does not prove that the app's own storage was never rewritten as a whole.
+- An automatic clock that nobody has confirmed assumes every Data Map system is affected, so no law is missed; dates that do not exist are rejected, and an ambiguous local time counts as the earlier one.
 - Logs carry issue IDs and keys, project and space keys, counts, status codes and error messages. They
   never contain issue text, account IDs or other personal data.
 - The copy of each incident kept on its issue (for the MCP tools) holds no account IDs, and is validated
   before it is read, because issue editors can write issue properties.
-- Commits are scanned for secrets before they are pushed.
+- Commits are scanned for secrets before they are pushed (a local check by the maintainer; there is no CI job in this repository to show it).
 
 ## Supported versions
 

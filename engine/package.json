@@ -23,7 +23,7 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "fixtures": "PYTHONPATH=$AMANAH_DIR/scanner python3 -B fixtures/gen_fixtures.py"
+    "fixtures": "PYTHONPATH=${AMANAH_DIR:?set AMANAH_DIR to a checkout of the Amanah project}/scanner python3 -B fixtures/gen_fixtures.py"
   },
   "devDependencies": {
     "typescript": "^6.0.3",

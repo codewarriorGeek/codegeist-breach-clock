@@ -4,7 +4,7 @@ Gathered 18 Nov 2026 from public posts and law-firm articles. This is public evi
 problem is real, NOT interviews. In the submission, say "practitioners write publicly that..."
 and link; never claim we interviewed anyone. Paraphrase; quote at most a few words.
 
-## Strong (named practitioner or law firm)
+## Strong (practitioner or law firm; individuals are described by role, not named)
 
 | # | Who | Where / when | What it supports |
 |---|-----|--------------|------------------|

@@ -102,7 +102,7 @@ First release: clocks for 6 privacy laws and 7 reporting duties, Rovo, MCP
 - Breach clocks for EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP and California, each rule checked against the official text
 - Reporting duties: EU DORA, EU NIS2, SEC 8-K, HIPAA (covered entity and business associate), CERT-In, NYDFS, with US business days and staged reports
 - Laws in scope with reasons and articles, and laws not in scope
-- Tamper-evident history, optional four-eyes approval, next deadline in JQL
+- Hash-chained history that shows edits, optional four-eyes approval, next deadline in JQL
 - Filing readiness: facts, fact tasks, Confluence notice drafts, Mark filed
 - Hourly reminders at 24 hours, 6 hours and overdue
 - Rovo agent for incident response, with a person confirming the facts

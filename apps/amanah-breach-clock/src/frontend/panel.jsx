@@ -427,10 +427,11 @@ function History({ audit, timeZone, check }) {
     <Stack space="space.050">
       <Inline space="space.100" alignBlock="center">
         <Heading size="small">History</Heading>
-        {check && (check.ok
-          ? <Lozenge appearance="success">Tamper check passed</Lozenge>
-          : <Lozenge appearance="removed">Tamper check FAILED</Lozenge>)}
+        {check && (!check.ok ? <Lozenge appearance="removed">Tamper check FAILED</Lozenge>
+          : check.complete ? <Lozenge appearance="success">Tamper check passed</Lozenge>
+            : <Lozenge appearance="moved">Not fully checked</Lozenge>)}
       </Inline>
+      {check && check.ok && !check.complete && <Text>{`${check.unchained} older entr${check.unchained === 1 ? "y has" : "ies have"} no hash, so only the ${check.chained} chained one(s) can be checked.`}</Text>}
       {check && !check.ok && <Text>{`The history was changed outside the app: the chain breaks at entry ${check.brokenAt + 1}.`}</Text>}
       {check?.head && <Text>{`${check.chained} chained entr${check.chained === 1 ? "y" : "ies"}. Latest hash ${check.head.slice(0, 16)} (quoted in each filing comment).`}</Text>}
       {[...audit].reverse().slice(0, 10).map((e, i) => (

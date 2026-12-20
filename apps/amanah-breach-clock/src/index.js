@@ -24,7 +24,7 @@ import {
 } from "./service.js";
 import { buildRegister, registerRows } from "./register.js";
 import {
-  deleteIncident, getIncident, getSettingsAnywhere, getStoredSettings, putIncident, saveSettingsRecord,
+  deleteIncident, getIncident, getSettingsAnywhere, getStoredSettings, putIncident, resetRecord, saveSettingsRecord,
 } from "./store.js";
 import { drillScore, filingMargin, readiness, staleDrafts, withAudit } from "./readiness.js";
 import { applyRegimeFacts } from "./regime-facts.js";
@@ -53,64 +53,113 @@ function incidentModel(settings, incident) {
   };
 }
 const ADMIN_MODULE = "breach-clock-settings";
+const DEMO_RACE_MS = 3 * 60_000;
 
 const loadSettings = getSettingsAnywhere;
 
-/** Settings writes are only accepted from the admin page, which Jira shows to admins only. */
-function requireAdminModule(context) {
+/**
+ * Settings are read and written only from the admin page, and only by a Jira administrator.
+ * The module key alone is not relied on: the caller's own ADMINISTER permission is checked as
+ * the user on every call.
+ */
+async function requireAdmin(context) {
   if (context.moduleKey !== ADMIN_MODULE) {
     throw new Error("Settings can only be changed from the Jira admin page");
   }
-}
-
-/** The viewer must be able to edit the issue to start or change its clocks. */
-async function requireEditPermission(issueKey) {
-  const res = await api.asUser().requestJira(
-    route`/rest/api/3/mypermissions?issueKey=${issueKey}&permissions=EDIT_ISSUES`,
-    { headers: { Accept: "application/json" } },
-  );
+  const res = await api.asUser().requestJira(route`/rest/api/3/mypermissions?permissions=ADMINISTER`,
+    { headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error(`Permission check failed (${res.status})`);
-  const body = await res.json();
-  if (!body.permissions?.EDIT_ISSUES?.havePermission) {
-    throw new Error("You need permission to edit this issue to change its Breach Clock");
+  if (!(await res.json()).permissions?.ADMINISTER?.havePermission) {
+    throw new Error("Only a Jira administrator can change the Breach Clock settings");
   }
 }
 
+/**
+ * The caller's own permission on the issue, checked as the user by issue ID. The record is
+ * stored under the same ID, so the permission checked and the record touched cannot differ.
+ */
+async function requireIssuePermission(issue, permission, message) {
+  const res = await api.asUser().requestJira(
+    route`/rest/api/3/mypermissions?issueId=${issue.id}&permissions=${permission}`,
+    { headers: { Accept: "application/json" } },
+  );
+  if (res.status === 404 || res.status === 403 || res.status === 400) throw new Error(message);
+  if (!res.ok) throw new Error(`Permission check failed (${res.status})`);
+  const body = await res.json();
+  if (!body.permissions?.[permission]?.havePermission) throw new Error(message);
+}
+
+/** The viewer must be able to edit the issue to start or change its clocks. */
+const requireEditPermission = (issue) => requireIssuePermission(issue, "EDIT_ISSUES",
+  "You need permission to edit this issue to change its Breach Clock");
+
+/** The viewer must be able to see the issue to read its clocks. */
+const requireViewPermission = (issue) => requireIssuePermission(issue, "BROWSE_PROJECTS",
+  "This issue was not found or you do not have permission to see it");
+
 function issueFrom(context) {
   const issue = context.extension?.issue;
-  if (!issue?.id || !issue?.key) throw new Error("No issue in context");
+  if (!issue?.id || !issue?.key || !/^\d{1,20}$/.test(String(issue.id))) throw new Error("No issue in context");
   return issue;
 }
 
-resolver.define("getSettings", async () => ({
-  settings: await loadSettings(),
-  countries: COUNTRIES,
-  regimes: REGIME_CHOICES,
-  demo: DEMO_SETTINGS,
-}));
+/** What the issue screens need from the settings; contact details and owners stay with admins. */
+function panelSettings(s) {
+  return { timeZone: s.timeZone, incidentLabel: s.incidentLabel, markets: s.markets, regimes: s.regimes,
+    systems: s.systems.map(({ id, name, region, categories }) => ({ id, name, region, categories })) };
+}
+
+resolver.define("getSettings", async ({ context }) => {
+  await requireAdmin(context);
+  return { settings: await loadSettings(), countries: COUNTRIES, regimes: REGIME_CHOICES, demo: DEMO_SETTINGS };
+});
 
 resolver.define("saveSettings", async ({ payload, context }) => {
-  requireAdminModule(context);
+  await requireAdmin(context);
   const settings = await saveSettingsRecord(payload.settings);
   return { settings };
 });
 
-resolver.define("loadDemoScenario", async ({ context }) => {
-  requireAdminModule(context);
+/**
+ * True when the saved settings are the organisation's own (not empty, not the demo company), so
+ * the demo must not replace them without an explicit yes.
+ */
+function hasOwnSettings(stored) {
+  if (!stored) return false;
+  const ids = (list) => JSON.stringify([...(list || [])].map((x) => x.id || x).sort());
+  const demo = ids(stored.systems) === ids(DEMO_SETTINGS.systems) && ids(stored.markets) === ids(DEMO_SETTINGS.markets);
+  return !demo && ((stored.systems || []).length > 0 || (stored.markets || []).length > 0);
+}
+
+/** Before the demo replaces settings: refuse without `replace`, and keep a backup. */
+async function guardDemo(payload) {
+  const stored = await getStoredSettings();
+  if (!hasOwnSettings(stored)) return stored;
+  if (payload?.replace !== true) {
+    throw new Error("REPLACE_SETTINGS: this site already has its own Breach Clock settings. The demo would replace the markets, the controller country and the Data Map.");
+  }
+  await kvs.set("settings:backup", { at: new Date().toISOString(), settings: stored });
+  return stored;
+}
+
+resolver.define("loadDemoScenario", async ({ payload, context }) => {
+  await requireAdmin(context);
+  await guardDemo(payload);
   const settings = await saveSettingsRecord(DEMO_SETTINGS);
   return { settings };
 });
 
 resolver.define("getIncident", async ({ context }) => {
   const issue = issueFrom(context);
+  await requireViewPermission(issue);
   const settings = await loadSettings();
   const incident = await getIncident(issue.id);
-  return { settings, ...incidentModel(settings, incident || null) };
+  return { settings: panelSettings(settings), ...incidentModel(settings, incident || null) };
 });
 
 resolver.define("saveIncident", async ({ payload, context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue.key);
+  await requireEditPermission(issue);
   const settings = await loadSettings();
   const known = new Set(settings.systems.map((s) => s.id));
   const systemIds = (payload.systemIds || []).filter((id) => known.has(id));
@@ -146,14 +195,14 @@ resolver.define("saveIncident", async ({ payload, context }) => {
   incident = withAudit(incident, context.accountId, previous
     ? `Facts confirmed in the panel: ${systemIds.length} system(s), aware ${incident.awareAt.slice(0, 16).replace("T", " ")} UTC${incident.personalData ? "" : ", no personal data"}`
     : "Clock started in the panel");
-  await putIncident(issue.id, incident);
+  incident = await putIncident(issue.id, incident);
   return incidentModel(settings, incident);
 });
 
 /** Record (or undo) that a notice was sent: who and when. Stops reminders for that clock. */
 resolver.define("markNotified", async ({ payload, context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue.key);
+  await requireEditPermission(issue);
   const incident = await getIncident(issue.id);
   if (!incident) throw new Error("No breach clock on this issue");
   const clockKey = `${payload.packId}:${payload.audience}`;
@@ -191,7 +240,7 @@ resolver.define("markNotified", async ({ payload, context }) => {
  */
 resolver.define("saveRegimeFacts", async ({ payload, context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue.key);
+  await requireEditPermission(issue);
   const incident = await getIncident(issue.id);
   if (!incident) throw new Error("No breach clock on this issue");
   const settings = await loadSettings();
@@ -203,7 +252,7 @@ resolver.define("saveRegimeFacts", async ({ payload, context }) => {
 /** Create one subtask per missing required fact (see service.createFactTasks). */
 resolver.define("createFactTasks", async ({ context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue.key);
+  await requireEditPermission(issue);
   const r = await createFactTasks({ issueKeyOrId: issue.id, by: context.accountId });
   const settings = await loadSettings();
   return { ...incidentModel(settings, await getIncident(issue.id)), tasksCreated: r.created };
@@ -215,13 +264,14 @@ resolver.define("createFactTasks", async ({ context }) => {
  */
 resolver.define("getResponseTeam", async ({ context }) => {
   const issue = issueFrom(context);
+  await requireViewPermission(issue);
   return incidentResponseTeam(issue.id);
 });
 
 /** Post one comment that mentions the response team and names the soonest deadline. */
 resolver.define("callInTeam", async ({ context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue.key);
+  await requireEditPermission(issue);
   const called = await callInTeam({ issueKeyOrId: issue.id, by: context.accountId });
   const settings = await loadSettings();
   return { ...incidentModel(settings, await getIncident(issue.id)), called };
@@ -232,10 +282,11 @@ resolver.define("callInTeam", async ({ context }) => {
  * admin can see in Jira, notified or not, with facts, duties, filings and the history check.
  */
 resolver.define("createRegister", async ({ context }) => {
-  requireAdminModule(context);
+  await requireAdmin(context);
   const settings = await loadSettings();
   if (!settings.noticeSpaceKey) throw new Error("Enter a Confluence space key for notice drafts first, and save");
-  const stored = (await allIncidents()).slice(0, REGISTER_MAX);
+  // Records kept only for their history after a reset hold no clock and are left out.
+  const stored = (await allIncidents()).filter((r) => !r.incident?.reset).slice(0, REGISTER_MAX);
   const items = [];
   let hidden = 0;
   for (let i = 0; i < stored.length; i += 10) {
@@ -254,16 +305,27 @@ resolver.define("createRegister", async ({ context }) => {
 });
 const REGISTER_MAX = 200;
 
+/**
+ * Reset the clock so it can be started again. The facts are cleared, but the history is kept
+ * and gets a "reset" entry, and a comment on the issue records it with the latest history hash:
+ * a reset can be seen afterwards, in the app and in Jira.
+ */
 resolver.define("resetIncident", async ({ context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue.key);
-  await deleteIncident(issue.id);
+  await requireEditPermission(issue);
+  const incident = await getIncident(issue.id);
+  if (!incident) return { incident: null, view: null };
+  const filed = Object.keys(incident.done || {}).length;
+  const was = `it counted from ${String(incident.awareAt || "an unknown time").slice(0, 16).replace("T", " ")} UTC, ${filed} notice(s) were recorded as filed`;
+  const audit = await resetRecord(issue.id, { at: new Date().toISOString(), by: context.accountId, what: `Clock reset in the panel (${was})` });
+  const head = audit[audit.length - 1].hash;
+  await postComment(issue.id, `Breach Clock: the clock on this work item was reset by a person in the panel. Before the reset ${was}. The history is kept (${audit.length} entries) and continues if a clock is started again. History hash: ${head.slice(0, 16)}.`);
   return { incident: null, view: null };
 });
 
 /** Projects the admin can pick for demo incidents (as the user, so only ones they can see). */
 resolver.define("listProjects", async ({ context }) => {
-  requireAdminModule(context);
+  await requireAdmin(context);
   const res = await api.asUser().requestJira(route`/rest/api/3/project/search?maxResults=50&orderBy=name`,
     { headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error(`Could not list projects (${res.status})`);
@@ -275,10 +337,10 @@ resolver.define("listProjects", async ({ context }) => {
  * admin picks, with clocks already running in every state. Issues are created as the admin.
  */
 resolver.define("createDemoIncidents", async ({ payload, context }) => {
-  requireAdminModule(context);
+  await requireAdmin(context);
   const projectKey = String(payload.projectKey || "").trim();
   if (!projectKey) throw new Error("Pick a project for the demo incidents");
-  const stored = await getStoredSettings() || {};
+  const stored = (await guardDemo(payload)) || {};
   const settings = await saveSettingsRecord({ ...DEMO_SETTINGS, ...stored,
     markets: DEMO_SETTINGS.markets, controllerCountry: DEMO_SETTINGS.controllerCountry,
     // Keep an owner already chosen for a demo system; otherwise the person running judge mode
@@ -321,7 +383,7 @@ resolver.define("createDemoIncidents", async ({ payload, context }) => {
  * The panel scores it out of 100 from its own timestamps.
  */
 resolver.define("startDrill", async ({ payload, context }) => {
-  requireAdminModule(context);
+  await requireAdmin(context);
   const projectKey = String(payload.projectKey || "").trim();
   if (!projectKey) throw new Error("Pick a project for the drill");
   let settings = await loadSettings();
@@ -350,7 +412,7 @@ resolver.define("startDrill", async ({ payload, context }) => {
 /** Four-eyes: a second person approves the current draft of one notice. */
 resolver.define("approveDraft", async ({ payload, context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue.key);
+  await requireEditPermission(issue);
   const incident = await getIncident(issue.id);
   if (!incident) throw new Error("No breach clock on this issue");
   const settings = await loadSettings();
@@ -365,7 +427,7 @@ resolver.define("approveDraft", async ({ payload, context }) => {
 
 resolver.define("draftNotice", async ({ payload, context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue.key);
+  await requireEditPermission(issue);
   return createNoticeDraft({ issueKeyOrId: issue.id, law: payload.packId, audience: payload.audience, by: context.accountId });
 });
 
@@ -419,8 +481,10 @@ export async function onIssueEvent(event) {
   if (await getIncident(issueId)) return;
   const { labels, created } = await issueLabelsAndCreated(event);
   if (!hasIncidentLabel(labels, settings)) return;
-  // Demo incidents get their own record right after the app creates them; never race them.
-  if (labels.includes("breach-clock-demo")) return;
+  // Demo incidents get their own record right after the app creates them; never race them. Only
+  // for the first minutes of an issue's life, so the demo label cannot keep a real incident
+  // without a clock: the next change to the issue starts it.
+  if (labels.includes("breach-clock-demo") && created && Date.now() - new Date(created).getTime() < DEMO_RACE_MS) return;
   if (await getIncident(issueId)) return; // started meanwhile (panel, agent)
 
   const incident = withAudit(autoIncident(created), null, `Clock started automatically by the "${settings.incidentLabel}" label`);
@@ -470,6 +534,7 @@ export async function onSchedule() {
     const page = await q.getMany();
     for (const { key, value: incident } of page.results) {
       const issueId = key.slice("incident:".length);
+      if (incident?.reset) continue; // history kept after a reset; no clock runs
       try {
         checked += 1;
         const view = assessIncident(settings, incident);

@@ -10,15 +10,13 @@ coverage/
 *.pem
 *.key
 .forge*
-# Atlassian build-session material: recording, slides, transcript and attendee chat (not ours to store)
-build-session/*.wav
-build-session/slides/
-build-session/transcript.txt
-build-session/chat-log.txt
+# Notes and captures from Atlassian's Codegeist sessions (Atlassian material, other people's
+# messages, our private notes): kept locally, never in the repository
+build-session/
+remote-agents-session/
 
-# Forge Remote Agents webinar capture (Atlassian material, other people's messages)
-remote-agents-session/*
-!remote-agents-session/notes.md
+# First "hello world" Rovo experiment: not part of the app, kept locally only
+apps/hello-rovo/
 
 # Gate test: clone of Atlassian sample, build output
 agent-gate/

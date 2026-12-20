@@ -74,7 +74,7 @@ export function registerRow({ issue, incident, view }) {
     facts: { happened: fact("what_happened"), effects: fact("consequences"), measures: fact("measures") },
     duties,
     outcome,
-    history: { entries: h.entries, ok: h.ok, head: h.head },
+    history: { entries: h.entries, ok: h.ok, complete: h.complete, head: h.head },
   };
 }
 
@@ -118,7 +118,7 @@ export function buildRegister({ rows, drills = 0, hidden = 0, siteName = "", now
       + `<p><strong>Effects:</strong> ${cell(r.facts.effects)}</p>`
       + `<p><strong>Measures:</strong> ${cell(r.facts.measures)}</p></td>`
       + `<td>${duties}</td><td>${escapeXml(r.outcome)}</td>`
-      + `<td>${r.history.entries} entries, ${r.history.ok ? "tamper check passed" : "<strong>tamper check FAILED</strong>"}${
+      + `<td>${r.history.entries} entries, ${!r.history.ok ? "<strong>tamper check FAILED</strong>" : r.history.complete ? "tamper check passed" : "not fully chained, so not fully checked"}${
         r.history.head ? `<br/>latest hash ${escapeXml(r.history.head.slice(0, 16))}` : ""}</td></tr>`);
   }
   parts.push("</tbody></table>");
