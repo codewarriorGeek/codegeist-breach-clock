@@ -119,7 +119,7 @@ function App() {
   return (
     <Stack space="space.300">
       <Heading size="large">Amanah Breach Clock settings</Heading>
-      <Text>Breach Clock works out which privacy laws apply to an incident and when each
+      <Text>Breach Clock works out which privacy laws and reporting duties apply to an incident and when each
         notification is due. Legal outcomes come from versioned law packs with sources, not
         from AI. It is an engineering aid, not legal advice.</Text>
 

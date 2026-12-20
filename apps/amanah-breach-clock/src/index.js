@@ -255,7 +255,9 @@ resolver.define("createDemoIncidents", async ({ payload, context }) => {
     });
     if (!res.ok) throw new Error(`Creating a demo issue failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
     const issue = await res.json();
-    await putIncident(issue.id, demoIncidentRecord(d, now));
+    // One honest first history entry, so the tamper check is visible on every demo incident.
+    await putIncident(issue.id, withAudit(demoIncidentRecord(d, now), context.accountId,
+      "Demo incident created by Judge mode with fictional data (clocks and filings are preset)", now));
     created.push(issue.key);
   }
   return { settings, created };
