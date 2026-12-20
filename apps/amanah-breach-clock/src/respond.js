@@ -68,7 +68,9 @@ export async function startResponse(io, { now = new Date() } = {}) {
   await io.setIncident(incident);
 
   const aware = utcToZoned(incident.awareAt, settings.timeZone);
-  const proposed = { ...incident, systemIds: incident.proposedSystemIds };
+  // The preview is computed from exactly what `confirm` would save (confirmed, proposed systems),
+  // so the deadline shown is the one that survives the confirmation.
+  const proposed = { ...incident, systemIds: incident.proposedSystemIds, confirmed: true };
   lines.push(confirmPrompt({ settings, incident: proposed, view: assessIncident(settings, proposed, now), suggestion,
     awareLocal: `${aware.date} ${aware.time} ${settings.timeZone}` }));
   if (incident.confirmed) lines.push("These facts were already confirmed once. Reply `confirm` to keep them and draft any notices still missing.");
@@ -122,6 +124,13 @@ export async function confirmResponse(io, reply, { now = new Date() } = {}) {
   if (answer.kind === "invalid") return { text: `${answer.reason} ${REPLY_HINT}`, state: "input-required" };
 
   const { proposedSystemIds, ...base } = stored;
+  // A bare "confirm" keeps the proposal. With an empty proposal that would record "no system
+  // affected" and drop every law that applies through where a system's data is stored, so the
+  // person has to say it: numbers, or "systems none".
+  if (answer.personalData && answer.systemIds == null && !(proposedSystemIds || []).length
+    && !(base.confirmed && base.systemIds) && settings.systems.length > 0) {
+    return { text: `I could not tell from ${issue.key} which systems are affected, so I will not record "none" on a plain confirm. Reply with the system numbers (for example \`1, 3\`), or \`systems none\` if no system in the Data Map is affected. ${REPLY_HINT}`, state: "input-required" };
+  }
   const awareAt = answer.awareAt || base.awareAt;
   let incident = {
     ...base,
@@ -144,7 +153,7 @@ export async function confirmResponse(io, reply, { now = new Date() } = {}) {
     note = r.note;
     if (Object.keys(r.records).length) incident = { ...incident, drafts: { ...(incident.drafts || {}), ...r.records } };
   }
-  incident = withAudit(incident, io.invoker, `Facts confirmed in the agent${drafts.length ? `; drafted ${drafts.length} notice(s)` : ""}`, now);
+  incident = withAudit(incident, io.invoker, `Facts confirmed in the agent: ${incident.systemIds.length} system(s), aware ${incident.awareAt.slice(0, 16).replace("T", " ")} UTC${incident.personalData ? "" : ", no personal data"}${drafts.length ? `; drafted ${drafts.length} notice(s)` : ""}`, now);
   await io.setIncident(incident);
   // Ask the right person for every required fact still missing (subtasks), if the app can.
   let tasks = [];

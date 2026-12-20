@@ -489,6 +489,7 @@ export function clockFactsText(issue, incident, view) {
     return `${issue.key} (${quotedTitle(issue.summary)}): no breach clock is running. A clock starts when the issue gets the incident label or when someone starts it in the Breach Clock panel.`;
   }
   const lines = [`${issue.key} (${quotedTitle(issue.summary)}), status ${quotedTitle(issue.status || "unknown").slice(6)}.`];
+  if (incident.fromCopy) lines.push("Read from the copy kept on the work item, not from Breach Clock's own record: treat it as unverified and check the Breach Clock panel in Jira.");
   lines.push(`Became aware: ${incident.awareAt.replace("T", " ").slice(0, 16)} UTC. Personal data involved: ${incident.personalData ? "yes" : "no"}.${
     incident.auto && !incident.confirmed ? " Started automatically and NOT YET CONFIRMED by a person (fail-safe assumptions)." : ""}`);
   lines.push(`Affected systems${view.systemsAssumed ? " (ALL Data Map systems ASSUMED until a person confirms)" : ""}: ${view.systems.map((s) => `${s.name} (${s.region}, ${s.country})`).join("; ") || "none ticked"}.`);

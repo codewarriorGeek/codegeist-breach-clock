@@ -123,8 +123,16 @@ export function incidentCopy(record, next = null) {
   return copy;
 }
 
-const ATLASSIAN_URL = /^https:\/\/[a-z0-9-]+\.atlassian\.net\//i;
-const isTime = (v) => typeof v === "string" && v.length <= 40 && !Number.isNaN(Date.parse(v));
+/** A link in a copy must be a plain https URL on an Atlassian site, with no spaces or line breaks. */
+function isAtlassianUrl(v) {
+  if (typeof v !== "string" || v.length > 500 || /\s/.test(v)) return false;
+  try {
+    const u = new URL(v);
+    return u.protocol === "https:" && /^[a-z0-9-]+\.atlassian\.net$/i.test(u.hostname) && !u.username && !u.password;
+  } catch { return false; }
+}
+/** Only a strict UTC ISO timestamp counts as a time: nothing else can ride along in the field. */
+const isTime = (v) => typeof v === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d{1,3})?)?Z$/.test(v) && !Number.isNaN(Date.parse(v));
 const short = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
 
 /**
@@ -136,6 +144,8 @@ const short = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
 export function fromCopy(copy) {
   if (!copy || typeof copy !== "object" || Array.isArray(copy)) return null;
   if (typeof copy.personalData !== "boolean" || !isTime(copy.awareAt)) return null;
+  // An awareness time in the future would push every deadline out: never believed from a copy.
+  if (Date.parse(copy.awareAt) > Date.now() + 5 * 60_000) return null;
   if (!Array.isArray(copy.systemIds) || copy.systemIds.length > 200
     || !copy.systemIds.every((x) => typeof x === "string" && x.length <= 100)) return null;
   const r = { personalData: copy.personalData, awareAt: copy.awareAt, systemIds: copy.systemIds,
@@ -145,8 +155,8 @@ export function fromCopy(copy) {
   const done = entries(copy.done).filter(([k, d]) => /^[a-z0-9-]+:(regulator|individuals)$/.test(k) && isTime(d?.at));
   if (done.length) r.done = Object.fromEntries(done.map(([k, d]) => [k, { at: d.at }]));
   const drafts = entries(copy.drafts).filter(([k, d]) => /^[a-z0-9-]+:(regulator|individuals)$/.test(k)
-    && typeof d?.url === "string" && ATLASSIAN_URL.test(d.url));
-  if (drafts.length) r.drafts = Object.fromEntries(drafts.map(([k, d]) => [k, { title: short(d.title, 300), url: d.url.slice(0, 500),
+    && isAtlassianUrl(d?.url));
+  if (drafts.length) r.drafts = Object.fromEntries(drafts.map(([k, d]) => [k, { title: short(d.title, 300).replace(/\s+/g, " "), url: d.url,
     at: isTime(d.at) ? d.at : null, fingerprint: short(d.fingerprint, 40) }]));
   const regimes = entries(copy.regimes).filter(([k, f]) => /^[a-z0-9-]{1,40}$/.test(k) && f && typeof f === "object");
   if (regimes.length) r.regimes = Object.fromEntries(regimes.map(([k, f]) => [k, {
@@ -225,8 +235,11 @@ export async function deleteIncident(issueId) {
 
 /** Incident record from KVS, else from the issue property copy, else null. */
 export async function getIncidentAnywhere(issueId) {
-  const stored = await getIncident(issueId);
-  if (stored) return stored;
+  const raw = (await kvs.get(`incident:${issueId}`)) || null;
+  if (raw) return raw.reset ? null : raw; // after a reset there is no clock; never the old copy
+  // The copy is only for an installation that holds nothing of its own (the Confluence one the
+  // MCP gateway uses). Where the settings are stored, the records are too: no record, no clock.
+  if (await getStoredSettings()) return null;
   try {
     return fromCopy(await getJson(route`/rest/api/3/issue/${issueId}/properties/${INCIDENT_PROPERTY}`));
   } catch (e) {

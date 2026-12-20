@@ -99,3 +99,10 @@ export function commentAdf(lines, mentionAccountId) {
   });
   return { type: "doc", version: 1, content };
 }
+
+/**
+ * Comment property that keeps a comment internal on a Jira Service Management request, so a
+ * customer who raised the request is never shown or emailed Breach Clock's notes about laws,
+ * deadlines or drafts. Jira ignores it on other kinds of project.
+ */
+export const INTERNAL_COMMENT = [{ key: "sd.public.comment", value: { internal: true } }];

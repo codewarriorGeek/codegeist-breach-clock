@@ -10,6 +10,7 @@ import { buildNotice, countToComplete } from "./notice.js";
 import { factsFingerprint, readiness, withAudit } from "./readiness.js";
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
 import { getIncident, getIncidentAnywhere, getSettingsAnywhere, putIncident } from "./store.js";
+import { INTERNAL_COMMENT } from "./text.js";
 
 /** Settings from this installation, or the Jira copy when it has none (see store.js). */
 export const loadSettings = getSettingsAnywhere;
@@ -128,7 +129,7 @@ export async function createIssueAsUser(projectKey, fields) {
   if (!res.ok) throw new Error(`Jira did not create the work item (${res.status}): ${(await res.text()).slice(0, 200)}`);
   const created = await res.json();
   const site = await siteBase(created.self);
-  return { key: created.key, url: site ? `${site}/browse/${created.key}` : "" };
+  return { id: created.id, key: created.key, url: site ? `${site}/browse/${created.key}` : "" };
 }
 
 /** Plain text of an Atlassian Document Format value (for name matching only). */
@@ -178,7 +179,7 @@ export async function responseIO(issueKeyOrId, invoker) {
       const r = await api.asApp().requestJira(route`/rest/api/3/issue/${issue.id}/comment`, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ body: adf }),
+        body: JSON.stringify({ body: adf, properties: INTERNAL_COMMENT }),
       });
       return r.ok;
     },
@@ -219,7 +220,7 @@ export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulat
     body: JSON.stringify({ body: { type: "doc", version: 1, content: [{ type: "paragraph", content: [
       { type: "text", text: `Breach Clock drafted the ${clock.law} ${clock.article} ${noticeTo(clock)} as a Confluence draft (${toComplete} items to complete). Nothing has been sent. ` },
       { type: "text", text: "Open the draft", marks: [{ type: "link", attrs: { href: url } }] },
-    ] }] } }),
+    ] }] }, properties: INTERNAL_COMMENT }),
   });
   return { title, url, toComplete, packId: clock.packId, audience: clock.audience };
 }
@@ -283,6 +284,10 @@ export async function createFactTasks({ issueKeyOrId, by }) {
     tasks[item.key] = { issueKey: sub.key, issueId: sub.id, assignee, at: new Date().toISOString() };
     await kvs.set(`facttask:${sub.id}`, { incidentId: issue.id, itemKey: item.key, label: item.label });
     created.push({ key: sub.key, label: item.label });
+    // Record each task as soon as it exists: if this run is cut short, the next one sees it and
+    // does not create it a second time.
+    const sofar = (await getIncident(issue.id)) || incident;
+    await putIncident(issue.id, { ...sofar, factTasks: { ...(sofar.factTasks || {}), [item.key]: tasks[item.key] } });
   }
   const fresh = (await getIncident(issue.id)) || incident;
   await putIncident(issue.id, withAudit({ ...fresh, factTasks: { ...(fresh.factTasks || {}), ...tasks } }, by,
