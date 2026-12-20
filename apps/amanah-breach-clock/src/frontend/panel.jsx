@@ -403,6 +403,7 @@ function ResponseTeam({ calledIn, onUpdated }) {
                 { key: "m", content: t ? (
                   <Inline space="space.100" shouldWrap>
                     {t.members.map((m) => <User key={m.accountId} accountId={m.accountId} />)}
+                    {t.membersKnown === false && <Text>Other members could not be read.</Text>}
                   </Inline>
                 ) : "" },
               ],

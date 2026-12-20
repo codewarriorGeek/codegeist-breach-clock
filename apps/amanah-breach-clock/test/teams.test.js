@@ -6,7 +6,7 @@ const { DEMO_SETTINGS, normaliseSettings } = await import("../src/core.js");
 const { accountsIn, scrubAccounts } = await import("../src/privacy.js");
 const {
   TECHNICAL_FACTS, affectedOwners, callInComment, factAssignee, graphError, nodesOf, peopleToCall,
-  responseTeam, userAri,
+  responseTeam, rowsOrThrow, userAri,
 } = await import("../src/teams.js");
 
 const settings = normaliseSettings({ ...DEMO_SETTINGS, factOwner: "lead-1",
@@ -71,6 +71,23 @@ describe("reading the Teamwork Graph", () => {
     expect(nodesOf({ data: { atlassianUserInTeams: null } }, "atlassianUserInTeams", "AtlassianTeam")).toEqual([]);
     expect(graphError({ errors: [{ message: "nope" }] })).toBe("nope");
     expect(graphError({ data: {} })).toBeNull();
+  });
+
+  it("uses the rows that came back when the graph also reports an error", () => {
+    // Seen live on 20 Dec 2026: a team with an app account as a member answers with the people
+    // it can return, a null row and an error.
+    const partial = { errors: [{ message: "declared as a non null type" }], data: { atlassianTeamMembers: { edges: [
+      { node: { __typename: "AtlassianUser", accountId: "omar-1", name: "Omar" } }, null,
+    ] } } };
+    expect(rowsOrThrow(partial, "atlassianTeamMembers", "AtlassianUser").map((u) => u.accountId)).toEqual(["omar-1"]);
+    expect(() => rowsOrThrow({ errors: [{ message: "no access" }], data: { atlassianTeamMembers: null } }, "atlassianTeamMembers", "AtlassianUser")).toThrow("no access");
+    expect(() => rowsOrThrow({ errors: [{ message: "no access" }] }, "atlassianTeamMembers", "AtlassianUser")).toThrow("no access");
+  });
+
+  it("keeps a team whose members cannot be read, with its owner", async () => {
+    const team = await responseTeam(settings, incident, { teamsOf: io.teamsOf, membersOf: async () => { throw new Error("null row"); } });
+    expect(team.available).toBe(true);
+    expect(team.owners[0].teams[0]).toMatchObject({ name: "Payments Platform", membersKnown: false, members: [{ accountId: "omar-1", name: "" }] });
   });
 
   it("returns each owner with teams and members", async () => {

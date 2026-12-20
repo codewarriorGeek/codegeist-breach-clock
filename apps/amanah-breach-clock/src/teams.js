@@ -83,6 +83,17 @@ export function graphError(body) {
   return first ? String(first.message || first.extensions?.code || "Teamwork Graph returned an error").slice(0, 200) : null;
 }
 
+/**
+ * Rows of one type from an answer. The graph can answer with rows and an error together (for
+ * example when one team member is an app account it will not return as a person): the rows that
+ * did come back are used, and only an answer with no rows at all for the field is an error.
+ */
+export function rowsOrThrow(body, field, typename) {
+  const error = graphError(body);
+  if (error && body?.data?.[field] == null) throw new Error(error);
+  return nodesOf(body, field, typename);
+}
+
 async function ask(query, variables) {
   const res = await api.asUser().requestTeamworkGraph(query, variables);
   if (!res.ok) throw new Error(`Teamwork Graph answered ${res.status}`);
@@ -93,16 +104,12 @@ async function ask(query, variables) {
 export const graph = {
   async teamsOf(accountId) {
     const body = await ask(USER_TEAMS, { userId: userAri(accountId) });
-    const error = graphError(body);
-    if (error) throw new Error(error);
-    return nodesOf(body, "atlassianUserInTeams", "AtlassianTeam")
+    return rowsOrThrow(body, "atlassianUserInTeams", "AtlassianTeam")
       .map((t) => ({ id: String(t.id), name: String(t.displayName || "Unnamed team"), url: t.profileUrl || null }));
   },
   async membersOf(teamId) {
     const body = await ask(TEAM_MEMBERS, { teamAri: teamId });
-    const error = graphError(body);
-    if (error) throw new Error(error);
-    return nodesOf(body, "atlassianTeamMembers", "AtlassianUser")
+    return rowsOrThrow(body, "atlassianTeamMembers", "AtlassianUser")
       .filter((u) => ACCOUNT_ID.test(String(u.accountId || "")))
       .map((u) => ({ accountId: String(u.accountId), name: String(u.name || "") }));
   },
@@ -127,8 +134,16 @@ export async function responseTeam(settings, incident, io = graph) {
       const teams = (await io.teamsOf(owner.accountId)).slice(0, MAX_TEAMS);
       const withMembers = [];
       for (const team of teams) {
-        const members = (await io.membersOf(team.id)).slice(0, MAX_MEMBERS);
-        withMembers.push({ ...team, members });
+        // A team whose members cannot be read is still shown, with its owner as the known member.
+        let members;
+        let membersKnown = true;
+        try {
+          members = (await io.membersOf(team.id)).slice(0, MAX_MEMBERS);
+        } catch {
+          members = [{ accountId: owner.accountId, name: "" }];
+          membersKnown = false;
+        }
+        withMembers.push({ ...team, members, membersKnown });
       }
       out.push({ ...owner, teams: withMembers });
     }
