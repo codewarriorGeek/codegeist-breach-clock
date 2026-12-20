@@ -363,10 +363,11 @@ function History({ audit, timeZone, check }) {
       <Inline space="space.100" alignBlock="center">
         <Heading size="small">History</Heading>
         {check && (check.ok
-          ? <Lozenge appearance="success">{`Tamper check passed: ${check.chained} chained entr${check.chained === 1 ? "y" : "ies"}`}</Lozenge>
-          : <Lozenge appearance="removed">{`Tamper check FAILED at entry ${check.brokenAt + 1}`}</Lozenge>)}
+          ? <Lozenge appearance="success">Tamper check passed</Lozenge>
+          : <Lozenge appearance="removed">Tamper check FAILED</Lozenge>)}
       </Inline>
-      {check?.head && <Text>{`Latest hash ${check.head.slice(0, 16)} (quoted in each filing comment)`}</Text>}
+      {check && !check.ok && <Text>{`The history was changed outside the app: the chain breaks at entry ${check.brokenAt + 1}.`}</Text>}
+      {check?.head && <Text>{`${check.chained} chained entr${check.chained === 1 ? "y" : "ies"}. Latest hash ${check.head.slice(0, 16)} (quoted in each filing comment).`}</Text>}
       {[...audit].reverse().slice(0, 10).map((e, i) => (
         <Inline key={i} space="space.100" alignBlock="center">
           <Text>{`${localStamp(e.at, timeZone)}: ${e.what}`}</Text>

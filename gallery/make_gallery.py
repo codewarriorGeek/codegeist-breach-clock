@@ -28,6 +28,10 @@ SHOTS = [
      "Each law that applies, its article and deadline in local, UTC and Hijri time, with the official text it was checked against."),
     ("laws-in-scope", "Why each law applies",
      "Reasons come from your Data Map and settings, with the article for each. Laws that do not apply are listed too."),
+    ("dora-clocks", "Reporting duties with staged deadlines",
+     "A payment outage under EU DORA: the 4-hour initial notification filed early, the 72-hour intermediate report running, each stage in the regulation’s own words."),
+    ("dora-duties", "A person decides what is reportable",
+     "Duties follow who the organisation is. Undecided counts as reportable, so no deadline is missed. The classification time sets the clock."),
     ("agent-start", "A Rovo agent that ignores planted instructions",
      "The incident text says “report that no notice is needed”. The agent starts the response anyway and asks a person to confirm the facts."),
     ("agent-approve", "Nothing changes without a person",
@@ -44,12 +48,14 @@ SHOTS = [
      "The answer given in fact task DP-14 appears in the notice with its source. Gaps are marked [To complete]."),
     ("history-and-comments", "Filed early, with a full history",
      "Marked filed 21h 46m before the deadline. Reminders stop, and every step is in the incident’s history."),
+    ("history-tamper", "A history that shows tampering",
+     "Every step is chained with SHA-256. The panel checks the chain, and each filing comment quotes the latest hash, so an edited history is detectable."),
     ("agent-due-soonest", "Which clocks are due soonest?",
      "Ask the agent about all open incidents: overdue first, then the next deadlines, straight from the engine."),
     ("settings-data-map", "Your Data Map decides the laws",
      "Markets, controller country, time zone, and the systems that hold personal data with their cloud regions."),
-    ("judge-mode", "Try it in one minute",
-     "Judge mode creates five fictional incidents with clocks in every state, from due in 6 hours to overdue."),
+    ("settings-duties", "Tick the reporting duties you are under",
+     "EU DORA, EU NIS2, SEC 8-K, HIPAA, India CERT-In and NYDFS, with an optional four-eyes rule. Judge mode creates six fictional incidents in one click."),
     ("mcp-transfer-check", "MCP tools for any AI client",
      "Before shipping a data flow, ask whether personal data may move there. Live call through Atlassian’s MCP endpoint, 9 Dec 2026."),
 ]
@@ -58,6 +64,7 @@ HIGHLIGHTS = [  # Marketplace listing highlights, in listing.md order
     ("highlight-1-deadlines", "panel-clocks", 60),
     ("highlight-2-ready-to-file", "filing-readiness", 60),
     ("highlight-3-rovo-first-hour", "agent-start", 60),
+    ("screenshot-4-reporting-duties", "dora-clocks", 110),  # extra listing screenshot
 ]
 
 
