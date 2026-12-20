@@ -3,8 +3,7 @@
 **Video link (uploaded 19 Dec 2026, made Public on YouTube 20 Dec 2026 as the rules require):** https://youtu.be/MixYW1U0Blc
 
 Paste into the Devpost form section by section. Every number is in CLAIMS.md. Items in [brackets]
-are filled in on the day: the Marketplace status and the
-topical hook (checked on 19 Dec). No em dashes; say "AI agent", never a model or vendor name.
+are filled in on the day. Topical hook: the AEPD press note of 15 Dec 2026 (read at the source on 20 Dec). No em dashes; say "AI agent", never a model or vendor name.
 
 ---
 
@@ -31,6 +30,8 @@ A second example, also fictional: an Umrah booking company in Makkah. More than 
 I found no Jira app that runs breach clocks for the Gulf laws (a Marketplace search for "PDPL" returned no apps on 20 Dec 2026).
 
 Regulators punish the missed clock, not only the breach. The Dutch regulator fined Booking.com EUR 475,000 for reporting 22 days late. In July 2026 Austria's financial regulator fined a bank for "several delayed initial and intermediate reports" under DORA, the only DORA late-reporting decision we found: the staged deadlines are now enforced too.
+
+The volume is rising too. On 15 December 2026 Spain's data protection authority (AEPD) said it had received more than 7,500 breach notifications in the last 12 months, against 2,765 in 2025, and 1,576 in October 2026 alone, more than five times the figure for October 2025.
 
 Most privacy laws give 72 hours from the moment you become aware. A company with customers in several countries can owe notices to several regulators at once, each with its own article, recipient and wording. Orrick counted that a non-EU company may need to notify 42 EU authorities within 72 hours. Teams still work this out from a spreadsheet, or from one person's memory, at the worst possible moment.
 
@@ -86,6 +87,8 @@ A Forge app for Jira and Confluence with a Rovo agent and an MCP server, built d
 - Bilingual Arabic and English notices with Hijri dates.
 - A judge mode that fills a site with six incidents in every clock state, including a DORA payment outage mid-way through its reports, in one click.
 - 13 laws in one panel, from Riyadh and Bengaluru to Frankfurt, New York and Washington, each with its official quote.
+
+**What is real and what is sample data.** Real: the law texts and their quotes, the 51 scored enforcement cases and filings, the test counts, and the runs on live Atlassian Cloud sites (Jira, Confluence, Rovo and the MCP endpoint). Sample data: the demo company and the six demo incidents are invented. Nothing is ever sent to a regulator: the app drafts, and a person approves and files.
 
 ## What we learned
 

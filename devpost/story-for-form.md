@@ -8,6 +8,8 @@ I found no Jira app that runs breach clocks for the Gulf laws (a Marketplace sea
 
 Regulators punish the missed clock, not only the breach. The Dutch regulator fined Booking.com EUR 475,000 for reporting 22 days late. In July 2026 Austria's financial regulator fined a bank for "several delayed initial and intermediate reports" under DORA, the only DORA late-reporting decision we found: the staged deadlines are now enforced too.
 
+The volume is rising too. On 15 December 2026 Spain's data protection authority (AEPD) said it had received more than 7,500 breach notifications in the last 12 months, against 2,765 in 2025, and 1,576 in October 2026 alone, more than five times the figure for October 2025.
+
 Most privacy laws give 72 hours from the moment you become aware. A company with customers in several countries can owe notices to several regulators at once, each with its own article, recipient and wording. Orrick counted that a non-EU company may need to notify 42 EU authorities within 72 hours. Teams still work this out from a spreadsheet, or from one person's memory, at the worst possible moment.
 
 I had already built Amanah, a jurisdiction-aware privacy engine (October 2026, MIT). Codegeist was the chance to put it where incidents actually live: in Jira, next to the ticket.
@@ -80,5 +82,7 @@ Privacy leads, DPOs and security teams at companies serving customers in several
 **Planned price** (after the hackathon, through Atlassian's own billing): free for sites of up to 10 users; larger sites pay USD 1.50 per user per month for the first 100 users, USD 1.00 for the next 150, USD 0.50 up to 1,000 and USD 0.25 above. A 100-person company pays USD 150 a month; a 1,000-person company about USD 675. That sits in the range of established compliance apps on the Marketplace (USD 1.20 to 1.80 per user at 100 users, public price lists read 19 Dec 2026) and under a third of the one other breach-reporting app's entry price (USD 4.90). Atlassian bills for every user on the site, not only the privacy team, so the price per user has to stay low. The buyer is the privacy or security lead, and the comparison they make is a missed deadline: Booking.com paid EUR 475,000 for a late notice.
 
 ## Evidence
+
+**What is real and what is sample data.** Real: the law texts and their quotes, the 51 scored enforcement cases and filings, the test counts, and the runs on live Atlassian Cloud sites (Jira, Confluence, Rovo and the MCP endpoint). Sample data: the demo company and the six demo incidents are invented. Nothing is ever sent to a regulator: the app drafts, and a person approves and files.
 
 Source code, tests and every number with the command that reproduces it (CLAIMS.md): https://github.com/codewarriorGeek/codegeist-breach-clock
