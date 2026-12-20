@@ -1,6 +1,6 @@
 # Devpost submission draft (Codegeist 2026)
 
-**Video link (uploaded 19 Dec 2026; the rules require it to be PUBLIC on YouTube before submitting):** https://youtu.be/MixYW1U0Blc
+**Video link (uploaded 19 Dec 2026, made Public on YouTube 20 Dec 2026 as the rules require):** https://youtu.be/MixYW1U0Blc
 
 Paste into the Devpost form section by section. Every number is in CLAIMS.md. Items in [brackets]
 are filled in on the day: the Marketplace status and the
