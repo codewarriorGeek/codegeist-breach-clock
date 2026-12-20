@@ -372,6 +372,10 @@ permissions:
     - report:personal-data
     - read:app-data:jira
     - write:app-data:jira
+    # Teamwork Graph (read only, as the signed-in user): the teams a person is in and a team's
+    # members, so each Data Map system can name its owning team and fact tasks reach its people.
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
 app:
   rovo:
     tag: brclock

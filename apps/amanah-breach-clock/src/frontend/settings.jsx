@@ -6,7 +6,7 @@
  */
 import React, { useEffect, useState } from "react";
 import ForgeReconciler, {
-  Box, Button, ButtonGroup, Checkbox, DynamicTable, Heading, Inline, Label, SectionMessage,
+  Box, Button, ButtonGroup, Checkbox, DynamicTable, Heading, Inline, Label, Link, SectionMessage,
   Select, Spinner, Stack, Strong, Text, Textfield, UserPicker, xcss,
 } from "@forge/react";
 import { invoke } from "@forge/bridge";
@@ -23,6 +23,7 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [projects, setProjects] = useState(null);
   const [demoProject, setDemoProject] = useState(null);
+  const [register, setRegister] = useState(null);
   // Text fields are uncontrolled (defaultValue): a controlled UI Kit field round-trips every
   // keystroke through the bridge and drops characters when typing fast. formKey remounts the
   // fields whenever settings are replaced from the server; draftKey clears the add-system row.
@@ -95,6 +96,19 @@ function App() {
       const res = await invoke("createDemoIncidents", { projectKey: demoProject?.value });
       loaded(res.settings);
       setMessage({ appearance: "success", text: `Created ${res.created.join(", ")}. Open any of them: the Breach Clock sidebar shows its clocks. Every clock state is covered: due in 24 hours, due in 6 hours, overdue, waiting for confirmation, no personal data, and a DORA outage with its initial notification filed and the next report running.` });
+    } catch (e) {
+      setMessage({ appearance: "error", text: e.message });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const createRegister = async () => {
+    setBusy(true);
+    setMessage(null);
+    setRegister(null);
+    try {
+      setRegister(await invoke("createRegister"));
     } catch (e) {
       setMessage({ appearance: "error", text: e.message });
     } finally {
@@ -247,6 +261,36 @@ function App() {
           <Button onClick={addSystem}>Add</Button>
         </Inline>
         <Text>Remember to save after adding or removing systems.</Text>
+      </Stack>
+
+      {settings.systems.length > 0 && (
+        <Stack space="space.100">
+          <Heading size="small">System owners (Teamwork Graph)</Heading>
+          <Text>Name the person who owns each system. When an incident affects it, Breach Clock reads the owner's teams and teammates from the Atlassian Teamwork Graph, sends the technical fact tasks to the owner and can call the whole team in. Optional: without an owner, fact tasks go to the privacy lead.</Text>
+          <Inline space="space.200" shouldWrap alignBlock="end">
+            {settings.systems.map((s, i) => (
+              <Box key={`sys-owner-${s.id || s.name}-${formKey}`} xcss={PROJECT_PICKER}>
+                <UserPicker label={`Owner of ${s.name}`} name={`owner-${i}`}
+                  defaultValue={s.owner || undefined}
+                  onChange={(u) => setSettings((cur) => ({ ...cur,
+                    systems: cur.systems.map((x, j) => (j === i ? { ...x, owner: u?.id || null } : x)) }))} />
+              </Box>
+            ))}
+          </Inline>
+          <Text>Remember to save after changing an owner.</Text>
+        </Stack>
+      )}
+
+      <Stack space="space.100">
+        <Heading size="small">Breach register</Heading>
+        <Text>GDPR Art. 33(5) asks you to document every personal data breach, notified or not, with its facts, effects and the action taken. One click builds that register as an unpublished Confluence draft from the incidents you can see in Jira: what was owed to whom, what was filed and how early, and the tamper check of each history.</Text>
+        <Box><Button isDisabled={busy} onClick={createRegister}>Create breach register in Confluence</Button></Box>
+        {register && (
+          <SectionMessage appearance="success">
+            <Text>{`Register draft created with ${register.count} incident(s)${register.drills ? `, ${register.drills} practice drill(s) left out` : ""}${register.hidden ? `, ${register.hidden} you cannot see left out` : ""}. `}
+              <Link href={register.url} openNewTab>Open the draft in Confluence</Link></Text>
+          </SectionMessage>
+        )}
       </Stack>
     </Stack>
   );

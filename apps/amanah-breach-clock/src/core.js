@@ -105,7 +105,9 @@ export function normaliseSettings(input) {
     while (ids.has(id)) id += "-2";
     ids.add(id);
     const categories = (sys.categories || []).map((c) => String(c).trim()).filter(Boolean);
-    return { id, name, region, categories };
+    // Optional owner (an Atlassian account ID): the person the Teamwork Graph starts from.
+    const owner = sys.owner && /^[A-Za-z0-9:_-]{1,128}$/.test(String(sys.owner)) ? String(sys.owner) : null;
+    return owner ? { id, name, region, categories, owner } : { id, name, region, categories };
   });
   const dpoContact = String(s.dpoContact || "").trim().slice(0, 300);
   const noticeSpaceKey = String(s.noticeSpaceKey || "").trim();

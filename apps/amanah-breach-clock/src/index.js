@@ -18,7 +18,11 @@ import {
   COUNTRIES, DEFAULT_SETTINGS, DEMO_INCIDENTS, DEMO_SETTINGS, REGIME_CHOICES, assessIncident, noticeTo, demoIncidentRecord, autoIncident, hasIncidentLabel,
   normaliseSettings, remindersDue, startCommentText, utcToZoned, zonedToUtc,
 } from "./core.js";
-import { captureFactAnswer, createFactTasks, createIssueAsUser, createNoticeDraft } from "./service.js";
+import {
+  callInTeam, captureFactAnswer, createConfluenceDraft, createFactTasks, createIssueAsUser, createNoticeDraft,
+  incidentResponseTeam, issueAsUser,
+} from "./service.js";
+import { buildRegister, registerRows } from "./register.js";
 import {
   deleteIncident, getIncident, getSettingsAnywhere, getStoredSettings, putIncident, saveSettingsRecord,
 } from "./store.js";
@@ -205,6 +209,51 @@ resolver.define("createFactTasks", async ({ context }) => {
   return { ...incidentModel(settings, await getIncident(issue.id)), tasksCreated: r.created };
 });
 
+/**
+ * The response team for this incident from the Teamwork Graph, as the viewer: the owner of each
+ * affected system, the owner's teams and their members.
+ */
+resolver.define("getResponseTeam", async ({ context }) => {
+  const issue = issueFrom(context);
+  return incidentResponseTeam(issue.id);
+});
+
+/** Post one comment that mentions the response team and names the soonest deadline. */
+resolver.define("callInTeam", async ({ context }) => {
+  const issue = issueFrom(context);
+  await requireEditPermission(issue.key);
+  const called = await callInTeam({ issueKeyOrId: issue.id, by: context.accountId });
+  const settings = await loadSettings();
+  return { ...incidentModel(settings, await getIncident(issue.id)), called };
+});
+
+/**
+ * Breach register (GDPR Art. 33(5)): an unpublished Confluence draft listing every incident the
+ * admin can see in Jira, notified or not, with facts, duties, filings and the history check.
+ */
+resolver.define("createRegister", async ({ context }) => {
+  requireAdminModule(context);
+  const settings = await loadSettings();
+  if (!settings.noticeSpaceKey) throw new Error("Enter a Confluence space key for notice drafts first, and save");
+  const stored = (await allIncidents()).slice(0, REGISTER_MAX);
+  const items = [];
+  let hidden = 0;
+  for (let i = 0; i < stored.length; i += 10) {
+    const batch = await Promise.all(stored.slice(i, i + 10).map(async ({ issueId, incident }) => {
+      try { return { issue: await issueAsUser(issueId), incident }; } catch { return null; }
+    }));
+    for (const b of batch) {
+      if (b) items.push({ ...b, view: assessIncident(settings, b.incident) });
+      else hidden += 1;
+    }
+  }
+  const { rows, drills } = registerRows(items);
+  const page = buildRegister({ rows, drills, hidden, disclaimer: items[0]?.view.disclaimer || "Engineering aid, not legal advice." });
+  const draft = await createConfluenceDraft(settings.noticeSpaceKey, page.title, page.body);
+  return { url: draft.url, count: page.count, drills, hidden };
+});
+const REGISTER_MAX = 200;
+
 resolver.define("resetIncident", async ({ context }) => {
   const issue = issueFrom(context);
   await requireEditPermission(issue.key);
@@ -232,7 +281,10 @@ resolver.define("createDemoIncidents", async ({ payload, context }) => {
   const stored = await getStoredSettings() || {};
   const settings = await saveSettingsRecord({ ...DEMO_SETTINGS, ...stored,
     markets: DEMO_SETTINGS.markets, controllerCountry: DEMO_SETTINGS.controllerCountry,
-    systems: DEMO_SETTINGS.systems,
+    // Keep an owner already chosen for a demo system; otherwise the person running judge mode
+    // owns it, so the response team (Teamwork Graph) has someone to start from.
+    systems: DEMO_SETTINGS.systems.map((s) => ({ ...s,
+      owner: (stored.systems || []).find((x) => x.id === s.id)?.owner || context.accountId })),
     regimes: [...new Set([...(stored.regimes || []), ...DEMO_SETTINGS.regimes])] });
   const meta = await api.asUser().requestJira(route`/rest/api/3/issue/createmeta/${projectKey}/issuetypes`,
     { headers: { Accept: "application/json" } });

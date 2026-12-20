@@ -15,7 +15,7 @@
 import { withAudit } from "./readiness.js";
 
 /** Fields that hold an account ID, and the sibling field holding when it was stored. */
-const ID_FIELDS = { by: "at", startedBy: "startedAt", confirmedBy: "confirmedAt", assignee: "at", factOwner: null };
+const ID_FIELDS = { by: "at", startedBy: "startedAt", confirmedBy: "confirmedAt", assignee: "at", factOwner: null, owner: null };
 const ACCOUNT_ID = /^[A-Za-z0-9:_-]{1,128}$/;
 export const CHECK_EVERY_MS = 7 * 24 * 60 * 60 * 1000; // Atlassian's default cycle period
 export const RETRY_AFTER_MS = 24 * 60 * 60 * 1000;     // after a failed report

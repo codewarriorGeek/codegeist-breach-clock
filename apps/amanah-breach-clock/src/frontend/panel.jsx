@@ -356,6 +356,70 @@ function Readiness({ readiness, drill, onUpdated }) {
   );
 }
 
+/**
+ * Response team from the Teamwork Graph: the owner of each affected system (Data Map), the
+ * owner's teams and their members, read as the viewer. One click calls them in with a comment
+ * that mentions each person and names the soonest deadline.
+ */
+function ResponseTeam({ calledIn, onUpdated }) {
+  const [team, setTeam] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState(null);
+  useEffect(() => {
+    invoke("getResponseTeam").then(setTeam)
+      .catch((e) => setTeam({ available: false, owners: [], reason: e.message }));
+  }, []);
+  const call = async () => {
+    setBusy(true);
+    setMessage(null);
+    try {
+      const res = await invoke("callInTeam");
+      onUpdated(res);
+      setMessage(`Called in ${res.called.people} person(s)${res.called.teams.length ? ` from ${res.called.teams.join(", ")}` : ""}. They are mentioned in a comment on this work item.`);
+    } catch (e) {
+      setMessage(e.message);
+    } finally { setBusy(false); }
+  };
+  if (!team) return <Spinner label="Reading the Teamwork Graph" />;
+  const others = team.owners.reduce((n, o) => n + o.teams.reduce((m, t) => m + t.members.filter((x) => x.accountId !== o.accountId).length, 0), 0);
+  return (
+    <Stack space="space.100">
+      <Heading size="small">Response team (Teamwork Graph)</Heading>
+      {team.owners.length === 0 ? <Text>{team.reason}</Text> : (
+        <>
+          <Text>Technical fact tasks go to the owner of the affected system; legal and communication facts go to the privacy lead. Teams and members come from the Atlassian Teamwork Graph, limited to what you may see.</Text>
+          <DynamicTable
+            head={{ cells: [
+              { key: "s", content: "Affected system" }, { key: "o", content: "Owner" },
+              { key: "t", content: "Team" }, { key: "m", content: "Members" },
+            ] }}
+            rows={team.owners.flatMap((o) => (o.teams.length ? o.teams : [null]).map((t, i) => ({
+              key: `${o.accountId}-${t ? t.id : "none"}`,
+              cells: [
+                { key: "s", content: i === 0 ? <Strong>{o.systems.join(", ")}</Strong> : "" },
+                { key: "o", content: i === 0 ? <User accountId={o.accountId} /> : "" },
+                { key: "t", content: t ? (t.url ? <Link href={t.url} openNewTab>{t.name}</Link> : <Text>{t.name}</Text>)
+                  : <Text>{team.available ? "Not in a team yet" : "Not available"}</Text> },
+                { key: "m", content: t ? (
+                  <Inline space="space.100" shouldWrap>
+                    {t.members.map((m) => <User key={m.accountId} accountId={m.accountId} />)}
+                  </Inline>
+                ) : "" },
+              ],
+            })))}
+          />
+          {!team.available && team.reason && <Text>{team.reason}</Text>}
+          {calledIn && <Text>{`Called in ${calledIn.people} person(s) on ${String(calledIn.at).slice(0, 16).replace("T", " ")} UTC.`}</Text>}
+          {message && <SectionMessage appearance="information"><Text>{message}</Text></SectionMessage>}
+          {team.available && others > 0 && (
+            <Box><Button isDisabled={busy} onClick={call}>{busy ? "Posting..." : `Call in the team (${others} more ${others === 1 ? "person" : "people"})`}</Button></Box>
+          )}
+        </>
+      )}
+    </Stack>
+  );
+}
+
 function History({ audit, timeZone, check }) {
   if (!audit || audit.length === 0) return null;
   return (
@@ -414,6 +478,9 @@ function Result({ incident, view, aware, settings, readiness, stale, drill, hist
       )}
       {readiness && incident.personalData && (
         <Readiness readiness={readiness} drill={drill} onUpdated={onUpdated} />
+      )}
+      {(incident.systemIds || []).length > 0 && (
+        <ResponseTeam calledIn={incident.calledIn} onUpdated={onUpdated} />
       )}
       <Heading size="small">Laws in scope</Heading>
       {view.laws.length === 0 && <Text>No law in the packs applies with these settings.</Text>}

@@ -10,6 +10,7 @@ import { buildNotice, countToComplete } from "./notice.js";
 import { factsFingerprint, readiness, withAudit } from "./readiness.js";
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
 import { getIncident, getIncidentAnywhere, getSettingsAnywhere, putIncident } from "./store.js";
+import { callInComment, factAssignee, responseTeam } from "./teams.js";
 
 /** Settings from this installation, or the Jira copy when it has none (see store.js). */
 export const loadSettings = getSettingsAnywhere;
@@ -246,9 +247,9 @@ function factTaskDescription(item) {
 }
 
 /**
- * Create one subtask per missing required fact, assigned to the settings' fact owner (or the
- * person asking). Skips facts that already have a task or an answer. Runs as the user.
- * Returns { created: [{ key, label }], assignee }.
+ * Create one subtask per missing required fact. Technical facts go to the owner of the affected
+ * system (Data Map), the rest to the settings' fact owner (or the person asking). Skips facts that already have a task or an answer. Runs as the user.
+ * Returns { created: [{ key, label }], toOwner }.
  */
 export async function createFactTasks({ issueKeyOrId, by }) {
   const { issue, settings, incident: seen } = await clockForIssue(issueKeyOrId);
@@ -257,14 +258,16 @@ export async function createFactTasks({ issueKeyOrId, by }) {
   const view = assessIncident(settings, incident);
   const r = readiness({ view, incident, settings });
   const todo = r.missing.filter((i) => !(incident.factTasks || {})[i.key]);
-  if (todo.length === 0) return { created: [], assignee: null };
+  if (todo.length === 0) return { created: [], toOwner: 0 };
   const projectKey = issue.key.split("-")[0];
   const typeId = await subtaskTypeId(projectKey);
   if (!typeId) throw new Error(`Space ${projectKey} has no subtask work type, so fact tasks cannot be created.`);
-  const assignee = settings.factOwner || by || null;
   const created = [];
   const tasks = {};
+  let toOwner = 0;
   for (const item of todo) {
+    // Technical facts go to the owner of the affected system, the rest to the privacy lead.
+    const { assignee, via } = factAssignee(item.key, settings, incident, by);
     const fields = { project: { key: projectKey }, parent: { key: issue.key }, issuetype: { id: typeId },
       summary: `Fact needed: ${item.label}`.slice(0, 250), description: factTaskDescription(item) };
     let res = await api.asUser().requestJira(route`/rest/api/3/issue`, {
@@ -281,13 +284,15 @@ export async function createFactTasks({ issueKeyOrId, by }) {
     if (!res.ok) throw new Error(`Jira did not create the fact task (${res.status}): ${(await res.text()).slice(0, 200)}`);
     const sub = await res.json();
     tasks[item.key] = { issueKey: sub.key, issueId: sub.id, assignee, at: new Date().toISOString() };
+    if (via === "system-owner") toOwner += 1;
     await kvs.set(`facttask:${sub.id}`, { incidentId: issue.id, itemKey: item.key, label: item.label });
     created.push({ key: sub.key, label: item.label });
   }
   const fresh = (await getIncident(issue.id)) || incident;
   await putIncident(issue.id, withAudit({ ...fresh, factTasks: { ...(fresh.factTasks || {}), ...tasks } }, by,
-    `Asked for ${created.length} missing fact(s): ${created.map((c) => c.key).join(", ")}`));
-  return { created, assignee };
+    `Asked for ${created.length} missing fact(s): ${created.map((c) => c.key).join(", ")}${
+      toOwner ? ` (${toOwner} to the owner of the affected system)` : ""}`));
+  return { created, toOwner };
 }
 
 /** Plain text of a comment body (ADF). */
@@ -325,4 +330,43 @@ export async function captureFactAnswer(issueId) {
   await putIncident(link.incidentId, withAudit({ ...incident, answers: { ...(incident.answers || {}), [link.itemKey]: answer } },
     answer.by, `Fact provided in ${body.key}: ${link.label}`));
   return true;
+}
+
+/**
+ * The response team for an incident, read from the Teamwork Graph as the signed-in user
+ * (see teams.js). Never throws for a graph problem: the answer says why it is not available.
+ */
+export async function incidentResponseTeam(issueKeyOrId) {
+  const { issue, settings, incident } = await clockForIssue(issueKeyOrId);
+  if (!incident) throw new Error(`No breach clock is running on ${issue.key}`);
+  return responseTeam(settings, incident);
+}
+
+/**
+ * Call the response team in: one comment on the incident, written as the user, that mentions
+ * the owner of each affected system and their teammates (from the Teamwork Graph) and names the
+ * soonest deadline. Jira notifies the people mentioned. Recorded in the history with the number
+ * of people only. Returns { people: number, teams: [names] }.
+ */
+export async function callInTeam({ issueKeyOrId, by }) {
+  const { issue, settings, incident: seen, view } = await clockForIssue(issueKeyOrId);
+  if (!seen) throw new Error(`No breach clock is running on ${issue.key}`);
+  const incident = await storedForWrite(issue);
+  const team = await responseTeam(settings, incident);
+  const next = view.clocks.find((c) => c.deadlineUtc && !c.notified);
+  const soonest = next ? { law: next.law, recipient: noticeTo(next), dueText: next.deadlineLocal || `${next.deadlineUtc} UTC` } : null;
+  const { people, body } = callInComment(team, soonest, by);
+  if (people.length === 0) {
+    throw new Error(team.reason || "There is nobody else to call in: the owner's teams have no other members in the Teamwork Graph.");
+  }
+  const res = await api.asUser().requestJira(route`/rest/api/3/issue/${issue.id}/comment`, {
+    method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify({ body }),
+  });
+  if (!res.ok) throw new Error(`Jira did not post the comment (${res.status}): ${(await res.text()).slice(0, 200)}`);
+  const teams = [...new Set(team.owners.flatMap((o) => o.teams.map((t) => t.name)))];
+  const fresh = (await getIncident(issue.id)) || incident;
+  await putIncident(issue.id, withAudit({ ...fresh, calledIn: { at: new Date().toISOString(), by, people: people.length } }, by,
+    `Called in the response team: ${people.length} person(s)${teams.length ? ` from ${teams.join(", ")}` : ""} (Teamwork Graph)`));
+  return { people: people.length, teams };
 }
