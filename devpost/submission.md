@@ -1,6 +1,6 @@
 # Devpost submission draft (Codegeist 2026)
 
-**Video link (Unlisted, uploaded 19 Dec 2026):** https://youtu.be/MixYW1U0Blc
+**Video link (uploaded 19 Dec 2026; the rules require it to be PUBLIC on YouTube before submitting):** https://youtu.be/MixYW1U0Blc
 
 Paste into the Devpost form section by section. Every number is in CLAIMS.md. Items in [brackets]
 are filled in on the day: the Marketplace status and the
@@ -24,13 +24,13 @@ Apps for Business Teams (the category text names legal teams)
 
 ## Inspiration
 
-In 2020 the Dutch regulator fined Booking.com EUR 475,000 for reporting a data breach 22 days late. The breach itself was not the costly part; the missed clock was.
+I am a developer in Madinah. My customers' world is the Gulf plus Europe: a fintech in Riyadh with customers in Saudi Arabia, the UAE and Germany answers to Saudi PDPL, UAE PDPL and GDPR at the same time, and one of its notices has to be written in Arabic. When a bucket leaks at night, three laws and two regulators are on the clock before anyone has looked up which laws apply. I found no Jira app that runs breach clocks for the Gulf laws (a Marketplace search for "PDPL" returned no apps on 20 Dec 2026).
 
-Most privacy laws give 72 hours from the moment you become aware. A company with customers in several countries can owe notices to several regulators at once, each with its own article, recipient and wording, and the clock starts before anyone has looked up which laws apply. Orrick counted that a non-EU company may need to notify 42 EU authorities within 72 hours. Teams still work this out from a spreadsheet, or from one person's memory, at the worst possible moment.
+Regulators punish the missed clock, not only the breach. The Dutch regulator fined Booking.com EUR 475,000 for reporting 22 days late. In July 2026 Austria's financial regulator fined a bank for "several delayed initial and intermediate reports" under DORA, the only DORA late-reporting decision we found: the staged deadlines are now enforced too.
 
-I am a developer in Madinah. My customers' world is the Gulf plus Europe: Saudi PDPL, UAE PDPL and GDPR at the same time. I had already built Amanah, a jurisdiction-aware privacy engine (October 2026, MIT). Codegeist was the chance to put it where incidents actually live: in Jira, next to the ticket.
+Most privacy laws give 72 hours from the moment you become aware. A company with customers in several countries can owe notices to several regulators at once, each with its own article, recipient and wording. Orrick counted that a non-EU company may need to notify 42 EU authorities within 72 hours. Teams still work this out from a spreadsheet, or from one person's memory, at the worst possible moment.
 
-[TOPICAL HOOK, one line, a breach or regulator action in the news in December 2026, checked on 19 Dec]
+I had already built Amanah, a jurisdiction-aware privacy engine (October 2026, MIT). Codegeist was the chance to put it where incidents actually live: in Jira, next to the ticket.
 
 ## What it does
 
@@ -64,6 +64,8 @@ The app never sends anything to a regulator or to individuals. It is an engineer
 ## How it meets the technology requirement
 
 A Forge app for Jira and Confluence with a Rovo agent and an MCP server, built during the hackathon. Reused: the law packs and engine logic from my Amanah project (October 2026, MIT), ported to JavaScript. All Forge code, the panel, the agent, the MCP tools, readiness, drafting, reminders and the judge mode were written in November and December 2026.
+
+**What existed before, and what was built during the submission period.** Before: the six privacy law packs and the engine's logic, in my open-source Amanah project (October 2026). Built during Codegeist: the port of that engine, the whole Forge app (issue panel, sidebar, settings, label trigger, hourly reminders), the Rovo agent and its incident response, the seven MCP tools, filing readiness and fact tasks, Confluence notice drafts in English and Arabic, the practice drill, the seven reporting duties (EU DORA, EU NIS2, SEC 8-K, HIPAA, India CERT-In, NYDFS) with business-day and staged clocks, the tamper-evident history, four-eyes approval, closed-account erasure, and all the validation against law texts and real cases.
 
 ## Challenges we ran into
 
