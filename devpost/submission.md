@@ -57,7 +57,7 @@ The app never sends anything to a regulator or to individuals. It is an engineer
 - **Forge app, Runs on Atlassian.** No outside services, no data egress, no paid AI. Modules: `jira:issuePanel`, `jira:issueContext`, `jira:adminPage`, `rovo:agent` (8 actions), `rovo:mcp` (7 tools), `action`, `trigger`, `scheduledTrigger` and `jira:entityProperty`, plus Confluence drafts through the REST API.
 - **A deterministic engine decides every legal outcome.** The law packs, regions and deadline rules were ported from Amanah to JavaScript and checked against the original on golden fixtures (5,345 tests). The AI agent only calls the engine's actions; its instructions forbid it to compute or round a deadline, and text inside tickets is treated as data, not instructions.
 - **Rules checked against the law.** All 12 deadline rules were compared word for word with the official texts (EUR-Lex, legislation.gov.uk, SDAIA, the UAE legislation portal, the India Gazette, leginfo): none differs in substance. Each clock shows its quote.
-- **Tested against real enforcement.** We collected 21 rulings on breach notification from 15 regulator decisions and ran the 14 timed ones through the engine: 13 of 14 verdicts match the regulator's. For the new reporting duties we ran 37 real dated cases (27 SEC 8-K filings, 8 HIPAA actions by HHS, 10 NYDFS orders): 36 of 37 match the record, including the exact due date HHS itself stated in one case. Both misses are cases where the regulator said the breach should have been noticed earlier, which no clock can see.
+- **Tested against real enforcement.** We collected 21 rulings on breach notification from 15 regulator decisions and ran the 14 timed ones through the engine: 13 of 14 verdicts match the regulator's. For the new reporting duties we collected 45 real dated cases (27 SEC 8-K filings, 8 HIPAA actions by HHS, 10 NYDFS orders) and scored the 37 with published dates: 36 of 37 match the record, including the exact due date HHS itself stated in one case. Both misses are cases where the regulator said the breach should have been noticed earlier, which no clock can see.
 - **Pre-registered controls.** 12 expected results were written from the law texts and committed before the test runner existed. 12 of 12 pass on the first run, no expectation edited.
 - **Storage that works across installations.** Atlassian's MCP gateway runs the tools in the app's Confluence installation, which has its own empty storage. Every save therefore keeps a read-only copy in Jira (an app property for the settings, an indexed issue property for each incident), so the tools answer the same everywhere. Verified 7 of 7 tools live through mcp.atlassian.com.
 - **Personal data handled properly.** The history keeps Atlassian account IDs only. Once a week the app reports them with Forge's personal data reporting API and erases any account Atlassian reports as closed.
@@ -95,7 +95,7 @@ The hard part of breach response is not writing the notice; it is knowing, in th
 
 - US state breach laws, UK NIS, national NIS2 variations, and data-subject request clocks.
 - A team-wide clock board.
-- Marketplace listing [on submit day write what is true: "submitted for review on <date>" with the link, or "being prepared"; never "listed" before approval].
+- Atlassian Marketplace listing by Awani LLC: being prepared. [On submit day write what is true: "submitted for review on <date>" with the link; never "listed" before approval.]
 
 ## Built with
 
@@ -103,7 +103,7 @@ forge, jira, confluence, rovo, rovo-agents, rovo-mcp, javascript, react, forge-u
 
 ## Who it is for, and price
 
-Privacy leads, DPOs and security teams at companies serving customers in several countries: for example a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany (the demo company). Free today on the Atlassian Marketplace; source code under the MIT License.
+Privacy leads, DPOs and security teams at companies serving customers in several countries: for example a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany (the demo company). Free today; source code under the MIT License.
 
 **Planned price** (after the hackathon, through Atlassian's own billing): free for sites of up to 10 users; larger sites pay USD 1.50 per user per month for the first 100 users, USD 1.00 for the next 150, USD 0.50 up to 1,000 and USD 0.25 above. A 100-person company pays USD 150 a month; a 1,000-person company about USD 675. That sits in the range of established compliance apps on the Marketplace (USD 1.20 to 1.80 per user at 100 users, public price lists read 19 Dec 2026) and under a third of the one other breach-reporting app's entry price (USD 4.90). Atlassian bills for every user on the site, not only the privacy team, so the price per user has to stay low. The buyer is the privacy or security lead, and the comparison they make is a missed deadline: Booking.com paid EUR 475,000 for a late notice.
 

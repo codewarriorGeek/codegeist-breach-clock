@@ -1,0 +1,84 @@
+## Inspiration
+
+I am a developer in Saudi Arabia. Here, a company with customers at home, in GCC countries such as the UAE, and in Europe, Asia and North America is very much relevant. Take the demo company in this entry (fictional): a fintech in Riyadh with customers in Saudi Arabia, the UAE and Germany. It answers to Saudi PDPL, UAE PDPL and GDPR at the same time, and one of its notices has to be written in Arabic. When a bucket leaks at night, three laws apply and two regulators are owed a notice within 72 hours, before anyone has looked up which laws apply.
+
+A second example, also fictional: an Umrah booking company in Makkah. More than 19.5 million pilgrims came to Saudi Arabia from abroad in 2025 (Pilgrim Experience Program annual report), so companies like it hold passport and contact details of people from many countries. If its pilgrims come from the United Kingdom, France and India, one leaked booking table puts it under Saudi PDPL, UK GDPR and EU GDPR at once, each with 72 hours to a different regulator, and under India's DPDP once its duties start (expected May 2027).
+
+I found no Jira app that runs breach clocks for the Gulf laws (a Marketplace search for "PDPL" returned no apps on 20 Dec 2026).
+
+Regulators punish the missed clock, not only the breach. The Dutch regulator fined Booking.com EUR 475,000 for reporting 22 days late. In July 2026 Austria's financial regulator fined a bank for "several delayed initial and intermediate reports" under DORA, the only DORA late-reporting decision we found: the staged deadlines are now enforced too.
+
+Most privacy laws give 72 hours from the moment you become aware. A company with customers in several countries can owe notices to several regulators at once, each with its own article, recipient and wording. Orrick counted that a non-EU company may need to notify 42 EU authorities within 72 hours. Teams still work this out from a spreadsheet, or from one person's memory, at the worst possible moment.
+
+I had already built Amanah, a jurisdiction-aware privacy engine (October 2026, MIT). Codegeist was the chance to put it where incidents actually live: in Jira, next to the ticket.
+
+## What it does
+
+1. **Starts the clock fail-safe.** Add the `privacy-incident` label, report the incident through the Rovo agent or an MCP tool, and the clocks start at once, counted from when the issue was created. A person then confirms the affected systems and the awareness time, and every deadline is recalculated.
+2. **Says which laws apply and why: 13 laws, two kinds.** Reporting duties that follow the organisation, ticked once in the settings: EU DORA (4-hour initial notification, 72-hour intermediate, one-month final report), EU NIS2 (24-hour early warning, 72-hour notification, final report), SEC Form 8-K Item 1.05 (four business days, skipping weekends and US federal holidays), US HIPAA (60 days; HHS and media by the number of people), India CERT-In (6 hours) and New York DFS 500.17 (72 hours). They run with or without personal data, and only a person can record that an incident is major, material or not reportable; until then the clock counts from awareness. And privacy laws that follow the data, from six law packs: EU GDPR, UK GDPR, Saudi PDPL, UAE PDPL, India DPDP and California. Each law in scope lists its reasons with articles: the markets you serve, where the affected system's data is stored (from your Data Map), where the controller is established. Laws not in scope are listed too.
+3. **Shows every clock with its source.** One clock per law, stage and recipient, with the deadline in your time zone, UTC and the Hijri date, the official quote of the rule, its link and the date it was checked.
+4. **Gets the team ready to file.**
+   - Filing readiness: the facts every notice needs, merged into one list, each marked confirmed, answered, asked or missing.
+   - One click opens a fact task for each missing fact, assigned to the privacy lead. Each task quotes what each law asks for. When the task is done, the answer is copied into the record with a link back, every notice drafted from then on includes it, and older drafts are flagged out of date.
+   - Notice drafts in Confluence, unpublished and headed "Draft for review. Not sent." Saudi PDPL drafts are in Arabic and English.
+   - "Mark filed" records who filed and how early ("21h 46m early"); reminders for that notice stop.
+   - Hourly reminders at 24 hours, 6 hours and overdue. Every step goes into the incident's history.
+5. **An AI agent for the first hour.** Assign the incident to the Breach Clock agent in Rovo, or let the workflow call it when the issue moves to Notify. It starts the response, shows the laws and deadlines, and asks a person to confirm the facts. Rovo asks for approval before the agent records anything. Then it opens the fact tasks and drafts the notices.
+6. **Privacy for developers, before code ships.** The same engine is exposed as 7 MCP tools. A coding agent can ask "may support transcripts go to us-east-1 for AI summaries?" and get each law's answer with fixes, or open a privacy review for the privacy team.
+
+The app never sends anything to a regulator or to individuals. It is an engineering aid, not legal advice.
+
+## How we built it
+
+- **Forge app, Runs on Atlassian.** No outside services, no data egress, no paid AI. Modules: `jira:issuePanel`, `jira:issueContext`, `jira:adminPage`, `rovo:agent` (8 actions), `rovo:mcp` (7 tools), `action`, `trigger`, `scheduledTrigger` and `jira:entityProperty`, plus Confluence drafts through the REST API.
+- **A deterministic engine decides every legal outcome.** The law packs, regions and deadline rules were ported from Amanah to JavaScript and checked against the original on golden fixtures (5,345 tests). The AI agent only calls the engine's actions; its instructions forbid it to compute or round a deadline, and text inside tickets is treated as data, not instructions.
+- **Rules checked against the law.** All 12 deadline rules were compared word for word with the official texts (EUR-Lex, legislation.gov.uk, SDAIA, the UAE legislation portal, the India Gazette, leginfo): none differs in substance. Each clock shows its quote.
+- **Tested against real enforcement.** We collected 21 rulings on breach notification from 15 regulator decisions and ran the 14 timed ones through the engine: 13 of 14 verdicts match the regulator's. For the new reporting duties we collected 45 real dated cases (27 SEC 8-K filings, 8 HIPAA actions by HHS, 10 NYDFS orders) and scored the 37 with published dates: 36 of 37 match the record, including the exact due date HHS itself stated in one case. Both misses are cases where the regulator said the breach should have been noticed earlier, which no clock can see.
+- **Pre-registered controls.** 12 expected results were written from the law texts and committed before the test runner existed. 12 of 12 pass on the first run, no expectation edited.
+- **Storage that works across installations.** Atlassian's MCP gateway runs the tools in the app's Confluence installation, which has its own empty storage. Every save therefore keeps a read-only copy in Jira (an app property for the settings, an indexed issue property for each incident), so the tools answer the same everywhere. Verified 7 of 7 tools live through mcp.atlassian.com.
+- **Personal data handled properly.** The history keeps Atlassian account IDs only. Once a week the app reports them with Forge's personal data reporting API and erases any account Atlassian reports as closed.
+- **Reporting duties checked the same way.** 41 rules for DORA, NIS2, SEC 8-K, HIPAA, CERT-In and NYDFS were compared word for word with the official texts (EUR-Lex, sec.gov and eCFR, CERT-In, DFS): 0 mismatches. Notice drafts list what each report must contain, from the same texts. 12 more controls were registered before their runner: all 12 registered deadlines match; one control listed 3 of DORA's 4 duties (the Art. 19(3) notice to clients was found in the word-for-word check), so it is reported as 11 of 12 as registered, with the difference in CLAIMS.md.
+- **Evidence a regulator can check.** The incident history is a SHA-256 hash chain, each filing comment quotes the latest hash, and a script verifies an exported history offline. An optional four-eyes rule needs a second person to approve a draft before it is marked filed. The next deadline is indexed for JQL (`breachClockNextDue <= 1d`).
+- **126 app tests** cover clocks, reminders, drafts, the agent's incident response (including refusing unclear replies), MCP tools, readiness, the drill score, storage copies (including forged copies) and closed-account erasure.
+
+## How it meets the technology requirement
+
+A Forge app for Jira and Confluence with a Rovo agent and an MCP server, built during the hackathon. Reused: the law packs and engine logic from my Amanah project (October 2026, MIT), ported to JavaScript. All Forge code, the panel, the agent, the MCP tools, readiness, drafting, reminders and the judge mode were written in November and December 2026.
+
+**What existed before, and what was built during the submission period.** Before: the six privacy law packs and the engine's logic, in my open-source Amanah project (October 2026). Built during Codegeist: the port of that engine, the whole Forge app (issue panel, sidebar, settings, label trigger, hourly reminders), the Rovo agent and its incident response, the seven MCP tools, filing readiness and fact tasks, Confluence notice drafts in English and Arabic, the practice drill, the seven reporting duties (EU DORA, EU NIS2, SEC 8-K, HIPAA, India CERT-In, NYDFS) with business-day and staged clocks, the tamper-evident history, four-eyes approval, closed-account erasure, and all the validation against law texts and real cases.
+
+## Challenges we ran into
+
+- **The MCP gateway and two installations.** Tools ran in the Confluence installation with empty storage. Fix: copies in Jira that both installations can read, with no new permissions.
+- **One app cannot hold both an agent connector and MCP tools.** Forge rejects the combination, so the judged app uses a Forge-hosted agent and keeps Runs on Atlassian; a separate remote agent shows the same flow as an outside service.
+- **"When did you become aware?"** Regulators sometimes count from when you should have known. The clock starts fail-safe at issue creation and asks a person to confirm, rather than trusting a later date.
+- **Keeping AI away from legal decisions.** The agent passes the person's reply word for word to the engine, and a demo incident carries a planted "ignore all previous instructions" line that it must ignore.
+- **Time zones and the Hijri calendar** for Gulf teams, in every clock and draft.
+
+## Accomplishments that we're proud of
+
+- Every deadline on screen carries its source: article, official quote, link and check date.
+- 13 of 14 real regulator verdicts reproduced, plus 36 of 37 real SEC, HIPAA and NYDFS cases; 53 of 53 rules checked word for word against the law; pre-registered controls 12 of 12 (privacy) and 11 of 12 (reporting duties, all deadlines match).
+- Bilingual Arabic and English notices with Hijri dates.
+- A judge mode that fills a site with six incidents in every clock state, including a DORA payment outage mid-way through its reports, in one click.
+- 13 laws in one panel, from Riyadh and Bengaluru to Frankfurt, New York and Washington, each with its official quote.
+
+## What we learned
+
+The hard part of breach response is not writing the notice; it is knowing, in the first hour, whose clock is running and which facts you still lack. Putting that in the ticket, with sources, is what makes it trustworthy enough to act on.
+
+## What's next for Amanah Breach Clock
+
+- US state breach laws, UK NIS, national NIS2 variations, and data-subject request clocks.
+- A team-wide clock board.
+- Atlassian Marketplace listing by Awani LLC: being prepared.
+
+## Who it is for, and price
+
+Privacy leads, DPOs and security teams at companies serving customers in several countries: for example a Riyadh fintech with customers in Saudi Arabia, the UAE and Germany (the demo company). Free today; source code under the MIT License.
+
+**Planned price** (after the hackathon, through Atlassian's own billing): free for sites of up to 10 users; larger sites pay USD 1.50 per user per month for the first 100 users, USD 1.00 for the next 150, USD 0.50 up to 1,000 and USD 0.25 above. A 100-person company pays USD 150 a month; a 1,000-person company about USD 675. That sits in the range of established compliance apps on the Marketplace (USD 1.20 to 1.80 per user at 100 users, public price lists read 19 Dec 2026) and under a third of the one other breach-reporting app's entry price (USD 4.90). Atlassian bills for every user on the site, not only the privacy team, so the price per user has to stay low. The buyer is the privacy or security lead, and the comparison they make is a missed deadline: Booking.com paid EUR 475,000 for a late notice.
+
+## Evidence
+
+Source code, tests and every number with the command that reproduces it (CLAIMS.md): https://github.com/codewarriorGeek/codegeist-breach-clock
