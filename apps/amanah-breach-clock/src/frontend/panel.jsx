@@ -431,7 +431,8 @@ function History({ audit, timeZone, check }) {
           : check.complete ? <Lozenge appearance="success">Tamper check passed</Lozenge>
             : <Lozenge appearance="moved">Not fully checked</Lozenge>)}
       </Inline>
-      {check && check.ok && !check.complete && <Text>{`${check.unchained} older entr${check.unchained === 1 ? "y has" : "ies have"} no hash, so only the ${check.chained} chained one(s) can be checked.`}</Text>}
+      {check && check.ok && !check.complete && check.unchained > 0 && <Text>{`${check.unchained} older entr${check.unchained === 1 ? "y has" : "ies have"} no hash, so only the ${check.chained} chained one(s) can be checked.`}</Text>}
+      {check && check.ok && check.dropped > 0 && <Text>{`${check.dropped} older entr${check.dropped === 1 ? "y is" : "ies are"} no longer kept (the history holds the newest 100). The kept entries are chained to them, but the dropped ones cannot be shown.`}</Text>}
       {check && !check.ok && <Text>{`The history was changed outside the app: the chain breaks at entry ${check.brokenAt + 1}.`}</Text>}
       {check?.head && <Text>{`${check.chained} chained entr${check.chained === 1 ? "y" : "ies"}. Latest hash ${check.head.slice(0, 16)} (quoted in each filing comment).`}</Text>}
       {[...audit].reverse().slice(0, 10).map((e, i) => (

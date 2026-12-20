@@ -11,6 +11,7 @@ import { factsFingerprint, readiness, withAudit } from "./readiness.js";
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
 import { getIncident, getIncidentAnywhere, getSettingsAnywhere, putIncident } from "./store.js";
 import { callInComment, factAssignee, responseTeam } from "./teams.js";
+import { INTERNAL_COMMENT } from "./text.js";
 
 /** Settings from this installation, or the Jira copy when it has none (see store.js). */
 export const loadSettings = getSettingsAnywhere;
@@ -129,7 +130,7 @@ export async function createIssueAsUser(projectKey, fields) {
   if (!res.ok) throw new Error(`Jira did not create the work item (${res.status}): ${(await res.text()).slice(0, 200)}`);
   const created = await res.json();
   const site = await siteBase(created.self);
-  return { key: created.key, url: site ? `${site}/browse/${created.key}` : "" };
+  return { id: created.id, key: created.key, url: site ? `${site}/browse/${created.key}` : "" };
 }
 
 /** Plain text of an Atlassian Document Format value (for name matching only). */
@@ -179,7 +180,7 @@ export async function responseIO(issueKeyOrId, invoker) {
       const r = await api.asApp().requestJira(route`/rest/api/3/issue/${issue.id}/comment`, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ body: adf }),
+        body: JSON.stringify({ body: adf, properties: INTERNAL_COMMENT }),
       });
       return r.ok;
     },
@@ -220,7 +221,7 @@ export async function createNoticeDraft({ issueKeyOrId, law, audience = "regulat
     body: JSON.stringify({ body: { type: "doc", version: 1, content: [{ type: "paragraph", content: [
       { type: "text", text: `Breach Clock drafted the ${clock.law} ${clock.article} ${noticeTo(clock)} as a Confluence draft (${toComplete} items to complete). Nothing has been sent. ` },
       { type: "text", text: "Open the draft", marks: [{ type: "link", attrs: { href: url } }] },
-    ] }] } }),
+    ] }] }, properties: INTERNAL_COMMENT }),
   });
   return { title, url, toComplete, packId: clock.packId, audience: clock.audience };
 }
@@ -287,6 +288,10 @@ export async function createFactTasks({ issueKeyOrId, by }) {
     if (via === "system-owner") toOwner += 1;
     await kvs.set(`facttask:${sub.id}`, { incidentId: issue.id, itemKey: item.key, label: item.label });
     created.push({ key: sub.key, label: item.label });
+    // Record each task as soon as it exists: if this run is cut short, the next one sees it and
+    // does not create it a second time.
+    const sofar = (await getIncident(issue.id)) || incident;
+    await putIncident(issue.id, { ...sofar, factTasks: { ...(sofar.factTasks || {}), [item.key]: tasks[item.key] } });
   }
   const fresh = (await getIncident(issue.id)) || incident;
   await putIncident(issue.id, withAudit({ ...fresh, factTasks: { ...(fresh.factTasks || {}), ...tasks } }, by,
@@ -337,9 +342,12 @@ export async function captureFactAnswer(issueId) {
  * (see teams.js). Never throws for a graph problem: the answer says why it is not available.
  */
 export async function incidentResponseTeam(issueKeyOrId) {
-  const { issue, settings, incident } = await clockForIssue(issueKeyOrId);
+  const issue = await issueAsUser(issueKeyOrId);
+  // Only this installation's own record: the copy on the issue can be written by any editor,
+  // and must not decide whose team members are shown.
+  const incident = await getIncident(issue.id);
   if (!incident) throw new Error(`No breach clock is running on ${issue.key}`);
-  return responseTeam(settings, incident);
+  return responseTeam(await loadSettings(), incident);
 }
 
 /**
@@ -348,10 +356,16 @@ export async function incidentResponseTeam(issueKeyOrId) {
  * soonest deadline. Jira notifies the people mentioned. Recorded in the history with the number
  * of people only. Returns { people: number, teams: [names] }.
  */
+const CALL_IN_COOLDOWN_MS = 15 * 60_000;
+
 export async function callInTeam({ issueKeyOrId, by }) {
   const { issue, settings, incident: seen, view } = await clockForIssue(issueKeyOrId);
   if (!seen) throw new Error(`No breach clock is running on ${issue.key}`);
   const incident = await storedForWrite(issue);
+  const last = incident.calledIn?.at ? Date.now() - new Date(incident.calledIn.at).getTime() : Infinity;
+  if (last < CALL_IN_COOLDOWN_MS) {
+    throw new Error(`The team was called in ${Math.max(1, Math.round(last / 60_000))} minute(s) ago. Wait ${Math.ceil((CALL_IN_COOLDOWN_MS - last) / 60_000)} more minute(s) before calling again.`);
+  }
   const team = await responseTeam(settings, incident);
   const next = view.clocks.find((c) => c.deadlineUtc && !c.notified);
   const soonest = next ? { law: next.law, recipient: noticeTo(next), dueText: next.deadlineLocal || `${next.deadlineUtc} UTC` } : null;
@@ -361,7 +375,7 @@ export async function callInTeam({ issueKeyOrId, by }) {
   }
   const res = await api.asUser().requestJira(route`/rest/api/3/issue/${issue.id}/comment`, {
     method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify({ body }),
+    body: JSON.stringify({ body, properties: INTERNAL_COMMENT }),
   });
   if (!res.ok) throw new Error(`Jira did not post the comment (${res.status}): ${(await res.text()).slice(0, 200)}`);
   const teams = [...new Set(team.owners.flatMap((o) => o.teams.map((t) => t.name)))];

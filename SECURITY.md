@@ -16,10 +16,14 @@ affected customers without undue delay.
 - Runs on Atlassian: Forge functions only, no remote hosts, no egress, no outside services. (A separate,
   optional remote agent in the source repository is a showcase only and is not part of the app.)
 - Least scopes: Forge storage, read and write Jira work, read and write the app's own Jira app property,
-  read Confluence spaces, write Confluence pages, and personal data reporting (so closed accounts can
-  be erased).
+  read Confluence spaces, write Confluence pages, personal data reporting (so closed accounts can
+  be erased), and two read-only Teamwork Graph scopes (the teams a person is in and a team's members).
+- The Teamwork Graph is only read, always as the signed-in user, so each person sees only the teams
+  and members they may see. Nothing is written to it. People who can see an incident see the owner of
+  its affected systems and that owner's teams; calling the team in posts one internal comment, at most
+  once every 15 minutes.
 - Every change a person or the agent makes checks, as that person, that they may edit the issue. The check is made by issue ID, the same ID the record is stored under. Reading a clock checks that the person may see the issue.
-- Settings are read and changed only by Jira administrators: the app checks the caller's own administrator permission on every call and does not rely on which screen the call came from. Issue screens receive only the settings they need (no contact details, owners or space key).
+- Settings are read and changed only by Jira administrators: the app checks the caller's own administrator permission on every call and does not rely on which screen the call came from. Issue screens receive only the settings they need (no contact details or space key); system owners are shown only on incidents that affect their system.
 - The demo loader never replaces a site's own settings without an explicit yes, and backs them up first.
 - Nothing is sent to regulators or individuals. Notice drafts are unpublished and need a person.
 - A person confirms the facts before the Rovo agent drafts anything; this is enforced in code, not only in

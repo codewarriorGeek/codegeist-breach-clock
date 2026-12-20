@@ -31,8 +31,16 @@ import { applyRegimeFacts } from "./regime-facts.js";
 import { verifyHistory } from "./history.js";
 import { approvalState, approve, requireApprovalToFile } from "./approvals.js";
 import { CHECK_EVERY_MS, RETRY_AFTER_MS, reportAndEraseClosedAccounts } from "./privacy.js";
+import { INTERNAL_COMMENT } from "./text.js";
 
 const resolver = new Resolver();
+
+/** The history check, not "complete" when older entries were dropped to keep the record small. */
+function historyVerdict(incident) {
+  const v = verifyHistory(incident.audit || []);
+  const dropped = incident.auditDropped || 0;
+  return { ...v, dropped, complete: v.complete && dropped === 0 };
+}
 
 /** Everything the panel and sidebar render for one incident. */
 function incidentModel(settings, incident) {
@@ -45,7 +53,7 @@ function incidentModel(settings, incident) {
     incident, view,
     aware: utcToZoned(incident.awareAt, settings.timeZone),
     readiness: readiness({ view, incident, settings }),
-    history: verifyHistory(incident.audit || []),
+    history: historyVerdict(incident),
     approvals: Object.fromEntries(Object.keys(incident.drafts || {}).map((k) => [k, approvalState(incident, settings, k)])),
     requireApproval: Boolean(settings.requireApproval),
     stale: staleDrafts(incident, settings),
@@ -54,6 +62,7 @@ function incidentModel(settings, incident) {
 }
 const ADMIN_MODULE = "breach-clock-settings";
 const DEMO_RACE_MS = 3 * 60_000;
+const BACKUP_KEEP_MS = 30 * 24 * 60 * 60 * 1000;
 
 const loadSettings = getSettingsAnywhere;
 
@@ -127,8 +136,15 @@ resolver.define("saveSettings", async ({ payload, context }) => {
 function hasOwnSettings(stored) {
   if (!stored) return false;
   const ids = (list) => JSON.stringify([...(list || [])].map((x) => x.id || x).sort());
-  const demo = ids(stored.systems) === ids(DEMO_SETTINGS.systems) && ids(stored.markets) === ids(DEMO_SETTINGS.markets);
-  return !demo && ((stored.systems || []).length > 0 || (stored.markets || []).length > 0);
+  const set = (stored.systems || []).length > 0 || (stored.markets || []).length > 0 || (stored.regimes || []).length > 0
+    || Boolean(stored.noticeSpaceKey || stored.factOwner || stored.requireApproval)
+    || Boolean(stored.dpoContact && stored.dpoContact !== DEMO_SETTINGS.dpoContact);
+  // The untouched demo company (as judge mode leaves it) is not the site's own configuration.
+  const demo = ids(stored.systems) === ids(DEMO_SETTINGS.systems) && ids(stored.markets) === ids(DEMO_SETTINGS.markets)
+    && (stored.regimes || []).every((r) => DEMO_SETTINGS.regimes.includes(r))
+    && stored.controllerCountry === DEMO_SETTINGS.controllerCountry && !stored.requireApproval
+    && (!stored.dpoContact || stored.dpoContact === DEMO_SETTINGS.dpoContact);
+  return set && !demo;
 }
 
 /** Before the demo replaces settings: refuse without `replace`, and keep a backup. */
@@ -286,20 +302,28 @@ resolver.define("createRegister", async ({ context }) => {
   const settings = await loadSettings();
   if (!settings.noticeSpaceKey) throw new Error("Enter a Confluence space key for notice drafts first, and save");
   // Records kept only for their history after a reset hold no clock and are left out.
-  const stored = (await allIncidents()).filter((r) => !r.incident?.reset).slice(0, REGISTER_MAX);
+  // Newest first, so a very long list keeps the recent incidents; what is left out is stated.
+  const all = (await allIncidents()).filter((r) => !r.incident?.reset)
+    .sort((a, b) => String(b.incident.awareAt || "").localeCompare(String(a.incident.awareAt || "")));
+  const stored = all.slice(0, REGISTER_MAX);
   const items = [];
   let hidden = 0;
+  let failed = 0;
   for (let i = 0; i < stored.length; i += 10) {
     const batch = await Promise.all(stored.slice(i, i + 10).map(async ({ issueId, incident }) => {
-      try { return { issue: await issueAsUser(issueId), incident }; } catch { return null; }
+      try { return { issue: await issueAsUser(issueId), incident }; } catch (e) {
+        return { missing: /not found or you do not have permission/.test(e.message) ? "hidden" : "failed" };
+      }
     }));
     for (const b of batch) {
-      if (b) items.push({ ...b, view: assessIncident(settings, b.incident) });
-      else hidden += 1;
+      if (b.missing === "hidden") hidden += 1;
+      else if (b.missing) failed += 1;
+      else items.push({ ...b, view: assessIncident(settings, b.incident) });
     }
   }
+  if (failed) throw new Error(`Jira could not be read for ${failed} incident(s), so the register would be incomplete. Try again in a minute.`);
   const { rows, drills } = registerRows(items);
-  const page = buildRegister({ rows, drills, hidden, disclaimer: items[0]?.view.disclaimer || "Engineering aid, not legal advice." });
+  const page = buildRegister({ rows, drills, hidden, older: all.length - stored.length, disclaimer: items[0]?.view.disclaimer || "Engineering aid, not legal advice." });
   const draft = await createConfluenceDraft(settings.noticeSpaceKey, page.title, page.body);
   return { url: draft.url, count: page.count, drills, hidden };
 });
@@ -405,7 +429,7 @@ resolver.define("startDrill", async ({ payload, context }) => {
   const now = new Date();
   const record = withAudit({ ...autoIncident(body?.fields?.created || now.toISOString(), now), drill: true, startedVia: "drill" },
     context.accountId, "Practice drill started");
-  await putIncident(body?.id || created.key, record);
+  await putIncident(created.id || body?.id, record); // always the numeric ID the panel reads by
   return { settings, created: created.key, url: created.url };
 });
 
@@ -498,7 +522,7 @@ async function postComment(issueId, text) {
   const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}/comment`, {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify({ body: adf(text) }),
+    body: JSON.stringify({ body: adf(text), properties: INTERNAL_COMMENT }),
   });
   if (!res.ok) console.error(`Breach Clock comment failed on ${issueId}: ${res.status}`);
   return res.ok;
@@ -580,6 +604,10 @@ async function allIncidents() {
 async function accountCheck() {
   let last = null;
   try {
+    const backup = await kvs.get("settings:backup");
+    if (backup?.at && Date.now() - new Date(backup.at).getTime() > BACKUP_KEEP_MS) await kvs.delete("settings:backup");
+  } catch { /* next hour */ }
+  try {
     last = await kvs.get("privacy-check");
     const wait = last?.failed ? RETRY_AFTER_MS : CHECK_EVERY_MS;
     if (last?.at && Date.now() - new Date(last.at).getTime() < wait) return;
@@ -587,6 +615,7 @@ async function accountCheck() {
       listIncidents: allIncidents,
       saveIncident: putIncident,
       getIncident,
+      saveRaw: (issueId, record) => kvs.set(`incident:${issueId}`, record),
       getSettings: getStoredSettings,
       saveSettings: saveSettingsRecord,
       report: (accounts) => privacy.reportPersonalData(accounts),

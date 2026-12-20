@@ -89,13 +89,14 @@ export function registerRows(items) {
 const NOT_RECORDED = "<em>not recorded yet</em>";
 
 /** The Confluence page (storage format): { title, body, count }. */
-export function buildRegister({ rows, drills = 0, hidden = 0, siteName = "", now = new Date(), disclaimer = "" }) {
+export function buildRegister({ rows, drills = 0, hidden = 0, older = 0, siteName = "", now = new Date(), disclaimer = "" }) {
   const stamp = now.toISOString().slice(0, 16).replace("T", " ");
   const title = `Breach register as at ${stamp} UTC (draft)`;
   const cell = (v) => (v ? escapeXml(v) : NOT_RECORDED);
   const left = [
     drills ? `${drills} practice drill(s) left out` : null,
     hidden ? `${hidden} incident(s) you cannot see in Jira left out` : null,
+    older ? `${older} older incident(s) not included: this page holds the newest ${rows.length + drills + hidden}` : null,
   ].filter(Boolean).join("; ");
   const parts = [];
   parts.push(`<ac:structured-macro ac:name="note"><ac:rich-text-body><p><strong>Draft for review.</strong> Built by Amanah Breach Clock on ${

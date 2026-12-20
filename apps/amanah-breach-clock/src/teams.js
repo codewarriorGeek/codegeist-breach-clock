@@ -22,6 +22,7 @@ export const TECHNICAL_FACTS = new Set([
 ]);
 
 const ACCOUNT_ID = /^[A-Za-z0-9:_-]{1,128}$/;
+const MAX_OWNERS = 5; // each owner costs up to 1 + MAX_TEAMS graph calls
 const MAX_TEAMS = 3;
 const MAX_MEMBERS = 25; // the curated queries return at most 25 rows a page
 
@@ -128,30 +129,27 @@ export async function responseTeam(settings, incident, io = graph) {
         ? "No affected system is recorded yet."
         : "No affected system has an owner. Set one in the Breach Clock settings (Data Map)." };
   }
-  const out = [];
+  let out;
   try {
-    for (const owner of owners) {
+    // Owners in parallel, and each owner's teams in parallel: a handful of calls, well inside
+    // the time a resolver has.
+    out = await Promise.all(owners.slice(0, MAX_OWNERS).map(async (owner) => {
       const teams = (await io.teamsOf(owner.accountId)).slice(0, MAX_TEAMS);
-      const withMembers = [];
-      for (const team of teams) {
+      const withMembers = await Promise.all(teams.map(async (team) => {
         // A team whose members cannot be read is still shown, with its owner as the known member.
-        let members;
-        let membersKnown = true;
         try {
-          members = (await io.membersOf(team.id)).slice(0, MAX_MEMBERS);
+          return { ...team, members: (await io.membersOf(team.id)).slice(0, MAX_MEMBERS), membersKnown: true };
         } catch {
-          members = [{ accountId: owner.accountId, name: "" }];
-          membersKnown = false;
+          return { ...team, members: [{ accountId: owner.accountId, name: "" }], membersKnown: false };
         }
-        withMembers.push({ ...team, members, membersKnown });
-      }
-      out.push({ ...owner, teams: withMembers });
-    }
+      }));
+      return { ...owner, teams: withMembers };
+    }));
   } catch (e) {
     return { available: false, owners: owners.map((o) => ({ ...o, teams: [] })),
       reason: `The Teamwork Graph could not be read (${String(e?.message || e).slice(0, 160)}). Fact tasks still go to the system owner.` };
   }
-  return { available: true, reason: null, owners: out };
+  return { available: true, reason: owners.length > MAX_OWNERS ? `Showing the first ${MAX_OWNERS} of ${owners.length} system owners.` : null, owners: out };
 }
 
 /** Everyone to call in, each once, owners first: [accountId]. */

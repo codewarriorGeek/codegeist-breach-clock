@@ -76,6 +76,7 @@ export function scrubAccounts(value, closed) {
  *   listIncidents() -> [{ issueId, incident }]       every stored incident record
  *   saveIncident(issueId, incident)                  KVS and the Jira copy
  *   getIncident(issueId) -> incident | null          optional: a fresh read just before erasing
+ *   saveRaw(issueId, record)                         optional: write a reset record as it is
  *   getSettings() -> settings | null                 this installation's stored settings
  *   saveSettings(settings)
  *   report([{ accountId, updatedAt }]) -> [{ accountId, status }]
@@ -104,7 +105,15 @@ export async function reportAndEraseClosedAccounts(io) {
     if (!scrubAccounts(listed, closed).removed) continue;
     // Re-read: the record may have changed while Atlassian answered; never save the old snapshot.
     const incident = io.getIncident ? await io.getIncident(issueId) : listed;
-    if (!incident) continue;
+    if (!incident) {
+      // A record kept only for its history after a reset (no live clock): erase in place.
+      if (listed?.reset && io.saveRaw) {
+        const kept = scrubAccounts(listed, closed);
+        await io.saveRaw(issueId, kept.value);
+        result.incidentsChanged += 1;
+      }
+      continue;
+    }
     const { value, removed } = scrubAccounts(incident, closed);
     if (!removed) continue;
     const plural = removed === 1 ? "" : "s";

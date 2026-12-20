@@ -148,7 +148,11 @@ export function staleDrafts(incident, settings) {
 export function withAudit(incident, by, what, at = new Date()) {
   const prior = incident.audit || [];
   const audit = [...prior, chained(prior, { at: at.toISOString(), by: by || null, what })];
-  return { ...incident, audit: audit.slice(-AUDIT_MAX) };
+  const dropped = Math.max(0, audit.length - AUDIT_MAX);
+  // Older entries beyond the limit are not kept; the count is, so the panel never shows a
+  // shortened history as a complete one.
+  return dropped ? { ...incident, audit: audit.slice(-AUDIT_MAX), auditDropped: (incident.auditDropped || 0) + dropped }
+    : { ...incident, audit };
 }
 
 /**

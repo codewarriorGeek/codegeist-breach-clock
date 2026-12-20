@@ -351,6 +351,8 @@ modules:
       handler: index.reportPrivacyIncident
     - key: on-schedule
       handler: index.onSchedule
+      # The hourly check walks every stored incident; give it room on sites with many.
+      timeoutSeconds: 300
     - key: resolver
       handler: index.handler
     - key: on-issue

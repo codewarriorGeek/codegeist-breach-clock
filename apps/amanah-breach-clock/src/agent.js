@@ -11,7 +11,7 @@ import {
   checkDataTransfer, dataMapText, incidentFields, lawsForSystem, privacyReviewFields,
 } from "./mcp.js";
 import { confirmResponse, startResponse } from "./respond.js";
-import { incidentsFromCopies } from "./store.js";
+import { INCIDENT_PROPERTY, incidentsFromCopies } from "./store.js";
 
 function issueKeyFrom(payload) {
   const key = payload.issueKey || payload.context?.jira?.issueKey;
@@ -67,19 +67,27 @@ export function listBreachClocks() {
       const rows = await incidentsFromCopies();
       return boardText(withViews(settings, rows));
     }
-    // One JQL search as the user: only issues they can see come back, and resolved ones drop out.
-    const ids = stored.map((s) => s.id).join(",");
-    const res = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {
-      method: "POST",
-      headers: { Accept: "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify({ jql: `id in (${ids}) AND statusCategory != Done`, fields: ["summary", "status"], maxResults: 100 }),
-    });
-    if (!res.ok) throw new Error(`Jira search failed (${res.status})`);
-    const visible = new Map((await res.json()).issues.map((i) => [i.id, i]));
-    const rows = stored.filter((s) => visible.has(s.id)).map((s) => {
-      const i = visible.get(s.id);
-      return { issue: { key: i.key, summary: i.fields.summary }, incident: s.incident };
-    });
+    // Which of them may this user see, and which are still open? Asked as the user through the
+    // indexed copy on each issue, never as a list of IDs: Jira fails a whole "id in (...)" search
+    // when one of the issues is deleted or hidden from the user.
+    const byId = new Map(stored.map((s) => [s.id, s.incident]));
+    const rows = [];
+    let token;
+    for (let page = 0; page < 5; page += 1) {
+      const res = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ jql: `issue.property[${INCIDENT_PROPERTY}].active = "yes" AND statusCategory != Done`,
+          fields: ["summary", "status"], maxResults: 100, ...(token ? { nextPageToken: token } : {}) }),
+      });
+      if (!res.ok) throw new Error(`Jira search failed (${res.status})`);
+      const body = await res.json();
+      for (const i of body.issues || []) {
+        if (byId.has(i.id)) rows.push({ issue: { key: i.key, summary: i.fields.summary }, incident: byId.get(i.id) });
+      }
+      token = body.nextPageToken;
+      if (!token) break;
+    }
     return boardText(withViews(settings, rows));
   });
 }
