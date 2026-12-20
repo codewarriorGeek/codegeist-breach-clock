@@ -95,7 +95,7 @@ The hard part of breach response is not writing the notice; it is knowing, in th
 
 - US state breach laws, UK NIS, national NIS2 variations, and data-subject request clocks.
 - A team-wide clock board.
-- Atlassian Marketplace listing by Awani LLC: being prepared. [On submit day write what is true: "submitted for review on <date>" with the link; never "listed" before approval.]
+- Atlassian Marketplace: listing submitted by Awani LLC on 20 Dec 2026 and pending Atlassian's approval (review ticket ECOHELP-200592). Free, Runs on Atlassian.
 
 ## Built with
 
@@ -132,4 +132,4 @@ Video: https://youtu.be/MixYW1U0Blc . Source code and evidence: https://github.c
 
 **Best app with Atlassian MCP.** A `rovo:mcp` module with 7 tools: Data Map, transfer check, laws for a system, report an incident, get a clock, list open clocks, open a privacy review. Verified 7 of 7 through mcp.atlassian.com on a live site, including the case where the gateway runs the tools in the Confluence installation. An open skill repository (github.com/codewarriorGeek/breach-clock-skill) teaches any coding agent when to call them.
 
-**Best Marketplace app.** [Only if the listing is submitted by submit day: "Submitted to the Marketplace by Awani LLC on <date>, free, Runs on Atlassian." plus the link. Otherwise delete this line.]
+**Best Marketplace app.** Submitted to the Marketplace by Awani LLC on 20 Dec 2026 (app key ai.awani.amanah.breachclock, version 4.4.0, free, Runs on Atlassian). Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-200592
