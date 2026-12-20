@@ -23,6 +23,7 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [projects, setProjects] = useState(null);
   const [demoProject, setDemoProject] = useState(null);
+  const [confirmReplace, setConfirmReplace] = useState(null);
   // Text fields are uncontrolled (defaultValue): a controlled UI Kit field round-trips every
   // keystroke through the bridge and drops characters when typing fast. formKey remounts the
   // fields whenever settings are replaced from the server; draftKey clears the add-system row.
@@ -40,15 +41,24 @@ function App() {
       : <Spinner label="Loading settings" />;
   }
 
+  // The demo never replaces a site's own settings without an explicit yes (the server refuses
+  // with REPLACE_SETTINGS and this page then asks).
+  const needsYes = (e, action) => {
+    if (!String(e.message || "").includes("REPLACE_SETTINGS")) return false;
+    setConfirmReplace(action);
+    return true;
+  };
+
   const run = async (name, payload, okText) => {
     setBusy(true);
     setMessage(null);
     try {
       const res = await invoke(name, payload);
       loaded(res.settings);
+      setConfirmReplace(null);
       setMessage({ appearance: "success", text: okText });
     } catch (e) {
-      setMessage({ appearance: "error", text: e.message });
+      if (!needsYes(e, "load")) setMessage({ appearance: "error", text: e.message });
     } finally {
       setBusy(false);
     }
@@ -88,15 +98,16 @@ function App() {
     try { setProjects(await invoke("listProjects")); } catch (e) { setMessage({ appearance: "error", text: e.message }); }
   };
 
-  const createDemo = async () => {
+  const createDemo = async (replace = false) => {
     setBusy(true);
     setMessage(null);
     try {
-      const res = await invoke("createDemoIncidents", { projectKey: demoProject?.value });
+      const res = await invoke("createDemoIncidents", { projectKey: demoProject?.value, replace });
       loaded(res.settings);
+      setConfirmReplace(null);
       setMessage({ appearance: "success", text: `Created ${res.created.join(", ")}. Open any of them: the Breach Clock sidebar shows its clocks. Every clock state is covered: due in 24 hours, due in 6 hours, overdue, waiting for confirmation, no personal data, and a DORA outage with its initial notification filed and the next report running.` });
     } catch (e) {
-      setMessage({ appearance: "error", text: e.message });
+      if (!needsYes(e, "demo")) setMessage({ appearance: "error", text: e.message });
     } finally {
       setBusy(false);
     }
@@ -127,6 +138,21 @@ function App() {
         <SectionMessage appearance={message.appearance}><Text>{message.text}</Text></SectionMessage>
       )}
 
+      {confirmReplace && (
+        <SectionMessage appearance="warning" title="This site already has its own settings">
+          <Stack space="space.100">
+            <Text>The demo replaces your markets, controller country and Data Map with a fictional company. Your current settings are backed up first. Open incidents are then assessed against the demo company.</Text>
+            <ButtonGroup>
+              <Button appearance="warning" isDisabled={busy}
+                onClick={() => (confirmReplace === "demo" ? createDemo(true)
+                  : run("loadDemoScenario", { replace: true }, "Demo scenario loaded and saved"))}>
+                Replace my settings with the demo</Button>
+              <Button isDisabled={busy} onClick={() => setConfirmReplace(null)}>Keep my settings</Button>
+            </ButtonGroup>
+          </Stack>
+        </SectionMessage>
+      )}
+
       <Box>
         <ButtonGroup>
           <Button appearance="primary" isDisabled={busy}
@@ -149,7 +175,7 @@ function App() {
                   options={projects.map((p) => ({ label: `${p.name} (${p.key})`, value: p.key }))}
                   value={demoProject} onChange={setDemoProject} />
               </Box>
-              <Button appearance="primary" isDisabled={busy || !demoProject} onClick={createDemo}>
+              <Button appearance="primary" isDisabled={busy || !demoProject} onClick={() => createDemo(false)}>
                 Create demo incidents</Button>
               <Button isDisabled={busy || !demoProject} onClick={startDrill}>
                 Start a practice drill</Button>

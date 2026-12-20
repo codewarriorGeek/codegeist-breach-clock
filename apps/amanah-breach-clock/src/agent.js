@@ -58,7 +58,7 @@ export function listBreachClocks() {
       let q = kvs.query().where("key", WhereConditions.beginsWith("incident:")).limit(50);
       if (cursor) q = q.cursor(cursor);
       const page = await q.getMany();
-      stored.push(...page.results.map((r) => ({ id: r.key.slice(9), incident: r.value })));
+      stored.push(...page.results.filter((r) => !r.value?.reset).map((r) => ({ id: r.key.slice(9), incident: r.value })));
       cursor = page.nextCursor;
     } while (cursor && stored.length < 500);
     if (stored.length === 0) {

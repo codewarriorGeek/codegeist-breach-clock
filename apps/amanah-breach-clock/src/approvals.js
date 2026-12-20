@@ -22,7 +22,8 @@ export function approve(incident, settings, key, by, at = new Date()) {
   const d = (incident.drafts || {})[key];
   if (!d) throw new Error("There is no draft of this notice to approve yet");
   if (!by) throw new Error("Only a signed-in person can approve a draft");
-  if (d.by && d.by === by) throw new Error("The person who made the draft cannot approve it: ask a second person (four-eyes rule)");
+  if (!d.by) throw new Error("This draft has no named author (it was made without a signed-in person), so a second pair of eyes cannot be shown. Draft it again from the panel, then ask a second person to approve it.");
+  if (d.by === by) throw new Error("The person who made the draft cannot approve it: ask a second person (four-eyes rule)");
   return { ...incident, approvals: { ...(incident.approvals || {}), [key]: {
     by, at: at.toISOString(), pageId: d.pageId || null, draftAt: d.at || null,
     fingerprint: factsFingerprint(incident, settings),

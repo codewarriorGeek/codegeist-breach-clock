@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Build the agent with the shared engine code and ship it to the server.
-# Usage: deploy/deploy.sh   (from apps/breach-agent; needs the server SSH key)
+# Usage: BREACH_AGENT_HOST=user@host BREACH_AGENT_KEY=~/.ssh/key deploy/deploy.sh   (from apps/breach-agent)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$(cd ../.. && pwd)
-HOST=${BREACH_AGENT_HOST:-user@host}
-KEY=${BREACH_AGENT_KEY:-$HOME/.ssh/server-key.pem}
+# The server and the key are never written here: set both in your shell.
+HOST=${BREACH_AGENT_HOST:?set BREACH_AGENT_HOST to user@host of the agent server}
+KEY=${BREACH_AGENT_KEY:?set BREACH_AGENT_KEY to the path of the SSH key for that server}
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 

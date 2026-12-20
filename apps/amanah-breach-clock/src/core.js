@@ -136,9 +136,25 @@ export function zonedToUtc(date, time, timeZone) {
   const t = /^(\d{2}):(\d{2})$/.exec(time || "");
   if (!m || !t) throw new Error("Enter the awareness date and time");
   const wall = Date.UTC(+m[1], +m[2] - 1, +m[3], +t[1], +t[2]);
-  let guess = wall;
-  for (let i = 0; i < 2; i += 1) guess = wall - offsetMs(new Date(guess), timeZone);
-  return new Date(guess);
+  // Reject dates and times that do not exist (31 February, 25:00) instead of rolling them over.
+  const w = new Date(wall);
+  if (w.getUTCFullYear() !== +m[1] || w.getUTCMonth() !== +m[2] - 1 || w.getUTCDate() !== +m[3]
+    || w.getUTCHours() !== +t[1] || w.getUTCMinutes() !== +t[2]) {
+    throw new Error(`${date} ${time} is not a real date and time`);
+  }
+  // The zone's offset just before and just after: they differ only across a clock change. Keep
+  // the instants that really show this wall-clock time in the zone.
+  const offsets = [...new Set([offsetMs(new Date(wall - 86_400_000), timeZone), offsetMs(new Date(wall + 86_400_000), timeZone)])];
+  const exact = offsets.map((o) => wall - o).filter((ms) => {
+    const z = utcToZoned(new Date(ms).toISOString(), timeZone);
+    return z.date === date && z.time === time;
+  });
+  if (exact.length === 0) {
+    throw new Error(`${date} ${time} does not exist in ${timeZone} (the clocks changed then). Enter a time that exists.`);
+  }
+  // A time that happens twice (clocks going back) counts as the earlier one: the deadline is
+  // then earlier, never later.
+  return new Date(Math.min(...exact));
 }
 
 function offsetMs(instant, timeZone) {
@@ -220,7 +236,12 @@ function formatRemaining(ms) {
  * @param now Date used for remaining time (injectable for tests)
  */
 export function assessIncident(settings, incident, now = new Date()) {
-  const chosen = settings.systems.filter((s) => (incident.systemIds || []).includes(s.id));
+  // An automatic clock nobody has confirmed yet does not know which systems are affected. It
+  // assumes all of them, so a law that applies only through where a system's data is stored is
+  // not missed; confirming the facts narrows it to the systems ticked.
+  const systemsAssumed = Boolean(incident.auto && !incident.confirmed && (incident.systemIds || []).length === 0);
+  const chosen = systemsAssumed ? settings.systems
+    : settings.systems.filter((s) => (incident.systemIds || []).includes(s.id));
   const deployments = chosen.map((s, i) => ({
     region: s.region,
     country: regionCountry(s.region),
@@ -322,6 +343,7 @@ export function assessIncident(settings, incident, now = new Date()) {
   return {
     disclaimer: DISCLAIMER,
     systems: chosen.map((s) => ({ ...s, country: regionCountry(s.region) })),
+    systemsAssumed,
     laws,
     notInScope,
     clocks,
@@ -451,14 +473,25 @@ function reminderText(c) {
  * Plain-text facts the Rovo agent may repeat. The agent is told to use only these lines for
  * laws and deadlines, so every date it states comes from the engine, never from the model.
  */
+/**
+ * An issue title for text an AI agent reads. Titles are written by users, so they are cut to
+ * one short line, stripped of the punctuation our own lines use for structure, and quoted, so a
+ * title cannot pass for a fact about clocks.
+ */
+export function quotedTitle(summary) {
+  const clean = String(summary ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/["()[\]{}<>|`*_#:;]/g, " ")
+    .replace(/\s+/g, " ").trim().slice(0, 120);
+  return `title "${clean}"`;
+}
+
 export function clockFactsText(issue, incident, view) {
   if (!incident) {
-    return `${issue.key} (${issue.summary}): no breach clock is running. A clock starts when the issue gets the incident label or when someone starts it in the Breach Clock panel.`;
+    return `${issue.key} (${quotedTitle(issue.summary)}): no breach clock is running. A clock starts when the issue gets the incident label or when someone starts it in the Breach Clock panel.`;
   }
-  const lines = [`${issue.key} (${issue.summary}), status ${issue.status || "unknown"}.`];
+  const lines = [`${issue.key} (${quotedTitle(issue.summary)}), status ${quotedTitle(issue.status || "unknown").slice(6)}.`];
   lines.push(`Became aware: ${incident.awareAt.replace("T", " ").slice(0, 16)} UTC. Personal data involved: ${incident.personalData ? "yes" : "no"}.${
     incident.auto && !incident.confirmed ? " Started automatically and NOT YET CONFIRMED by a person (fail-safe assumptions)." : ""}`);
-  lines.push(`Affected systems: ${view.systems.map((s) => `${s.name} (${s.region}, ${s.country})`).join("; ") || "none ticked"}.`);
+  lines.push(`Affected systems${view.systemsAssumed ? " (ALL Data Map systems ASSUMED until a person confirms)" : ""}: ${view.systems.map((s) => `${s.name} (${s.region}, ${s.country})`).join("; ") || "none ticked"}.`);
   lines.push("Laws in scope:");
   for (const l of view.laws) {
     lines.push(`- ${l.name} (notify: ${l.regulator}). Why: ${l.why.map((w) => (w.effect ? `${w.cause}; ${w.effect} (${w.cite})` : w.cause)).join(" | ")}`);
@@ -507,7 +540,7 @@ export function boardText(rows) {
     const what = n ? `next: ${n.law} ${n.article} ${noticeTo(n)}, due ${n.deadlineLocal} (${n.state}, ${n.remaining})`
       : "all fixed-deadline notices marked notified or none apply";
     const flag = incident.auto && !incident.confirmed ? " [needs confirmation]" : "";
-    return `- ${issue.key} ${issue.summary}${flag}: ${what}. Laws: ${view.laws.map((l) => l.name).join(", ")}.`;
+    return `- ${issue.key} ${quotedTitle(issue.summary)}${flag}: ${what}. Laws: ${view.laws.map((l) => l.name).join(", ")}.`;
   }).join("\n");
 }
 

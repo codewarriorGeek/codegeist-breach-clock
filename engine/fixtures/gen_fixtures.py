@@ -15,12 +15,13 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import random
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-AMANAH = Path("$AMANAH_DIR")
+AMANAH = Path(os.environ["AMANAH_DIR"])  # a checkout of the Amanah project
 if str(AMANAH / "scanner") not in sys.path:
     sys.path.insert(0, str(AMANAH / "scanner"))
 if str(AMANAH / "scripts") not in sys.path:

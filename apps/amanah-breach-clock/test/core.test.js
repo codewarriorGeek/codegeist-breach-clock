@@ -197,8 +197,8 @@ describe("facts the Rovo agent may repeat", () => {
       { issue: { key: "KAN-3", summary: "sooner" }, incident: early, view: assessIncident(demo, early, now) },
     ];
     const t = boardText(rows).split("\n");
-    expect(t[0]).toMatch(/^- KAN-3 sooner: next: EU GDPR/);
-    expect(t[1]).toMatch(/KAN-2 later \[needs confirmation\]/);
+    expect(t[0]).toMatch(/^- KAN-3 title "sooner": next: EU GDPR/);
+    expect(t[1]).toMatch(/KAN-2 title "later" \[needs confirmation\]/);
     expect(boardText([])).toMatch(/No open breach clocks/);
   });
 });
