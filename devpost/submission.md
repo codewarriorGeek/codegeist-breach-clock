@@ -24,7 +24,11 @@ Apps for Business Teams (the category text names legal teams)
 
 ## Inspiration
 
-I am a developer in Saudi Arabia. Here, a company with customers at home, in GCC countries such as the UAE, and in Europe, Asia and North America is very much relevant. Take the demo company in this entry (fictional): a fintech in Riyadh with customers in Saudi Arabia, the UAE and Germany. It answers to Saudi PDPL, UAE PDPL and GDPR at the same time, and one of its notices has to be written in Arabic. When a bucket leaks at night, three laws apply and two regulators are owed a notice within 72 hours, before anyone has looked up which laws apply. I found no Jira app that runs breach clocks for the Gulf laws (a Marketplace search for "PDPL" returned no apps on 20 Dec 2026).
+I am a developer in Saudi Arabia. Here, a company with customers at home, in GCC countries such as the UAE, and in Europe, Asia and North America is very much relevant. Take the demo company in this entry (fictional): a fintech in Riyadh with customers in Saudi Arabia, the UAE and Germany. It answers to Saudi PDPL, UAE PDPL and GDPR at the same time, and one of its notices has to be written in Arabic. When a bucket leaks at night, three laws apply and two regulators are owed a notice within 72 hours, before anyone has looked up which laws apply.
+
+A second example, also fictional: an Umrah booking company in Makkah. More than 19.5 million pilgrims came to Saudi Arabia from abroad in 2025 (Pilgrim Experience Program annual report), so companies like it hold passport and contact details of people from many countries. If its pilgrims come from the United Kingdom, France and India, one leaked booking table puts it under Saudi PDPL, UK GDPR and EU GDPR at once, each with 72 hours to a different regulator, and under India's DPDP once its duties start (expected May 2027).
+
+I found no Jira app that runs breach clocks for the Gulf laws (a Marketplace search for "PDPL" returned no apps on 20 Dec 2026).
 
 Regulators punish the missed clock, not only the breach. The Dutch regulator fined Booking.com EUR 475,000 for reporting 22 days late. In July 2026 Austria's financial regulator fined a bank for "several delayed initial and intermediate reports" under DORA, the only DORA late-reporting decision we found: the staged deadlines are now enforced too.
 
