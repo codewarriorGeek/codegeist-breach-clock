@@ -19,7 +19,7 @@
  *   comment(adf) -> boolean, invoker: accountId | null,
  * }
  */
-import { assessIncident, autoIncident, noticeTo, utcToZoned } from "./core.js";
+import { assessIncident, autoIncident, lawsInScope, noticeTo, snapshotSystems, stampScope, utcToZoned } from "./core.js";
 import { factsFingerprint, readiness, withAudit } from "./readiness.js";
 import { buildNotice, countToComplete } from "./notice.js";
 import NOTICE_CONTENTS from "./notice-contents.json" with { type: "json" };
@@ -47,7 +47,7 @@ export async function startResponse(io, { now = new Date() } = {}) {
     if (!canEdit) {
       return { text: `No breach clock is running on ${issue.key}, and you do not have permission to edit this issue, so I cannot start one.`, state: "done" };
     }
-    incident = withAudit({ ...autoIncident(issue.created, now), startedVia: "agent" }, io.invoker, "Clock started by the Breach Clock agent", now);
+    incident = withAudit(stampScope(settings, { ...autoIncident(issue.created, now), startedVia: "agent" }, now), io.invoker, "Clock started by the Breach Clock agent", now);
     lines.push(`No clock was running on ${issue.key}, so I started one fail-safe, counted from when the issue was created.`);
   }
   if (!incident.personalData) {
@@ -61,8 +61,10 @@ export async function startResponse(io, { now = new Date() } = {}) {
     return { text: lines.join("\n\n"), state: "done" };
   }
 
+  // Already ticked systems come from the view, so one recorded at an earlier confirmation and
+  // since removed from the Data Map is kept on a plain "confirm".
   const suggestion = incident.confirmed || incident.systemIds?.length
-    ? settings.systems.filter((s) => (incident.systemIds || []).includes(s.id)).map((s) => ({ id: s.id, name: s.name, matched: "already ticked" }))
+    ? view.systems.map((s) => ({ id: s.id, name: s.name, matched: "already ticked" }))
     : suggestSystems(settings.systems, `${issue.summary}\n${issue.description || ""}`);
   incident = { ...incident, proposedSystemIds: suggestion.map((s) => s.id) };
   await io.setIncident(incident);
@@ -132,10 +134,13 @@ export async function confirmResponse(io, reply, { now = new Date() } = {}) {
     return { text: `I could not tell from ${issue.key} which systems are affected, so I will not record "none" on a plain confirm. Reply with the system numbers (for example \`1, 3\`), or \`systems none\` if no system in the Data Map is affected. ${REPLY_HINT}`, state: "input-required" };
   }
   const awareAt = answer.awareAt || base.awareAt;
+  const systemIds = answer.systemIds ?? proposedSystemIds ?? base.systemIds ?? [];
   let incident = {
     ...base,
     personalData: answer.personalData,
-    systemIds: answer.systemIds ?? proposedSystemIds ?? base.systemIds ?? [],
+    systemIds,
+    // The ticked systems as they are now: later Data Map edits do not change this incident.
+    systemsSnapshot: snapshotSystems(settings, systemIds, base.systemsSnapshot),
     awareAt,
     confirmed: true,
     confirmedBy: io.invoker,
@@ -143,6 +148,10 @@ export async function confirmResponse(io, reply, { now = new Date() } = {}) {
     confirmedVia: "agent",
   };
   if (base.reminded && base.awareAt !== awareAt) delete incident.reminded;
+  const lawsWere = Array.isArray(base.lawsSeen) ? base.lawsSeen : lawsInScope(assessIncident(settings, base, now));
+  incident = stampScope(settings, incident, now);
+  const lawsNote = JSON.stringify(lawsWere) !== JSON.stringify(incident.lawsSeen)
+    ? `; laws in scope were ${lawsWere.join(", ") || "none"}; now ${incident.lawsSeen.join(", ") || "none"}` : "";
 
   let view = assessIncident(settings, incident, now);
   let drafts = [];
@@ -153,7 +162,7 @@ export async function confirmResponse(io, reply, { now = new Date() } = {}) {
     note = r.note;
     if (Object.keys(r.records).length) incident = { ...incident, drafts: { ...(incident.drafts || {}), ...r.records } };
   }
-  incident = withAudit(incident, io.invoker, `Facts confirmed in the agent: ${incident.systemIds.length} system(s), aware ${incident.awareAt.slice(0, 16).replace("T", " ")} UTC${incident.personalData ? "" : ", no personal data"}${drafts.length ? `; drafted ${drafts.length} notice(s)` : ""}`, now);
+  incident = withAudit(incident, io.invoker, `Facts confirmed in the agent: ${incident.systemIds.length} system(s), aware ${incident.awareAt.slice(0, 16).replace("T", " ")} UTC${incident.personalData ? "" : ", no personal data"}${drafts.length ? `; drafted ${drafts.length} notice(s)` : ""}${lawsNote}`, now);
   await io.setIncident(incident);
   // Ask the right person for every required fact still missing (subtasks), if the app can.
   let tasks = [];
@@ -181,7 +190,7 @@ export async function confirmResponse(io, reply, { now = new Date() } = {}) {
     return { text: `Saved: no personal data is involved in ${issue.key}, so no notification clock runs.${commented ? " I posted a comment on the issue for the team." : ""}`, state: "done" };
   }
   const n = nextClock(view);
-  const names = settings.systems.filter((s) => incident.systemIds.includes(s.id)).map((s) => s.name).join(", ") || "none from the Data Map";
+  const names = view.systems.map((s) => s.name).join(", ") || "none from the Data Map";
   const text = [
     `**Saved.** Affected systems: ${names}. Became aware: ${incident.awareAt.replace("T", " ").slice(0, 16)} UTC.`,
     clocksMarkdown(view),

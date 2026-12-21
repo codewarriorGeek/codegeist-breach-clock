@@ -506,6 +506,9 @@ function Result({ incident, view, aware, settings, readiness, stale, drill, hist
         <SectionMessage key={i} appearance="warning"><Text>{a}</Text></SectionMessage>
       ))}
       <Text>{`Awareness: ${incident.awareAt.replace("T", " ").slice(0, 16)} UTC`}</Text>
+      {view.systemsRecorded?.changed && (
+        <Text>{`Affected systems as recorded when the facts were confirmed: ${view.systems.map((s) => `${s.name} (${s.region})`).join(", ")}. The Data Map has changed since; this incident keeps what was confirmed. Use Edit details to confirm again against today's Data Map.`}</Text>
+      )}
       <History audit={incident.audit} timeZone={settings.timeZone} check={history} />
       <Text>{view.disclaimer}</Text>
       <ButtonGroup>

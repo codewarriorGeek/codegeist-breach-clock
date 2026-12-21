@@ -5,8 +5,11 @@
  *   "settings"            the org's markets, controller country, time zone and Data Map
  *   "incident:<issueId>"  { personalData, systemIds, awareAt, startedBy, startedAt,
  *                           auto, confirmed, done: { "<pack>:<audience>": { by, at } },
- *                           reminded: ["<pack>:<audience>:<stage>"] }
+ *                           reminded: ["<pack>:<audience>:<stage>"],
+ *                           systemsSnapshot (the ticked systems as confirmed), lawsSeen and
+ *                           lawsSeenAt (to notice a settings change), closedNotice }
  *   "privacy-check"       { at, reported, closed, ..., failed? } last closed-account check (privacy.js)
+ *   "settings:log"        the last 50 settings saves: { at, by, via, fields } (names, no values)
  *
  * Clocks start either from the issue panel or automatically when an issue gets the incident
  * label (default "privacy-incident"); see onIssueEvent.
@@ -16,7 +19,7 @@ import api, { privacy, route } from "@forge/api";
 import { WhereConditions, kvs } from "@forge/kvs";
 import {
   COUNTRIES, DEFAULT_SETTINGS, DEMO_INCIDENTS, DEMO_SETTINGS, REGIME_CHOICES, assessIncident, noticeTo, demoIncidentRecord, autoIncident, hasIncidentLabel,
-  normaliseSettings, remindersDue, startCommentText, utcToZoned, zonedToUtc,
+  lawsInScope, normaliseSettings, snapshotSystems, stampScope, startCommentText, utcToZoned, zonedToUtc,
 } from "./core.js";
 import {
   callInTeam, captureFactAnswer, createConfluenceDraft, createFactTasks, createIssueAsUser, createNoticeDraft,
@@ -25,8 +28,10 @@ import {
 import { buildRegister, registerRows } from "./register.js";
 import { callList } from "./teams.js";
 import {
-  deleteIncident, getIncident, getSettingsAnywhere, getStoredSettings, putIncident, resetRecord, saveSettingsRecord,
+  appendSettingsLog, deleteIncident, getIncident, getSettingsAnywhere, getSettingsLog, getStoredSettings, putIncident,
+  resetRecord, saveSettingsLog, saveSettingsRecord,
 } from "./store.js";
+import { changedFields, closedCheck, logEntry, recordScopeChanges, runReminders, touchesScope } from "./watch.js";
 import { drillScore, filingMargin, readiness, staleDrafts, withAudit } from "./readiness.js";
 import { applyRegimeFacts } from "./regime-facts.js";
 import { verifyHistory } from "./history.js";
@@ -119,15 +124,55 @@ function panelSettings(s) {
     systems: s.systems.map(({ id, name, region, categories }) => ({ id, name, region, categories })) };
 }
 
+/** The newest settings saves for the admin page, newest first. */
+async function recentSettingsLog() {
+  return (await getSettingsLog()).slice(-10).reverse();
+}
+
+/** What the watch functions need from Forge and Jira (see watch.js). */
+function watchIO() {
+  return {
+    listIncidents: allIncidents,
+    getIncident,
+    putIncident,
+    postComment,
+    getRaw: (issueId) => kvs.get(`incident:${issueId}`),
+    setRaw: (issueId, record) => kvs.set(`incident:${issueId}`, record),
+  };
+}
+
+/**
+ * Every settings save goes through here: the save itself, one line in the settings change log
+ * (who, when, which settings; never their values) and, when the markets, the controller country,
+ * the Data Map or the reporting duties changed, a history entry and a comment on each incident
+ * whose laws changed with them (see watch.js). Logging never fails the save.
+ */
+async function saveSettingsLogged(raw, context, via) {
+  const before = await loadSettings();
+  const settings = await saveSettingsRecord(raw);
+  let scope = { changed: 0, recorded: 0, later: 0 };
+  try {
+    const fields = changedFields(before, settings);
+    if (fields.length) {
+      await appendSettingsLog(logEntry({ at: new Date().toISOString(), by: context.accountId, via, fields }));
+      if (touchesScope(fields)) scope = await recordScopeChanges(watchIO(), { before, after: settings, by: context.accountId });
+    }
+  } catch (e) {
+    console.error(`Breach Clock: the settings change was saved but not fully recorded: ${e.message}`);
+  }
+  return { settings, scope };
+}
+
 resolver.define("getSettings", async ({ context }) => {
   await requireAdmin(context);
-  return { settings: await loadSettings(), countries: COUNTRIES, regimes: REGIME_CHOICES, demo: DEMO_SETTINGS };
+  return { settings: await loadSettings(), countries: COUNTRIES, regimes: REGIME_CHOICES, demo: DEMO_SETTINGS,
+    log: await recentSettingsLog() };
 });
 
 resolver.define("saveSettings", async ({ payload, context }) => {
   await requireAdmin(context);
-  const settings = await saveSettingsRecord(payload.settings);
-  return { settings };
+  const { settings, scope } = await saveSettingsLogged(payload.settings, context, "settings");
+  return { settings, scope, log: await recentSettingsLog() };
 });
 
 /**
@@ -162,8 +207,8 @@ async function guardDemo(payload) {
 resolver.define("loadDemoScenario", async ({ payload, context }) => {
   await requireAdmin(context);
   await guardDemo(payload);
-  const settings = await saveSettingsRecord(DEMO_SETTINGS);
-  return { settings };
+  const { settings, scope } = await saveSettingsLogged(DEMO_SETTINGS, context, "demo");
+  return { settings, scope, log: await recentSettingsLog() };
 });
 
 resolver.define("getIncident", async ({ context }) => {
@@ -178,8 +223,11 @@ resolver.define("saveIncident", async ({ payload, context }) => {
   const issue = issueFrom(context);
   await requireEditPermission(issue);
   const settings = await loadSettings();
-  const known = new Set(settings.systems.map((s) => s.id));
-  const systemIds = (payload.systemIds || []).filter((id) => known.has(id));
+  const previous = await getIncident(issue.id);
+  // A system ticked at an earlier confirmation stays tickable after it left the Data Map.
+  const recorded = Array.isArray(previous?.systemsSnapshot) ? previous.systemsSnapshot : [];
+  const known = new Set([...settings.systems.map((s) => s.id), ...recorded.map((s) => s.id)]);
+  const systemIds = [...new Set((payload.systemIds || []).filter((id) => known.has(id)))];
   const awareAt = zonedToUtc(payload.awareDate, payload.awareTime, settings.timeZone);
   if (awareAt.getTime() > Date.now() + 5 * 60_000) {
     throw new Error("The time of awareness cannot be in the future");
@@ -188,6 +236,8 @@ resolver.define("saveIncident", async ({ payload, context }) => {
   let incident = {
     personalData: Boolean(payload.personalData),
     systemIds,
+    // The ticked systems as they are now: later Data Map edits do not change this incident.
+    systemsSnapshot: snapshotSystems(settings, systemIds, recorded),
     awareAt: awareAt.toISOString(),
     startedBy: context.accountId,
     startedAt: now,
@@ -197,20 +247,24 @@ resolver.define("saveIncident", async ({ payload, context }) => {
     confirmedAt: now,
     confirmedVia: "panel",
   };
-  const previous = await getIncident(issue.id);
   if (previous?.auto) {
     incident.auto = true;
     incident.autoStartedAt = previous.startedAt;
     incident.startedAt = previous.startedAt;
   }
   // Keep what was already recorded: notices sent, drafts, answers, fact tasks, drill, history.
-  for (const k of ["done", "drafts", "answers", "factTasks", "audit", "drill", "regimes", "affected"]) {
+  for (const k of ["done", "drafts", "answers", "factTasks", "audit", "auditDropped", "drill", "regimes", "affected", "closedNotice"]) {
     if (previous?.[k]) incident[k] = previous[k];
   }
   // Keep the record of reminders already posted unless the awareness time moved.
   if (previous?.reminded && previous.awareAt === incident.awareAt) incident.reminded = previous.reminded;
+  incident = stampScope(settings, incident);
+  // When confirming changes the laws in scope (other systems ticked), the history says so.
+  const lawsWere = Array.isArray(previous?.lawsSeen) ? previous.lawsSeen : previous ? lawsInScope(assessIncident(settings, previous)) : null;
+  const lawsNote = lawsWere && JSON.stringify(lawsWere) !== JSON.stringify(incident.lawsSeen)
+    ? `; laws in scope were ${lawsWere.join(", ") || "none"}; now ${incident.lawsSeen.join(", ") || "none"}` : "";
   incident = withAudit(incident, context.accountId, previous
-    ? `Facts confirmed in the panel: ${systemIds.length} system(s), aware ${incident.awareAt.slice(0, 16).replace("T", " ")} UTC${incident.personalData ? "" : ", no personal data"}`
+    ? `Facts confirmed in the panel: ${systemIds.length} system(s), aware ${incident.awareAt.slice(0, 16).replace("T", " ")} UTC${incident.personalData ? "" : ", no personal data"}${lawsNote}`
     : "Clock started in the panel");
   incident = await putIncident(issue.id, incident);
   return incidentModel(settings, incident);
@@ -368,13 +422,13 @@ resolver.define("createDemoIncidents", async ({ payload, context }) => {
   const projectKey = String(payload.projectKey || "").trim();
   if (!projectKey) throw new Error("Pick a project for the demo incidents");
   const stored = (await guardDemo(payload)) || {};
-  const settings = await saveSettingsRecord({ ...DEMO_SETTINGS, ...stored,
+  const { settings } = await saveSettingsLogged({ ...DEMO_SETTINGS, ...stored,
     markets: DEMO_SETTINGS.markets, controllerCountry: DEMO_SETTINGS.controllerCountry,
     // Keep an owner already chosen for a demo system; otherwise the person running judge mode
     // owns it, so the response team (Teamwork Graph) has someone to start from.
     systems: DEMO_SETTINGS.systems.map((s) => ({ ...s,
       owner: (stored.systems || []).find((x) => x.id === s.id)?.owner || context.accountId })),
-    regimes: [...new Set([...(stored.regimes || []), ...DEMO_SETTINGS.regimes])] });
+    regimes: [...new Set([...(stored.regimes || []), ...DEMO_SETTINGS.regimes])] }, context, "judge-mode");
   const meta = await api.asUser().requestJira(route`/rest/api/3/issue/createmeta/${projectKey}/issuetypes`,
     { headers: { Accept: "application/json" } });
   if (!meta.ok) throw new Error(`Cannot create issues in ${projectKey} (${meta.status})`);
@@ -397,11 +451,13 @@ resolver.define("createDemoIncidents", async ({ payload, context }) => {
     if (!res.ok) throw new Error(`Creating a demo issue failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
     const issue = await res.json();
     // One honest first history entry, so the tamper check is visible on every demo incident.
-    await putIncident(issue.id, withAudit(demoIncidentRecord(d, now), context.accountId,
+    const record = demoIncidentRecord(d, now);
+    if (record.confirmed) record.systemsSnapshot = snapshotSystems(settings, record.systemIds);
+    await putIncident(issue.id, withAudit(stampScope(settings, record, now), context.accountId,
       "Demo incident created by Judge mode with fictional data (clocks and filings are preset)", now));
     created.push(issue.key);
   }
-  return { settings, created };
+  return { settings, created, log: await recentSettingsLog() };
 });
 
 /**
@@ -415,7 +471,7 @@ resolver.define("startDrill", async ({ payload, context }) => {
   if (!projectKey) throw new Error("Pick a project for the drill");
   let settings = await loadSettings();
   if (settings.systems.length === 0 && settings.markets.length === 0 && (settings.regimes || []).length === 0) {
-    settings = await saveSettingsRecord(DEMO_SETTINGS);
+    settings = (await saveSettingsLogged(DEMO_SETTINGS, context, "drill")).settings;
   }
   const created = await createIssueAsUser(projectKey, {
     summary: "Practice drill: customer statements emailed to the wrong client",
@@ -430,10 +486,10 @@ resolver.define("startDrill", async ({ payload, context }) => {
     { headers: { Accept: "application/json" } });
   const body = issue.ok ? await issue.json() : null;
   const now = new Date();
-  const record = withAudit({ ...autoIncident(body?.fields?.created || now.toISOString(), now), drill: true, startedVia: "drill" },
+  const record = withAudit(stampScope(settings, { ...autoIncident(body?.fields?.created || now.toISOString(), now), drill: true, startedVia: "drill" }, now),
     context.accountId, "Practice drill started");
   await putIncident(created.id || body?.id, record); // always the numeric ID the panel reads by
-  return { settings, created: created.key, url: created.url };
+  return { settings, created: created.key, url: created.url, log: await recentSettingsLog() };
 });
 
 /** Four-eyes: a second person approves the current draft of one notice. */
@@ -505,7 +561,11 @@ export async function onIssueEvent(event) {
   if (await captureFactAnswer(issueId)) return;
   const settings = await loadSettings();
   if (settings.systems.length === 0 && settings.markets.length === 0 && (settings.regimes || []).length === 0) return;
-  if (await getIncident(issueId)) return;
+  const existing = await getIncident(issueId);
+  if (existing) {
+    await noteIfClosed(issueId, existing, event, settings);
+    return;
+  }
   const { labels, created } = await issueLabelsAndCreated(event);
   if (!hasIncidentLabel(labels, settings)) return;
   // Demo incidents get their own record right after the app creates them; never race them. Only
@@ -514,7 +574,7 @@ export async function onIssueEvent(event) {
   if (labels.includes("breach-clock-demo") && created && Date.now() - new Date(created).getTime() < DEMO_RACE_MS) return;
   if (await getIncident(issueId)) return; // started meanwhile (panel, agent)
 
-  const incident = withAudit(autoIncident(created), null, `Clock started automatically by the "${settings.incidentLabel}" label`);
+  const incident = withAudit(stampScope(settings, autoIncident(created)), null, `Clock started automatically by the "${settings.incidentLabel}" label`);
   await putIncident(issueId, incident);
   console.log(`Breach Clock: clock started automatically on issue ${issueId}`);
   const view = assessIncident(settings, incident);
@@ -531,59 +591,59 @@ async function postComment(issueId, text) {
   return res.ok;
 }
 
-/** Issue status category key ("new", "indeterminate", "done"), or null if the app cannot read the issue. */
+/**
+ * Issue status category key ("new", "indeterminate", "done"), or null if the app cannot read the
+ * issue (deleted, or the app lost access: Jira answers 404 or 403 for both).
+ */
 async function statusCategory(issueId) {
   const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}?fields=status`,
     { headers: { Accept: "application/json" } });
-  if (res.status === 404) return null;
+  if (res.status === 404 || res.status === 403) return null;
   if (!res.ok) throw new Error(`Could not read issue ${issueId} (${res.status})`);
   const body = await res.json();
   return body.fields?.status?.statusCategory?.key || "new";
 }
 
 /**
+ * An existing incident's work item changed: if it is now closed while a fixed deadline is not
+ * recorded as filed, say so once (comment and history entry, see watch.closedCheck). The status
+ * comes from the event when it carries one; Jira is asked only when the record could need it.
+ */
+async function noteIfClosed(issueId, incident, event, settings) {
+  if (event.eventType !== "avi:jira:updated:issue") return;
+  try {
+    let category = event.issue?.fields?.status?.statusCategory?.key || null;
+    if (!category) {
+      const open = assessIncident(settings, incident).clocks.some((c) => c.deadlineUtc && c.state !== "notified");
+      if (!open && !incident.closedNotice) return;
+      category = await statusCategory(issueId);
+    }
+    if (category) await closedCheck(watchIO(), issueId, incident, { settings, category });
+  } catch (e) {
+    console.error(`Breach Clock: closed check failed for issue ${issueId}: ${e.message}`);
+  }
+}
+
+/**
  * Hourly scheduled trigger: the weekly closed-account check first (so a long reminder run cannot
- * starve it), then the reminders now due on every open incident. Resolved issues are skipped. An
- * issue the app cannot read is skipped, never deleted: Jira also answers 404 when the app loses
- * access; records are removed when Jira reports the issue deleted (onIssueEvent). A reminder is
- * recorded as sent only when its comment was posted, and only that field is written, on a fresh
- * read of the record. One failing issue does not stop the others.
+ * starve it), then one pass over every incident (watch.runReminders): reminders now due, keyed on
+ * fixed deadlines not recorded as filed and not on the work item's status, the one-time note on a
+ * work item closed with such a deadline, and the history entry for a settings change that changed
+ * an incident's laws. An issue the app cannot read is counted and skipped, never deleted: records
+ * are removed when Jira reports the issue deleted (onIssueEvent). One failing issue does not stop
+ * the others.
  */
 export async function onSchedule() {
   await accountCheck();
   const settings = await loadSettings();
-  let cursor;
-  let checked = 0;
-  let posted = 0;
-  do {
-    let q = kvs.query().where("key", WhereConditions.beginsWith("incident:")).limit(50);
-    if (cursor) q = q.cursor(cursor);
-    const page = await q.getMany();
-    for (const { key, value: incident } of page.results) {
-      const issueId = key.slice("incident:".length);
-      if (incident?.reset) continue; // history kept after a reset; no clock runs
-      try {
-        checked += 1;
-        const view = assessIncident(settings, incident);
-        const due = remindersDue(view, incident);
-        if (due.posts.length === 0) continue;
-        const category = await statusCategory(issueId);
-        if (category === null || category === "done") continue;
-        const sent = [];
-        for (const p of due.posts) {
-          if (await postComment(issueId, p.text)) { posted += 1; sent.push(...p.keys); }
-        }
-        if (sent.length) {
-          const fresh = await kvs.get(key);
-          if (fresh) await kvs.set(key, { ...fresh, reminded: [...new Set([...(fresh.reminded || []), ...sent])] });
-        }
-      } catch (e) {
-        console.error(`Breach Clock reminder check failed for issue ${issueId}: ${e.message}`);
-      }
-    }
-    cursor = page.nextCursor;
-  } while (cursor);
-  console.log(`Breach Clock reminders: ${checked} incidents checked, ${posted} comments posted`);
+  let last = null;
+  // The newest save that could change an incident's laws names who made the change found below.
+  try { last = (await getSettingsLog()).filter((e) => touchesScope(e.fields)).at(-1) || null; } catch { /* the entry is then unsigned */ }
+  const r = await runReminders({ ...watchIO(), settings, statusCategory, lastSettingsChange: last });
+  console.log(`Breach Clock reminders: ${r.checked} incidents checked, ${r.posted} comments posted`
+    + `${r.closedNotices ? `, ${r.closedNotices} closed with notices not filed` : ""}`
+    + `${r.scopeChanges ? `, ${r.scopeChanges} changed by a settings save` : ""}`
+    + `${r.unreadable ? `, ${r.unreadable} not readable` : ""}`);
 }
 
 /** Every stored incident record: [{ issueId, incident }]. */
@@ -621,6 +681,8 @@ async function accountCheck() {
       saveRaw: (issueId, record) => kvs.set(`incident:${issueId}`, record),
       getSettings: getStoredSettings,
       saveSettings: saveSettingsRecord,
+      getSettingsLog,
+      saveSettingsLog,
       report: (accounts) => privacy.reportPersonalData(accounts),
       now: new Date(),
     });

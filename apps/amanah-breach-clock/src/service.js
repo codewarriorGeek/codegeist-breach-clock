@@ -49,7 +49,8 @@ export async function issueAsUser(issueKeyOrId) {
   const site = await siteBase(body.self);
   return {
     id: body.id, key: body.key, summary: body.fields?.summary || "",
-    status: body.fields?.status?.name || "", url: site ? `${site}/browse/${body.key}` : "",
+    status: body.fields?.status?.name || "", closed: body.fields?.status?.statusCategory?.key === "done",
+    url: site ? `${site}/browse/${body.key}` : "",
   };
 }
 

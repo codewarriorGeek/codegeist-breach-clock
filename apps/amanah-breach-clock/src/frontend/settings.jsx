@@ -7,11 +7,23 @@
 import React, { useEffect, useState } from "react";
 import ForgeReconciler, {
   Box, Button, ButtonGroup, Checkbox, DynamicTable, Heading, Inline, Label, Link, SectionMessage,
-  Select, Spinner, Stack, Strong, Text, Textfield, UserPicker, xcss,
+  Select, Spinner, Stack, Strong, Text, Textfield, User, UserPicker, xcss,
 } from "@forge/react";
 import { invoke } from "@forge/bridge";
 
 const EMPTY_SYSTEM = { name: "", region: "", categories: "" };
+// Plain names for the settings a save changed (the log keeps names only, never values).
+const FIELD_NAMES = {
+  markets: "markets", controllerCountry: "controller country", regimes: "reporting duties", timeZone: "time zone",
+  incidentLabel: "incident label", dpoContact: "contact point", noticeSpaceKey: "Confluence space",
+  factOwner: "privacy lead", requireApproval: "four-eyes rule", systems: "Data Map", systemOwners: "system owners",
+};
+const VIA_NAMES = { demo: "demo scenario", "judge-mode": "judge mode", drill: "practice drill" };
+/** What a settings save did to the incidents whose laws changed with it. */
+const scopeNote = (scope) => (scope?.changed
+  ? `. ${scope.changed} incident(s) changed their laws in scope: ${scope.recorded} got a history entry now${
+    scope.later ? `, ${scope.later} get theirs within the hour` : ""}; those with a notice still open also got a comment.`
+  : "");
 // Wide enough for "Project name (KEY)" on one line.
 const PROJECT_PICKER = xcss({ width: "280px" });
 
@@ -24,6 +36,7 @@ function App() {
   const [projects, setProjects] = useState(null);
   const [demoProject, setDemoProject] = useState(null);
   const [register, setRegister] = useState(null);
+  const [log, setLog] = useState([]);
   const [confirmReplace, setConfirmReplace] = useState(null);
   // Text fields are uncontrolled (defaultValue): a controlled UI Kit field round-trips every
   // keystroke through the bridge and drops characters when typing fast. formKey remounts the
@@ -33,7 +46,7 @@ function App() {
   const loaded = (next) => { setSettings(next); setFormKey((k) => k + 1); };
 
   useEffect(() => {
-    invoke("getSettings").then((d) => { setData(d); loaded(d.settings); })
+    invoke("getSettings").then((d) => { setData(d); loaded(d.settings); setLog(d.log || []); })
       .catch((e) => setMessage({ appearance: "error", text: e.message }));
   }, []);
 
@@ -56,8 +69,9 @@ function App() {
     try {
       const res = await invoke(name, payload);
       loaded(res.settings);
+      if (res.log) setLog(res.log);
       setConfirmReplace(null);
-      setMessage({ appearance: "success", text: okText });
+      setMessage({ appearance: "success", text: `${okText}${scopeNote(res.scope)}` });
     } catch (e) {
       if (!needsYes(e, "load")) setMessage({ appearance: "error", text: e.message });
     } finally {
@@ -105,6 +119,7 @@ function App() {
     try {
       const res = await invoke("createDemoIncidents", { projectKey: demoProject?.value, replace });
       loaded(res.settings);
+      if (res.log) setLog(res.log);
       setConfirmReplace(null);
       setMessage({ appearance: "success", text: `Created ${res.created.join(", ")}. Open any of them: the Breach Clock sidebar shows its clocks. Every clock state is covered: due in 24 hours, due in 6 hours, overdue, waiting for confirmation, no personal data, and a DORA outage with its initial notification filed and the next report running.` });
     } catch (e) {
@@ -133,6 +148,7 @@ function App() {
     try {
       const res = await invoke("startDrill", { projectKey: demoProject?.value });
       loaded(res.settings);
+      if (res.log) setLog(res.log);
       setMessage({ appearance: "success", text: `Practice drill ${res.created} started: its clock is running now. Run the response as if it were real; the Breach Clock panel on ${res.created} scores it out of 100.` });
     } catch (e) {
       setMessage({ appearance: "error", text: e.message });
@@ -316,6 +332,24 @@ function App() {
             <Text>{`Register draft created with ${register.count} incident(s)${register.drills ? `, ${register.drills} practice drill(s) left out` : ""}${register.hidden ? `, ${register.hidden} you cannot see left out` : ""}. `}
               <Link href={register.url} openNewTab>Open the draft in Confluence</Link></Text>
           </SectionMessage>
+        )}
+      </Stack>
+
+      <Stack space="space.100">
+        <Heading size="small">Settings changes</Heading>
+        <Text>Every save is logged: when, who and which settings changed (not their values). When a save changes the laws an incident is under, that incident gets a history entry, and a comment if a notice is still open. An incident whose facts a person confirmed keeps its affected systems as they were confirmed.</Text>
+        {log.length === 0 ? <Text>No changes logged yet.</Text> : (
+          <DynamicTable
+            head={{ cells: [{ key: "t", content: "When (UTC)" }, { key: "w", content: "Who" }, { key: "f", content: "What changed" }] }}
+            rows={log.map((e, i) => ({
+              key: `log${i}`,
+              cells: [
+                { key: "t", content: String(e.at || "").slice(0, 16).replace("T", " ") },
+                { key: "w", content: e.by ? <User accountId={e.by} /> : "account closed or unknown" },
+                { key: "f", content: `${(e.fields || []).map((f) => FIELD_NAMES[f] || f).join(", ")}${VIA_NAMES[e.via] ? ` (${VIA_NAMES[e.via]})` : ""}` },
+              ],
+            }))}
+          />
         )}
       </Stack>
     </Stack>

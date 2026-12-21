@@ -18,6 +18,7 @@
  */
 import api, { route } from "@forge/api";
 import { kvs } from "@forge/kvs";
+import { isKnownRegion } from "@amanah/engine";
 import { DEFAULT_SETTINGS, assessIncident, normaliseSettings } from "./core.js";
 import { chained, continueChain } from "./history.js";
 
@@ -76,6 +77,29 @@ export async function saveSettingsRecord(raw) {
   return settings;
 }
 
+/**
+ * Settings change log: the last SETTINGS_LOG_MAX saves, each { at, by, via, fields }. `fields`
+ * holds the names of the settings that changed, never their values. Kept in this installation's
+ * storage only; the account IDs are reported and erased like every other one (privacy.js).
+ */
+export const SETTINGS_LOG_KEY = "settings:log";
+export const SETTINGS_LOG_MAX = 50;
+
+export async function getSettingsLog() {
+  const log = await kvs.get(SETTINGS_LOG_KEY);
+  return Array.isArray(log) ? log : [];
+}
+
+export async function saveSettingsLog(log) {
+  await kvs.set(SETTINGS_LOG_KEY, (Array.isArray(log) ? log : []).slice(-SETTINGS_LOG_MAX));
+}
+
+export async function appendSettingsLog(entry) {
+  const log = [...(await getSettingsLog()), entry].slice(-SETTINGS_LOG_MAX);
+  await kvs.set(SETTINGS_LOG_KEY, log);
+  return log;
+}
+
 /** Settings from KVS, else from the Jira copy, else the defaults. Used by every reader. */
 export async function getSettingsAnywhere() {
   const saved = await getStoredSettings();
@@ -106,7 +130,7 @@ function withoutAccountIds(v) {
 }
 
 export function incidentCopy(record, next = null) {
-  const { audit, reminded, ...rest } = record;
+  const { audit, reminded, lawsSeen, lawsSeenAt, closedNotice, ...rest } = record;
   const copy = { ...withoutAccountIds(rest), active: "yes" };
   // Indexed for JQL (breachClockNextDue): the soonest open fixed deadline, e.g.
   //   breachClockNextDue <= 1d ORDER BY breachClockNextDue
@@ -163,6 +187,14 @@ export function fromCopy(copy) {
     reportable: typeof f.reportable === "boolean" ? f.reportable : null,
     determinedAt: isTime(f.determinedAt) ? f.determinedAt : null }]));
   if (Number.isInteger(copy.affected) && copy.affected >= 0 && copy.affected <= 1e10) r.affected = copy.affected;
+  // The systems as recorded at confirmation: only well-formed entries with a known cloud region.
+  if (Array.isArray(copy.systemsSnapshot) && copy.systemsSnapshot.length <= 200) {
+    const snap = copy.systemsSnapshot.filter((x) => x && typeof x === "object" && typeof x.id === "string" && x.id.length <= 100
+      && typeof x.name === "string" && x.name.length <= 200 && typeof x.region === "string" && isKnownRegion(x.region))
+      .map((x) => ({ id: x.id, name: x.name.replace(/\s+/g, " "), region: x.region,
+        categories: (Array.isArray(x.categories) ? x.categories : []).filter((c) => typeof c === "string").slice(0, 50).map((c) => c.slice(0, 100)) }));
+    if (snap.length === copy.systemsSnapshot.length) r.systemsSnapshot = snap;
+  }
   const answers = entries(copy.answers).filter(([k, a]) => /^[a-z0-9_]+$/.test(k) && typeof a?.value === "string");
   if (answers.length) r.answers = Object.fromEntries(answers.map(([k, a]) => [k, { value: a.value.slice(0, ANSWER_MAX),
     at: isTime(a.at) ? a.at : null, sourceKey: short(a.sourceKey, 40) }]));
@@ -249,19 +281,31 @@ export async function getIncidentAnywhere(issueId) {
 }
 
 /**
- * Open breach clocks from the issue property copies, as the user (so only issues they can see):
- * [{ issue: { id, key, summary }, incident }]. Used when this installation's KVS has none.
+ * Breach clocks from the issue property copies, as the user (so only issues they can see):
+ * [{ issue: { id, key, summary, closed? }, incident }]. Used when this installation's KVS has
+ * none. Open work items first; then the closed ones (issue.closed = true), newest change first,
+ * so the caller can keep those that still have a notice not recorded as filed.
  */
 export async function incidentsFromCopies(limit = 100) {
-  const res = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {
-    method: "POST",
-    headers: JSON_HEADERS,
-    body: JSON.stringify({ jql: `issue.property[${INCIDENT_PROPERTY}].active = "yes" AND statusCategory != Done`,
-      fields: ["summary"], properties: [INCIDENT_PROPERTY], maxResults: limit }),
-  });
-  if (!res.ok) throw new Error(`Jira search failed (${res.status})`);
-  return ((await res.json()).issues || [])
-    .map((i) => ({ issue: { id: i.id, key: i.key, summary: i.fields?.summary || "" },
-      incident: fromCopy(i.properties?.[INCIDENT_PROPERTY]) }))
-    .filter((r) => r.incident);
+  const search = async (clause, closed) => {
+    const res = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {
+      method: "POST",
+      headers: JSON_HEADERS,
+      body: JSON.stringify({ jql: `issue.property[${INCIDENT_PROPERTY}].active = "yes" AND ${clause}`,
+        fields: ["summary"], properties: [INCIDENT_PROPERTY], maxResults: limit }),
+    });
+    if (!res.ok) throw new Error(`Jira search failed (${res.status})`);
+    return ((await res.json()).issues || [])
+      .map((i) => ({ issue: { id: i.id, key: i.key, summary: i.fields?.summary || "", ...(closed ? { closed: true } : {}) },
+        incident: fromCopy(i.properties?.[INCIDENT_PROPERTY]) }))
+      .filter((r) => r.incident);
+  };
+  const open = await search("statusCategory != Done", false);
+  let closed = [];
+  try {
+    closed = await search("statusCategory = Done ORDER BY updated DESC", true);
+  } catch (e) {
+    console.warn(`Breach Clock: closed work items were not searched: ${e.message}`);
+  }
+  return [...open, ...closed];
 }

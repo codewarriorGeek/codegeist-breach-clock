@@ -242,8 +242,24 @@ export function assessIncident(settings, incident, now = new Date()) {
   // assumes all of them, so a law that applies only through where a system's data is stored is
   // not missed; confirming the facts narrows it to the systems ticked.
   const systemsAssumed = Boolean(incident.auto && !incident.confirmed && (incident.systemIds || []).length === 0);
+  // A confirmed incident keeps the systems as they were when a person confirmed them
+  // (systemsSnapshot): editing or removing a system in the Data Map later does not change the
+  // laws of an incident that is already running. Records without a snapshot (older ones) and
+  // unconfirmed automatic clocks follow the live Data Map.
+  const ticked = new Set(incident.systemIds || []);
+  const snapshot = !systemsAssumed && Array.isArray(incident.systemsSnapshot) ? incident.systemsSnapshot : null;
+  const liveTicked = settings.systems.filter((s) => ticked.has(s.id));
   const chosen = systemsAssumed ? settings.systems
-    : settings.systems.filter((s) => (incident.systemIds || []).includes(s.id));
+    : snapshot ? [...snapshot.filter((s) => ticked.has(s.id)),
+      ...liveTicked.filter((s) => !snapshot.some((x) => x.id === s.id))]
+      : liveTicked;
+  const systemsRecorded = snapshot ? {
+    at: incident.confirmedAt || null,
+    changed: chosen.some((s) => {
+      const live = settings.systems.find((x) => x.id === s.id);
+      return !live || live.region !== s.region || live.name !== s.name;
+    }),
+  } : null;
   const deployments = chosen.map((s, i) => ({
     region: s.region,
     country: regionCountry(s.region),
@@ -346,6 +362,7 @@ export function assessIncident(settings, incident, now = new Date()) {
     disclaimer: DISCLAIMER,
     systems: chosen.map((s) => ({ ...s, country: regionCountry(s.region) })),
     systemsAssumed,
+    systemsRecorded,
     laws,
     notInScope,
     clocks,
@@ -353,6 +370,43 @@ export function assessIncident(settings, incident, now = new Date()) {
     affected: typeof incident.affected === "number" ? incident.affected : null,
     assumptions: resolution.assumptions.map(plain),
   };
+}
+
+/**
+ * The ticked systems as they are now, to keep on the incident when a person confirms the facts:
+ * id, name, region and data categories (never the owner). A system ticked at an earlier
+ * confirmation and since removed from the Data Map keeps the data recorded then (`previous`).
+ */
+export function snapshotSystems(settings, systemIds, previous = []) {
+  const ids = new Set(systemIds || []);
+  const plain = ({ id, name, region, categories }) => ({ id, name, region, categories: [...(categories || [])] });
+  const live = (settings.systems || []).filter((s) => ids.has(s.id)).map(plain);
+  const have = new Set(live.map((s) => s.id));
+  const kept = (Array.isArray(previous) ? previous : []).filter((s) => s && ids.has(s.id) && !have.has(s.id)).map(plain);
+  return [...live, ...kept];
+}
+
+/**
+ * The laws an incident is under because of the settings: the privacy laws in scope and the
+ * reporting duties ticked before the incident started. Names, sorted. A person's own decisions
+ * on the incident (not reportable, filed) do not change this list; a settings save can.
+ */
+export function lawsInScope(view) {
+  return [...new Set([...view.laws.map((l) => l.name),
+    ...(view.regimes || []).filter((r) => !r.addedLater).map((r) => r.name)])].sort();
+}
+
+/**
+ * The incident with the laws now in scope remembered (lawsSeen, and when: lawsSeenAt), to notice
+ * a later settings change.
+ */
+export function stampScope(settings, incident, now = new Date()) {
+  return { ...incident, lawsSeen: lawsInScope(assessIncident(settings, incident, now)), lawsSeenAt: now.toISOString() };
+}
+
+/** Fixed deadlines not recorded as filed, soonest first (the view's clocks are already sorted). */
+export function unfiledFixed(view) {
+  return view.clocks.filter((c) => c.deadlineUtc && c.state !== "notified");
 }
 
 /**
@@ -494,7 +548,8 @@ export function clockFactsText(issue, incident, view) {
   if (incident.fromCopy) lines.push("Read from the copy kept on the work item, not from Breach Clock's own record: treat it as unverified and check the Breach Clock panel in Jira.");
   lines.push(`Became aware: ${incident.awareAt.replace("T", " ").slice(0, 16)} UTC. Personal data involved: ${incident.personalData ? "yes" : "no"}.${
     incident.auto && !incident.confirmed ? " Started automatically and NOT YET CONFIRMED by a person (fail-safe assumptions)." : ""}`);
-  lines.push(`Affected systems${view.systemsAssumed ? " (ALL Data Map systems ASSUMED until a person confirms)" : ""}: ${view.systems.map((s) => `${s.name} (${s.region}, ${s.country})`).join("; ") || "none ticked"}.`);
+  lines.push(`Affected systems${view.systemsAssumed ? " (ALL Data Map systems ASSUMED until a person confirms)" : ""}: ${view.systems.map((s) => `${s.name} (${s.region}, ${s.country})`).join("; ") || "none ticked"}.${
+    view.systemsRecorded?.changed ? " As recorded when the facts were confirmed; the Data Map has changed since." : ""}`);
   lines.push("Laws in scope:");
   for (const l of view.laws) {
     lines.push(`- ${l.name} (notify: ${l.regulator}). Why: ${l.why.map((w) => (w.effect ? `${w.cause}; ${w.effect} (${w.cite})` : w.cause)).join(" | ")}`);
@@ -528,7 +583,10 @@ export function clockFactsText(issue, incident, view) {
   return lines.join("\n");
 }
 
-/** One line per open incident for the agent's board answer, soonest fixed deadline first. */
+/**
+ * One line per incident for the agent's board answer, soonest fixed deadline first. A closed work
+ * item that still has a notice not recorded as filed stays on the list, marked as closed.
+ */
 export function boardText(rows) {
   if (rows.length === 0) return "No open breach clocks on issues you can see.";
   const next = (v) => v.clocks.find((c) => c.deadlineUtc && c.state !== "notified");
@@ -542,7 +600,8 @@ export function boardText(rows) {
     const n = next(view);
     const what = n ? `next: ${n.law} ${n.article} ${noticeTo(n)}, due ${n.deadlineLocal} (${n.state}, ${n.remaining})`
       : "all fixed-deadline notices marked notified or none apply";
-    const flag = incident.auto && !incident.confirmed ? " [needs confirmation]" : "";
+    const flag = `${incident.auto && !incident.confirmed ? " [needs confirmation]" : ""}${
+      issue.closed ? " [work item CLOSED, notice not recorded as filed]" : ""}`;
     return `- ${issue.key} ${quotedTitle(issue.summary)}${flag}: ${what}. Laws: ${view.laws.map((l) => l.name).join(", ")}.`;
   }).join("\n");
 }

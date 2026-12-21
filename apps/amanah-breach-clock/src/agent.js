@@ -5,7 +5,7 @@
  */
 import api, { route } from "@forge/api";
 import { WhereConditions, kvs } from "@forge/kvs";
-import { assessIncident, boardText, clockFactsText } from "./core.js";
+import { assessIncident, boardText, clockFactsText, unfiledFixed } from "./core.js";
 import { clockForIssue, createIssueAsUser, createNoticeDraft, loadSettings, responseIO } from "./service.js";
 import {
   checkDataTransfer, dataMapText, incidentFields, lawsForSystem, privacyReviewFields,
@@ -48,7 +48,40 @@ function withViews(settings, rows) {
   return out;
 }
 
-/** GET: every open breach clock on issues the user can see, soonest deadline first. */
+/**
+ * Issues with a breach clock that this user can see, asked as the user through the indexed copy
+ * on each issue, never as a list of IDs: Jira fails a whole "id in (...)" search when one of the
+ * issues is deleted or hidden from the user. `clause` narrows by status; at most `pages` x 100.
+ */
+async function visibleIssues(clause, pages) {
+  const out = [];
+  let token;
+  for (let page = 0; page < pages; page += 1) {
+    const res = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({ jql: `issue.property[${INCIDENT_PROPERTY}].active = "yes" AND ${clause}`,
+        fields: ["summary", "status"], maxResults: 100, ...(token ? { nextPageToken: token } : {}) }),
+    });
+    if (!res.ok) throw new Error(`Jira search failed (${res.status})`);
+    const body = await res.json();
+    out.push(...(body.issues || []));
+    token = body.nextPageToken;
+    if (!token) break;
+  }
+  return out;
+}
+
+/** A closed work item stays on the list only while a fixed deadline is not recorded as filed. */
+function stillOwed(rows) {
+  return rows.filter((r) => !r.issue.closed || unfiledFixed(r.view).length > 0);
+}
+
+/**
+ * GET: every breach clock on issues the user can see, soonest deadline first: the open work
+ * items, and the closed ones that still have a notice not recorded as filed (marked as closed).
+ * What keeps an incident on the list is the unfiled deadline, not the status of its work item.
+ */
 export function listBreachClocks() {
   return safe(async () => {
     const settings = await loadSettings();
@@ -65,30 +98,22 @@ export function listBreachClocks() {
       // No records in this installation (the MCP gateway runs tools in the Confluence one):
       // use the copies on the issues, found with JQL as the user (see store.js).
       const rows = await incidentsFromCopies();
-      return boardText(withViews(settings, rows));
+      return boardText(stillOwed(withViews(settings, rows)));
     }
-    // Which of them may this user see, and which are still open? Asked as the user through the
-    // indexed copy on each issue, never as a list of IDs: Jira fails a whole "id in (...)" search
-    // when one of the issues is deleted or hidden from the user.
     const byId = new Map(stored.map((s) => [s.id, s.incident]));
     const rows = [];
-    let token;
-    for (let page = 0; page < 5; page += 1) {
-      const res = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {
-        method: "POST",
-        headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ jql: `issue.property[${INCIDENT_PROPERTY}].active = "yes" AND statusCategory != Done`,
-          fields: ["summary", "status"], maxResults: 100, ...(token ? { nextPageToken: token } : {}) }),
-      });
-      if (!res.ok) throw new Error(`Jira search failed (${res.status})`);
-      const body = await res.json();
-      for (const i of body.issues || []) {
-        if (byId.has(i.id)) rows.push({ issue: { key: i.key, summary: i.fields.summary }, incident: byId.get(i.id) });
-      }
-      token = body.nextPageToken;
-      if (!token) break;
+    for (const i of await visibleIssues("statusCategory != Done", 5)) {
+      if (byId.has(i.id)) rows.push({ issue: { key: i.key, summary: i.fields.summary }, incident: byId.get(i.id) });
     }
-    return boardText(withViews(settings, rows));
+    // Closed work items, newest change first. A failed search here must not hide the open ones.
+    try {
+      for (const i of await visibleIssues("statusCategory = Done ORDER BY updated DESC", 3)) {
+        if (byId.has(i.id)) rows.push({ issue: { key: i.key, summary: i.fields.summary, closed: true }, incident: byId.get(i.id) });
+      }
+    } catch (e) {
+      console.warn(`Breach Clock: closed work items were not listed: ${e.message}`);
+    }
+    return boardText(stillOwed(withViews(settings, rows)));
   });
 }
 

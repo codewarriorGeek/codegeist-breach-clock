@@ -63,6 +63,9 @@ export function registerRow({ issue, incident, view }) {
   } else if (owed.every((d) => d.state === "filed")) outcome = "All notices filed.";
   else if (owed.some((d) => d.state === "overdue")) outcome = "A notice is overdue.";
   else outcome = "Notices still open.";
+  // A closed work item is not a finished incident: say so when a notice is not recorded as filed.
+  const unfiled = owed.filter((d) => d.state !== "filed").length;
+  if (issue.closed && unfiled) outcome = `${outcome} The work item is closed, but ${unfiled} notice${unfiled === 1 ? " is" : "s are"} not recorded as filed.`;
   const h = verifyHistory(incident.audit || []);
   return {
     key: issue.key,
