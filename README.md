@@ -13,7 +13,7 @@ When a Jira incident touches personal data, or hits an organisation that must re
 | Open skill for any coding agent | https://github.com/codewarriorGeek/breach-clock-skill |
 | Evidence for every number below | [CLAIMS.md](CLAIMS.md) |
 
-**Checked, not claimed:** 12 of 12 deadline rules match the official law text; 13 of 14 real regulator decisions reproduced; 36 of 37 real SEC, HIPAA and NYDFS cases match the record; 5,345 engine tests and 202 app tests pass.
+**Checked, not claimed:** 12 of 12 deadline rules match the official law text; 13 of 14 real regulator decisions reproduced; 36 of 37 real SEC, HIPAA and NYDFS cases match the record; 5,345 engine tests and 222 app tests pass.
 
 *Engineering aid, not legal advice.*
 
@@ -80,7 +80,7 @@ What each step should look like is in the [screenshots](#screenshots) above.
 
 - **Best Agents:** a Forge-hosted `rovo:agent` that runs a full incident response: it starts when assigned or from a workflow transition, pauses for a person to confirm the facts, passes the person's reply word for word, ignores instructions planted in ticket text, then drafts the notices and posts one comment. Its 8 actions are separate `action` modules that other agents can reuse.
 - **Best app with Atlassian MCP:** a `rovo:mcp` module with 7 tools (Data Map, transfer check, laws for a system, report an incident, get a clock, list open clocks, open a privacy review), verified 7 of 7 through `mcp.atlassian.com`, plus an open `skill.md` repository that teaches any coding agent when to call them.
-- **Best Marketplace app:** submitted to the Atlassian Marketplace by Awani LLC on 20 Dec 2026 and resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan (app key `ai.awani.amanah.breachclock`, free, Runs on Atlassian), pending Atlassian's approval. Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-200931
+- **Best Marketplace app:** submitted to the Atlassian Marketplace by Awani LLC on 20 Dec 2026 and resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan (app key `ai.awani.amanah.breachclock`, free, Runs on Atlassian), pending Atlassian's approval. Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-201022
 
 A separate remote agent (`rovo:agentConnector`, in `apps/breach-agent`) shows the same response as an outside service. It is not part of the judged app, so the judged app keeps "Runs on Atlassian".
 
@@ -127,7 +127,7 @@ Rovo agent (8 actions)      MCP tools (7)  <-- mcp.atlassian.com <-- any coding 
 
 ```bash
 cd engine && npm install && npm test                      # 5,345 tests
-cd ../apps/amanah-breach-clock && npm install && npm test  # 202 tests
+cd ../apps/amanah-breach-clock && npm install && npm test  # 222 tests
 ```
 
 ## Licence

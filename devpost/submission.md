@@ -66,7 +66,7 @@ The app never sends anything to a regulator or to individuals. It is an engineer
 - **Personal data handled properly.** The history keeps Atlassian account IDs only. Once a week the app reports them with Forge's personal data reporting API and erases any account Atlassian reports as closed.
 - **Reporting duties checked the same way.** 41 rules for DORA, NIS2, SEC 8-K, HIPAA, CERT-In and NYDFS were compared word for word with the official texts (EUR-Lex, sec.gov and eCFR, CERT-In, DFS): 0 mismatches. Notice drafts list what each report must contain, from the same texts. 12 more controls were registered before their runner: all 12 registered deadlines match; one control listed 3 of DORA's 4 duties (the Art. 19(3) notice to clients was found in the word-for-word check), so it is reported as 11 of 12 as registered, with the difference in CLAIMS.md.
 - **A history that shows changes.** The incident history is a SHA-256 hash chain: editing, removing or reordering a stored entry breaks it and the panel says so. Filing comments quote the latest hash in Jira, resetting a clock keeps its history and leaves a comment, and a script checks a history offline. An optional four-eyes rule needs a second person to approve a draft before it is marked filed. The next deadline is indexed for JQL (`breachClockNextDue <= 1d`).
-- **202 app tests** cover clocks, reminders, drafts, the agent's incident response (including refusing unclear replies), MCP tools, readiness, the drill score, storage copies (including forged copies), closed-account erasure, clock resets, hostile ticket titles, the response team, the breach register, settings changes and closed tickets.
+- **222 app tests** cover clocks, reminders, drafts, the agent's incident response (including refusing unclear replies), MCP tools, readiness, the drill score, storage copies (including forged copies), closed-account erasure, clock resets, hostile ticket titles, the response team, the breach register, settings changes and closed tickets.
 
 ## How it meets the technology requirement
 
@@ -100,7 +100,7 @@ The hard part of breach response is not writing the notice; it is knowing, in th
 
 - US state breach laws, UK NIS, national NIS2 variations, and data-subject request clocks.
 - A team-wide clock board.
-- Atlassian Marketplace: listing submitted by Awani LLC on 20 Dec 2026, resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan, and pending Atlassian's approval (review ticket ECOHELP-200931). Free, Runs on Atlassian.
+- Atlassian Marketplace: listing submitted by Awani LLC on 20 Dec 2026, resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan, and pending Atlassian's approval (review ticket ECOHELP-201022). Free, Runs on Atlassian.
 
 ## Built with
 
@@ -137,4 +137,4 @@ Video: https://youtu.be/Tk7kY3Xa4kU . Source code and evidence: https://github.c
 
 **Best app with Atlassian MCP.** A `rovo:mcp` module with 7 tools: Data Map, transfer check, laws for a system, report an incident, get a clock, list open clocks, open a privacy review. Verified 7 of 7 through mcp.atlassian.com on a live site, including the case where the gateway runs the tools in the Confluence installation. An open skill repository (github.com/codewarriorGeek/breach-clock-skill) teaches any coding agent when to call them.
 
-**Best Marketplace app.** Submitted to the Marketplace by Awani LLC on 20 Dec 2026 and resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan (app key ai.awani.amanah.breachclock, version 4.6.0, free, Runs on Atlassian). Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-200931
+**Best Marketplace app.** Submitted to the Marketplace by Awani LLC on 20 Dec 2026 and resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan (app key ai.awani.amanah.breachclock, version 4.7.0, free, Runs on Atlassian). Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-201022
