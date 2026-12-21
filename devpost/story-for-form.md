@@ -75,7 +75,7 @@ The hard part of breach response is not writing the notice; it is knowing, in th
 
 - US state breach laws, UK NIS, national NIS2 variations, and data-subject request clocks.
 - A team-wide clock board.
-- Atlassian Marketplace: listing submitted by Awani LLC on 20 Dec 2026 and pending Atlassian's approval (review ticket ECOHELP-200592). Free, Runs on Atlassian.
+- Atlassian Marketplace: listing submitted by Awani LLC on 20 Dec 2026, resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan, and pending Atlassian's approval (review ticket ECOHELP-200931). Free, Runs on Atlassian.
 
 ## Who it is for, and price
 
