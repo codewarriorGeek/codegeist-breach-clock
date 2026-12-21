@@ -5,7 +5,7 @@ vi.mock("@forge/api", () => ({ default: { asUser: () => ({ requestTeamworkGraph:
 const { DEMO_SETTINGS, normaliseSettings } = await import("../src/core.js");
 const { accountsIn, scrubAccounts } = await import("../src/privacy.js");
 const {
-  TECHNICAL_FACTS, affectedOwners, callInComment, factAssignee, graphError, nodesOf, peopleToCall,
+  TECHNICAL_FACTS, MAX_CALL, affectedOwners, callInComment, callList, factAssignee, graphError, nodesOf, peopleToCall,
   responseTeam, rowsOrThrow, userAri,
 } = await import("../src/teams.js");
 
@@ -126,5 +126,24 @@ describe("calling the team in", () => {
   it("has nobody to mention when the caller is the only person", () => {
     const { people } = callInComment({ owners: [{ accountId: "me", systems: ["CRM"], teams: [] }] }, null, "me");
     expect(people).toEqual([]);
+  });
+});
+
+describe("people shared by several teams", () => {
+  const members = ["a", "b", "c", "me"].map((accountId) => ({ accountId, name: accountId }));
+  const team = { owners: [{ accountId: "me", systems: ["CRM"],
+    teams: ["Pulse", "Echo", "Atlas"].map((name) => ({ name, members })) }] };
+
+  it("are counted and mentioned once, without the person calling", () => {
+    expect(callList(team, "me")).toEqual(["a", "b", "c"]);
+    const { people, body } = callInComment(team, null, "me");
+    expect(people).toEqual(["a", "b", "c"]);
+    expect(body.content[0].content.filter((n) => n.type === "mention")).toHaveLength(3);
+    expect(JSON.stringify(body)).toContain("(teams: Pulse, Echo, Atlas, from the Teamwork Graph)");
+  });
+
+  it("never lists more people than one comment may mention", () => {
+    const many = Array.from({ length: 80 }, (_, i) => ({ accountId: `u${i}`, name: `u${i}` }));
+    expect(callList({ owners: [{ accountId: "me", systems: ["CRM"], teams: [{ name: "Big", members: many }] }] }, "me")).toHaveLength(MAX_CALL);
   });
 });

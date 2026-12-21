@@ -166,8 +166,19 @@ export function peopleToCall(team) {
  * The Jira comment (ADF) that calls the response team in: it mentions each person, names the
  * soonest deadline and says where the list came from. `soonest` is { law, recipient, dueText }.
  */
+/** The most people one call-in comment mentions. */
+export const MAX_CALL = 30;
+
+/**
+ * Who a call-in would mention: every owner and team member once, however many teams they share,
+ * without the person calling, at most MAX_CALL.
+ */
+export function callList(team, by = null) {
+  return peopleToCall(team).filter((id) => id !== by).slice(0, MAX_CALL);
+}
+
 export function callInComment(team, soonest, by = null) {
-  const people = peopleToCall(team).filter((id) => id !== by).slice(0, 30);
+  const people = callList(team, by);
   const mentions = people.flatMap((id, i) => [
     ...(i ? [{ type: "text", text: " " }] : []),
     { type: "mention", attrs: { id } },
@@ -177,7 +188,7 @@ export function callInComment(team, soonest, by = null) {
   const lines = [
     [{ type: "text", text: "Breach Clock: you are called in to this incident because it affects " },
       { type: "text", text: systems.join(", ") || "a system you own", marks: [{ type: "strong" }] },
-      { type: "text", text: teams.length ? ` (team: ${teams.join(", ")}, from the Teamwork Graph).` : "." }],
+      { type: "text", text: teams.length ? ` (${teams.length === 1 ? "team" : "teams"}: ${teams.join(", ")}, from the Teamwork Graph).` : "." }],
     soonest
       ? [{ type: "text", text: `Soonest deadline: ${soonest.law}, ${soonest.recipient}, due ${soonest.dueText}.` }]
       : [{ type: "text", text: "No fixed deadline is running yet." }],

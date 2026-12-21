@@ -381,7 +381,7 @@ function ResponseTeam({ calledIn, onUpdated }) {
     } finally { setBusy(false); }
   };
   if (!team) return <Spinner label="Reading the Teamwork Graph" />;
-  const others = team.owners.reduce((n, o) => n + o.teams.reduce((m, t) => m + t.members.filter((x) => x.accountId !== o.accountId).length, 0), 0);
+  const others = team.toCall || 0; // counted on the server: each person once, without the viewer
   return (
     <Stack space="space.100">
       <Heading size="small">Response team (Teamwork Graph)</Heading>

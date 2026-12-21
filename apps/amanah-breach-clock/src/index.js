@@ -23,6 +23,7 @@ import {
   incidentResponseTeam, issueAsUser,
 } from "./service.js";
 import { buildRegister, registerRows } from "./register.js";
+import { callList } from "./teams.js";
 import {
   deleteIncident, getIncident, getSettingsAnywhere, getStoredSettings, putIncident, resetRecord, saveSettingsRecord,
 } from "./store.js";
@@ -281,7 +282,9 @@ resolver.define("createFactTasks", async ({ context }) => {
 resolver.define("getResponseTeam", async ({ context }) => {
   const issue = issueFrom(context);
   await requireViewPermission(issue);
-  return incidentResponseTeam(issue.id);
+  const team = await incidentResponseTeam(issue.id);
+  // The number the button shows is the number the comment would mention: each person once.
+  return { ...team, toCall: callList(team, context.accountId).length };
 });
 
 /** Post one comment that mentions the response team and names the soonest deadline. */
