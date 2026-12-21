@@ -33,7 +33,7 @@ When a Jira incident touches personal data, or hits an organisation that must re
 
 ## Screenshots
 
-From the demo site (10 Dec 2026) and the production app on a second site (20 Dec 2026). Fictional incidents created by judge mode. Full size in [gallery/](gallery/).
+From the demo site (10 and 21 Dec 2026) and the production app on a second site (20 Dec 2026). Fictional incidents created by judge mode. Full size in [gallery/](gallery/).
 
 | | |
 |---|---|
@@ -45,7 +45,7 @@ From the demo site (10 Dec 2026) and the production app on a second site (20 Dec
 | ![Answers flow into the draft](gallery/11-notice-draft-body.png) **Answers flow into the draft** with their source. | ![Filed early, with a full history](gallery/12-history-and-comments.png) **Filed 21h 46m early**, with the full history. |
 | ![A history that shows tampering](gallery/13-history-tamper.png) **A history that shows tampering**: every step chained with SHA-256 and checked in the panel. | ![Which clocks are due soonest?](gallery/14-agent-due-soonest.png) **Ask the agent** which clocks are due soonest. |
 | ![Your Data Map decides the laws](gallery/15-settings-data-map.png) **The Data Map** decides which privacy laws apply. | ![Tick the reporting duties you are under](gallery/16-settings-duties.png) **Reporting duties** ticked once per organisation, and **Judge mode**: six incidents in one click. |
-| ![MCP tools for any AI client](gallery/17-mcp-transfer-check.png) **MCP tools**: check a data transfer before shipping it. | |
+| ![MCP tools for any AI client](gallery/17-mcp-transfer-check.png) **MCP tools**: check a data transfer before shipping it. | ![The right people, from the Teamwork Graph](gallery/18-response-team.png) **Response team from the Teamwork Graph**: the system's owner, the owner's teams and their members (demo site, 21 Dec 2026). |
 
 ## Try it in 5 minutes (judges)
 

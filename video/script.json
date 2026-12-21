@@ -97,8 +97,19 @@
   "kind": "shot",
   "lines": [
    {
-    "caption": "The notices need facts nobody has yet. One click turns each one into a task that quotes what each law asks for.",
-    "spoken": "The notices need facts that nobody has yet. One click turns each one into a task, quoting exactly what each law asks for.",
+    "caption": "The Teamwork Graph shows who owns the leaking system, and their team. One click calls them in.",
+    "spoken": "The Teamwork Graph shows who owns the leaking system, and their team. One click calls them in.",
+    "image": "response-team",
+    "focus": [
+     0.0,
+     0.17,
+     0.62,
+     0.75
+    ]
+   },
+   {
+    "caption": "Each missing fact becomes a task for the right person, quoting what each law asks for.",
+    "spoken": "Each missing fact becomes a task for the right person.",
     "image": "fact-task",
     "focus": [
      0.0,

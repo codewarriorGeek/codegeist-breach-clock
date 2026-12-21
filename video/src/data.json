@@ -118,13 +118,26 @@
    "n": 5,
    "kind": "shot",
    "image": null,
-   "duration": 430,
+   "duration": 496,
    "lines": [
     {
-     "text": "The notices need facts nobody has yet. One click turns each one into a task that quotes what each law asks for.",
+     "text": "The Teamwork Graph shows who owns the leaking system, and their team. One click calls them in.",
      "src": "audio/05_0.wav",
      "from": 15,
-     "dur": 240,
+     "dur": 192,
+     "image": "response-team",
+     "focus": [
+      0.0,
+      0.17,
+      0.62,
+      0.75
+     ]
+    },
+    {
+     "text": "Each missing fact becomes a task for the right person, quoting what each law asks for.",
+     "src": "audio/05_1.wav",
+     "from": 218,
+     "dur": 103,
      "image": "fact-task",
      "focus": [
       0.0,
@@ -135,8 +148,8 @@
     },
     {
      "text": "When the engineer answers, it flows straight back into Layla's readiness list.",
-     "src": "audio/05_1.wav",
-     "from": 266,
+     "src": "audio/05_2.wav",
+     "from": 331,
      "dur": 144,
      "image": "filing-readiness",
      "focus": [
