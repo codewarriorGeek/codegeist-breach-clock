@@ -8,7 +8,7 @@ When a Jira incident touches personal data, or hits an organisation that must re
 
 | | |
 |---|---|
-| Demo video (2:56) | https://youtu.be/MixYW1U0Blc |
+| Demo video (2:58) | https://youtu.be/Tk7kY3Xa4kU |
 | Install link for judges | In the private testing instructions on Devpost (Jira and Confluence; valid through judging) |
 | Open skill for any coding agent | https://github.com/codewarriorGeek/breach-clock-skill |
 | Evidence for every number below | [CLAIMS.md](CLAIMS.md) |

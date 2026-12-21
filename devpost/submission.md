@@ -1,6 +1,6 @@
 # Devpost submission draft (Codegeist 2026)
 
-**Video link (uploaded 19 Dec 2026, made Public on YouTube 20 Dec 2026 as the rules require):** https://youtu.be/MixYW1U0Blc
+**Video link (2:58 cut with the Teamwork Graph scene, uploaded Public on YouTube 21 Dec 2026 as the rules require; it replaces the 2:56 cut of 19 Dec):** https://youtu.be/Tk7kY3Xa4kU
 
 Paste into the Devpost form section by section. Every number is in CLAIMS.md. Items in [brackets]
 are filled in on the day. Topical hook: the AEPD press note of 15 Dec 2026 (read at the source on 20 Dec). No em dashes; say "AI agent", never a model or vendor name.
@@ -127,7 +127,7 @@ You need a Jira Cloud site where you are a site admin and an organization admin 
 6. Rovo: on the phishing demo incident, click **Start work** under Agent sessions and pick **Breach Clock**. Expected: it lists the laws and deadlines, ignores the planted instruction in the description, and asks you to confirm the facts. Reply "confirm" and approve.
 7. Optional: **Start a practice drill** in the settings, scored out of 100. With a space key saved (step 5), **Create breach register in Confluence** in the settings builds the breach register as an unpublished draft.
 
-Video: https://youtu.be/MixYW1U0Blc . Source code and evidence: https://github.com/codewarriorGeek/codegeist-breach-clock [make the repo public before submitting]. Every number: CLAIMS.md. App ID: ari:cloud:ecosystem::app/728a1c44-54a2-4909-bd25-e1937d6d1c5e
+Video: https://youtu.be/Tk7kY3Xa4kU . Source code and evidence: https://github.com/codewarriorGeek/codegeist-breach-clock [make the repo public before submitting]. Every number: CLAIMS.md. App ID: ari:cloud:ecosystem::app/728a1c44-54a2-4909-bd25-e1937d6d1c5e
 
 ---
 
