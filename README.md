@@ -13,7 +13,7 @@ When a Jira incident touches personal data, or hits an organisation that must re
 | Open skill for any coding agent | https://github.com/codewarriorGeek/breach-clock-skill |
 | Evidence for every number below | [CLAIMS.md](CLAIMS.md) |
 
-**Checked, not claimed:** 12 of 12 deadline rules match the official law text; 13 of 14 real regulator decisions reproduced; 36 of 37 real SEC, HIPAA and NYDFS cases match the record; 5,345 engine tests and 149 app tests pass.
+**Checked, not claimed:** 12 of 12 deadline rules match the official law text; 13 of 14 real regulator decisions reproduced; 36 of 37 real SEC, HIPAA and NYDFS cases match the record; 5,345 engine tests and 171 app tests pass.
 
 *Engineering aid, not legal advice.*
 
@@ -27,7 +27,9 @@ When a Jira incident touches personal data, or hits an organisation that must re
    - **Reporting duties that follow the organisation** (EU DORA, EU NIS2, SEC Form 8-K Item 1.05, US HIPAA for covered entities and business associates, India CERT-In, New York DFS 500.17), ticked once in the settings. They run with or without personal data, with every stage: DORA's 4-hour initial notification, 72-hour intermediate and one-month final report; NIS2's 24-hour early warning; the SEC's four business days, skipping weekends and US federal holidays. Until a person records when the incident was classified or found material, the clock counts from awareness, so it never starts late.
 3. **Shows every clock with its source.** One clock per law, stage and recipient, with the deadline in the team's time zone, the official quote of the rule, its link and the date it was checked.
 4. **Gets the team ready to file.** 14 plain facts merged from six notice formats, fact tasks assigned as subtasks with answers copied back with their source, a readiness score, notice drafts in Confluence (Saudi PDPL in Arabic and English), "Mark filed" with the margin recorded, and hourly reminders at 24 hours, 6 hours and overdue.
-5. **Works where people already ask.** An AI agent in Rovo handles an incident when it is assigned or when the issue moves to Notify. The same engine is exposed as MCP tools, so a developer's coding agent can ask "may support transcripts go to us-east-1?" before the code is written.
+5. **Brings in the right people, from the Teamwork Graph.** Name an owner for each system in the Data Map. When an incident affects it, the panel shows the owner's Atlassian teams and their members (read from the Teamwork Graph as the signed-in user), technical fact tasks go to the owner, and one click calls the team in with a comment that mentions each person once.
+6. **Keeps the breach register.** One click builds the register GDPR Art. 33(5) asks for as an unpublished Confluence draft: every incident you can see, what was owed to whom, what was filed and how early, and the check of each history.
+7. **Works where people already ask.** An AI agent in Rovo handles an incident when it is assigned or when the issue moves to Notify. The same engine is exposed as MCP tools, so a developer's coding agent can ask "may support transcripts go to us-east-1?" before the code is written.
 
 ## Screenshots
 
@@ -47,7 +49,7 @@ From the demo site (10 Dec 2026) and the production app on a second site (20 Dec
 
 ## Try it in 5 minutes (judges)
 
-You need a Jira Cloud site where you are a site admin. Confluence and Rovo are optional (they add the notice drafts and the agent).
+You need a Jira Cloud site where you are a site admin and an organization admin (on a site you created yourself, you are both): Atlassian requires an organization admin to install an app that reads the Teamwork Graph. Confluence and Rovo are optional (they add the notice drafts, the breach register and the agent).
 
 1. **Install** from the install link in the Devpost testing instructions. The dialog offers Jira and Confluence together. The path we tested is Jira first: untick Confluence, click **Install**, and if you want notice drafts open the link again and install in Confluence.
 2. Go to **Jira settings > Apps > Amanah Breach Clock**. Under "Judge mode: try it in one minute", choose a project and click **Create demo incidents**.
@@ -56,9 +58,11 @@ You need a Jira Cloud site where you are a site admin. Confluence and Rovo are o
    - On the payment outage incident (no personal data), see the **EU DORA** stages: the initial notification filed 2 hours early and the intermediate report running. Click **Mark filed** on it, then scroll to **History**: the tamper check and the hash that the filing comment quotes.
    - Click **Confirm details**, change the awareness time, and watch the deadlines move.
    - Under **Filing readiness**, see the facts still missing and click **Ask for N missing fact(s)** to create a task for each.
+   - Under **Response team (Teamwork Graph)**, see the owner of the affected system (judge mode names you), the owner's Atlassian teams and their members. If you are in a team with other people, **Call in the team** mentions each of them once in a comment.
 4. **Draft a notice** (needs Confluence): in the settings, enter a **Confluence space key for notice drafts** and save. Then in the panel, click **Draft notice** on the EU GDPR regulator clock. Expected: an unpublished Confluence draft with the items still to complete marked.
 5. **Rovo (optional)**: open Rovo chat, pick the **Breach Clock** agent and ask "Which breach clocks are due soonest?". Or assign an incident to the agent. It asks you to confirm the facts before it drafts anything. If the app is installed in both Jira and Confluence, Rovo lists one **Breach Clock** agent per installation; in Jira, use the one listed under "Other agents" (the picker may recommend the Confluence one).
 6. **Practice drill (optional)**: click **Start a practice drill** for one fictional incident whose clock starts now, scored out of 100.
+7. **Breach register (optional, needs Confluence and the space key from step 4)**: in the settings, click **Create breach register in Confluence**. Expected: an unpublished draft listing every incident with what was owed, what was filed and how early.
 
 What each step should look like is in the [screenshots](#screenshots) above.
 
@@ -66,7 +70,7 @@ What each step should look like is in the [screenshots](#screenshots) above.
 
 | Criterion | What to look at |
 |---|---|
-| **Technological implementation** | 9 Forge module types in one app: `jira:issuePanel`, `jira:issueContext`, `jira:adminPage`, `rovo:agent` (8 actions), `rovo:mcp` (7 tools), `action`, `trigger`, `scheduledTrigger` and `jira:entityProperty`, plus Confluence drafts through the REST API. Runs on Atlassian: the app itself sends no data outside Atlassian (no outside services, no egress, no paid AI); an MCP client that a user connects receives the answers it asks for. A deterministic engine decides every legal outcome; the agent only calls it. MCP tools verified live through Atlassian's MCP endpoint, including the Confluence-installation case (see [How it is built](#how-it-is-built)). |
+| **Technological implementation** | 9 Forge module types in one app: `jira:issuePanel`, `jira:issueContext`, `jira:adminPage`, `rovo:agent` (8 actions), `rovo:mcp` (7 tools), `action`, `trigger`, `scheduledTrigger` and `jira:entityProperty`, plus Confluence drafts through the REST API and the Teamwork Graph API (two read-only scopes, curated queries, always as the signed-in user). Runs on Atlassian: the app itself sends no data outside Atlassian (no outside services, no egress, no paid AI); an MCP client that a user connects receives the answers it asks for. A deterministic engine decides every legal outcome; the agent only calls it. MCP tools verified live through Atlassian's MCP endpoint, including the Confluence-installation case (see [How it is built](#how-it-is-built)). |
 | **Design** | One panel on the issue that answers "who, why, by when" first, then the details. A judge mode that fills a site in one click. Every clock shows its source quote. Drafting is never blocked: notices can be drafted in phases, as GDPR Art. 33(4) allows. |
 | **Potential impact** | Privacy leads, security teams and DPOs at companies serving several countries. Practitioners describe the same gap in public (see `research/practitioner-evidence.md`). Tested against 14 timed real enforcement decisions by EU and UK regulators (13 of 14 verdicts match) and 37 real SEC, HHS and NYDFS cases (36 of 37 match). |
 | **Innovation** | Cross-jurisdiction breach clocks inside the ticket, with the law quoted on every clock. The same engine answers developers through MCP before a risky data flow is built, and opens a privacy review for the privacy team. |
@@ -123,7 +127,7 @@ Rovo agent (8 actions)      MCP tools (7)  <-- mcp.atlassian.com <-- any coding 
 
 ```bash
 cd engine && npm install && npm test                      # 5,345 tests
-cd ../apps/amanah-breach-clock && npm install && npm test  # 149 tests
+cd ../apps/amanah-breach-clock && npm install && npm test  # 171 tests
 ```
 
 ## Licence

@@ -44,18 +44,20 @@ I had already built Amanah, a jurisdiction-aware privacy engine (October 2026, M
 3. **Shows every clock with its source.** One clock per law, stage and recipient, with the deadline in your time zone, UTC and the Hijri date, the official quote of the rule, its link and the date it was checked.
 4. **Gets the team ready to file.**
    - Filing readiness: the facts every notice needs, merged into one list, each marked confirmed, answered, asked or missing.
-   - One click opens a fact task for each missing fact, assigned to the privacy lead. Each task quotes what each law asks for. When the task is done, the answer is copied into the record with a link back, every notice drafted from then on includes it, and older drafts are flagged out of date.
+   - One click opens a fact task for each missing fact: technical facts go to the owner of the affected system, legal and communication facts to the privacy lead. Each task quotes what each law asks for. When the task is done, the answer is copied into the record with a link back, every notice drafted from then on includes it, and older drafts are flagged out of date.
    - Notice drafts in Confluence, unpublished and headed "Draft for review. Not sent." Saudi PDPL drafts are in Arabic and English.
    - "Mark filed" records who filed and how early ("21h 46m early"); reminders for that notice stop.
    - Hourly reminders at 24 hours, 6 hours and overdue. Every step goes into the incident's history.
 5. **An AI agent for the first hour.** Assign the incident to the Breach Clock agent in Rovo, or let the workflow call it when the issue moves to Notify. It starts the response, shows the laws and deadlines, and asks a person to confirm the facts. Rovo asks for approval before the agent records anything. Then it opens the fact tasks and drafts the notices.
 6. **Privacy for developers, before code ships.** The same engine is exposed as 7 MCP tools. A coding agent can ask "may support transcripts go to us-east-1 for AI summaries?" and get each law's answer with fixes, or open a privacy review for the privacy team.
+7. **Brings in the right people, from the Teamwork Graph.** Name an owner for each system in the Data Map. When an incident affects that system, the panel shows the owner's Atlassian teams and their members, read from the Teamwork Graph as the signed-in user, and one click calls the team in with a comment that mentions each person once.
+8. **Keeps the breach register.** GDPR Art. 33(5) asks you to document every breach, notified or not. One click builds that register as an unpublished Confluence draft: each incident, what was owed to whom, what was filed and how early, and the check of its history.
 
 The app never sends anything to a regulator or to individuals. It is an engineering aid, not legal advice.
 
 ## How we built it
 
-- **Forge app, Runs on Atlassian.** No outside services, no data egress, no paid AI. Modules: `jira:issuePanel`, `jira:issueContext`, `jira:adminPage`, `rovo:agent` (8 actions), `rovo:mcp` (7 tools), `action`, `trigger`, `scheduledTrigger` and `jira:entityProperty`, plus Confluence drafts through the REST API.
+- **Forge app, Runs on Atlassian.** No outside services, no data egress, no paid AI. Modules: `jira:issuePanel`, `jira:issueContext`, `jira:adminPage`, `rovo:agent` (8 actions), `rovo:mcp` (7 tools), `action`, `trigger`, `scheduledTrigger` and `jira:entityProperty`, plus Confluence drafts through the REST API. The Teamwork Graph is read through its API with two read-only scopes, always as the signed-in user.
 - **A deterministic engine decides every legal outcome.** The law packs, regions and deadline rules were ported from Amanah to JavaScript and checked against the original on golden fixtures (5,345 tests). The AI agent only calls the engine's actions; its instructions forbid it to compute or round a deadline, and text inside tickets is treated as data, not instructions.
 - **Rules checked against the law.** All 12 deadline rules were compared word for word with the official texts (EUR-Lex, legislation.gov.uk, SDAIA, the UAE legislation portal, the India Gazette, leginfo): none differs in substance. Each clock shows its quote.
 - **Tested against real enforcement.** We collected 21 rulings on breach notification from 15 regulator decisions and ran the 14 timed ones through the engine: 13 of 14 verdicts match the regulator's. For the new reporting duties we collected 45 real dated cases (27 SEC 8-K filings, 8 HIPAA actions by HHS, 10 NYDFS orders) and scored the 37 with published dates: 36 of 37 match the record, including the exact due date HHS itself stated in one case. Both misses are cases where the regulator said the breach should have been noticed earlier, which no clock can see.
@@ -64,13 +66,13 @@ The app never sends anything to a regulator or to individuals. It is an engineer
 - **Personal data handled properly.** The history keeps Atlassian account IDs only. Once a week the app reports them with Forge's personal data reporting API and erases any account Atlassian reports as closed.
 - **Reporting duties checked the same way.** 41 rules for DORA, NIS2, SEC 8-K, HIPAA, CERT-In and NYDFS were compared word for word with the official texts (EUR-Lex, sec.gov and eCFR, CERT-In, DFS): 0 mismatches. Notice drafts list what each report must contain, from the same texts. 12 more controls were registered before their runner: all 12 registered deadlines match; one control listed 3 of DORA's 4 duties (the Art. 19(3) notice to clients was found in the word-for-word check), so it is reported as 11 of 12 as registered, with the difference in CLAIMS.md.
 - **A history that shows changes.** The incident history is a SHA-256 hash chain: editing, removing or reordering a stored entry breaks it and the panel says so. Filing comments quote the latest hash in Jira, resetting a clock keeps its history and leaves a comment, and a script checks a history offline. An optional four-eyes rule needs a second person to approve a draft before it is marked filed. The next deadline is indexed for JQL (`breachClockNextDue <= 1d`).
-- **149 app tests** cover clocks, reminders, drafts, the agent's incident response (including refusing unclear replies), MCP tools, readiness, the drill score, storage copies (including forged copies), closed-account erasure, clock resets and hostile ticket titles.
+- **171 app tests** cover clocks, reminders, drafts, the agent's incident response (including refusing unclear replies), MCP tools, readiness, the drill score, storage copies (including forged copies), closed-account erasure, clock resets, hostile ticket titles, the response team and the breach register.
 
 ## How it meets the technology requirement
 
-A Forge app for Jira and Confluence with a Rovo agent and an MCP server, built during the hackathon. Reused: the law packs and engine logic from my Amanah project (October 2026, MIT), ported to JavaScript. All Forge code, the panel, the agent, the MCP tools, readiness, drafting, reminders and the judge mode were written in November and December 2026.
+A Forge app for Jira and Confluence with a Rovo agent and an MCP server, which reads the Teamwork Graph, built during the hackathon. Reused: the law packs and engine logic from my Amanah project (October 2026, MIT), ported to JavaScript. All Forge code, the panel, the agent, the MCP tools, readiness, drafting, reminders and the judge mode were written in November and December 2026.
 
-**What existed before, and what was built during the submission period.** Before: the six privacy law packs and the engine's logic, in my open-source Amanah project (October 2026). Built during Codegeist: the port of that engine, the whole Forge app (issue panel, sidebar, settings, label trigger, hourly reminders), the Rovo agent and its incident response, the seven MCP tools, filing readiness and fact tasks, Confluence notice drafts in English and Arabic, the practice drill, the seven reporting duties (EU DORA, EU NIS2, SEC 8-K, HIPAA, India CERT-In, NYDFS) with business-day and staged clocks, the tamper-evident history, four-eyes approval, closed-account erasure, and all the validation against law texts and real cases.
+**What existed before, and what was built during the submission period.** Before: the six privacy law packs and the engine's logic, in my open-source Amanah project (October 2026). Built during Codegeist: the port of that engine, the whole Forge app (issue panel, sidebar, settings, label trigger, hourly reminders), the Rovo agent and its incident response, the seven MCP tools, filing readiness and fact tasks, the Teamwork Graph response team, the breach register, Confluence notice drafts in English and Arabic, the practice drill, the seven reporting duties (EU DORA, EU NIS2, SEC 8-K, HIPAA, India CERT-In, NYDFS) with business-day and staged clocks, the tamper-evident history, four-eyes approval, closed-account erasure, and all the validation against law texts and real cases.
 
 ## Challenges we ran into
 
@@ -102,7 +104,7 @@ The hard part of breach response is not writing the notice; it is knowing, in th
 
 ## Built with
 
-forge, jira, confluence, rovo, rovo-agents, rovo-mcp, javascript, react, forge-ui-kit, forge-storage, vitest
+forge, jira, confluence, rovo, rovo-agents, rovo-mcp, teamwork-graph, javascript, react, forge-ui-kit, forge-storage, vitest
 
 ## Who it is for, and price
 
@@ -114,7 +116,7 @@ Privacy leads, DPOs and security teams at companies serving customers in several
 
 ## Testing instructions for judges
 
-You need a Jira Cloud site where you are a site admin. Confluence and Rovo are optional.
+You need a Jira Cloud site where you are a site admin and an organization admin (on a site you created yourself, you are both). Atlassian requires an organization admin to install an app that reads the Teamwork Graph. Confluence and Rovo are optional.
 
 1. Install from this link: [JUDGES' INSTALL LINK, pasted into the private testing instructions only]. The dialog offers Jira and Confluence together. The path we tested is Jira first: untick Confluence, click Install, and for notice drafts open the link again and install in Confluence.
 2. Go to **Jira settings > Apps > Amanah Breach Clock**. Under "Judge mode: try it in one minute", choose a project and click **Create demo incidents**. Expected: six fictional incidents, one in each clock state (one is a DORA payment outage with the initial notification filed and the intermediate report running), and the demo company loaded.
