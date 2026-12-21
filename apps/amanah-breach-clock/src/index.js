@@ -62,17 +62,33 @@ const BACKUP_KEEP_MS = 30 * 24 * 60 * 60 * 1000;
 
 const loadSettings = getSettingsAnywhere;
 
+const ACCEPT_JSON = { headers: { Accept: "application/json" } };
+const EDIT_DENIED = "You need permission to edit this issue to change its Breach Clock";
+const VIEW_DENIED = "This issue was not found or you do not have permission to see it";
+
+/*
+ * Authorisation. Every resolver asks Jira, as the calling user, for that user's own permission
+ * before it does anything, and the request is written out in the resolver's own body:
+ *
+ *   settings resolvers  /rest/api/3/mypermissions?permissions=ADMINISTER
+ *   issue resolvers     /rest/api/3/mypermissions?issueId=<id>&permissions=EDIT_ISSUES (or BROWSE_PROJECTS)
+ *
+ * The answer is judged by the three functions below. The request is repeated in each resolver on
+ * purpose: Atlassian's Forge security scanner (FSRT) follows a shared helper only for the first
+ * resolver that calls it, and reports later resolvers as unauthorised although they make the
+ * same check. With the request in the resolver body the check is plain to a reader and to the
+ * scanner alike. A resolver without these two lines must not be added.
+ */
+
 /**
  * Settings are read and written only from the admin page, and only by a Jira administrator.
- * The module key alone is not relied on: the caller's own ADMINISTER permission is checked as
- * the user on every call.
+ * The module key alone is not relied on: `res` is the caller's own ADMINISTER permission, asked
+ * as the user on every call.
  */
-async function requireAdmin(context) {
+async function adminOnly(context, res) {
   if (context.moduleKey !== ADMIN_MODULE) {
     throw new Error("Settings can only be changed from the Jira admin page");
   }
-  const res = await api.asUser().requestJira(route`/rest/api/3/mypermissions?permissions=ADMINISTER`,
-    { headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error(`Permission check failed (${res.status})`);
   if (!(await res.json()).permissions?.ADMINISTER?.havePermission) {
     throw new Error("Only a Jira administrator can change the Breach Clock settings");
@@ -80,14 +96,10 @@ async function requireAdmin(context) {
 }
 
 /**
- * The caller's own permission on the issue, checked as the user by issue ID. The record is
- * stored under the same ID, so the permission checked and the record touched cannot differ.
+ * `res` is the caller's own permission on the issue, asked as the user by issue ID. The record
+ * is stored under the same ID, so the permission checked and the record touched cannot differ.
  */
-async function requireIssuePermission(issue, permission, message) {
-  const res = await api.asUser().requestJira(
-    route`/rest/api/3/mypermissions?issueId=${issue.id}&permissions=${permission}`,
-    { headers: { Accept: "application/json" } },
-  );
+async function issuePermission(res, permission, message) {
   if (res.status === 404 || res.status === 403 || res.status === 400) throw new Error(message);
   if (!res.ok) throw new Error(`Permission check failed (${res.status})`);
   const body = await res.json();
@@ -95,12 +107,10 @@ async function requireIssuePermission(issue, permission, message) {
 }
 
 /** The viewer must be able to edit the issue to start or change its clocks. */
-const requireEditPermission = (issue) => requireIssuePermission(issue, "EDIT_ISSUES",
-  "You need permission to edit this issue to change its Breach Clock");
+const editorOnly = (res) => issuePermission(res, "EDIT_ISSUES", EDIT_DENIED);
 
 /** The viewer must be able to see the issue to read its clocks. */
-const requireViewPermission = (issue) => requireIssuePermission(issue, "BROWSE_PROJECTS",
-  "This issue was not found or you do not have permission to see it");
+const viewerOnly = (res) => issuePermission(res, "BROWSE_PROJECTS", VIEW_DENIED);
 
 function issueFrom(context) {
   const issue = context.extension?.issue;
@@ -115,12 +125,14 @@ function panelSettings(s) {
 }
 
 resolver.define("getSettings", async ({ context }) => {
-  await requireAdmin(context);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?permissions=ADMINISTER`, ACCEPT_JSON);
+  await adminOnly(context, perm);
   return { settings: await loadSettings(), countries: COUNTRIES, regimes: REGIME_CHOICES, demo: DEMO_SETTINGS };
 });
 
 resolver.define("saveSettings", async ({ payload, context }) => {
-  await requireAdmin(context);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?permissions=ADMINISTER`, ACCEPT_JSON);
+  await adminOnly(context, perm);
   const settings = await saveSettingsRecord(payload.settings);
   return { settings };
 });
@@ -155,7 +167,8 @@ async function guardDemo(payload) {
 }
 
 resolver.define("loadDemoScenario", async ({ payload, context }) => {
-  await requireAdmin(context);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?permissions=ADMINISTER`, ACCEPT_JSON);
+  await adminOnly(context, perm);
   await guardDemo(payload);
   const settings = await saveSettingsRecord(DEMO_SETTINGS);
   return { settings };
@@ -163,7 +176,8 @@ resolver.define("loadDemoScenario", async ({ payload, context }) => {
 
 resolver.define("getIncident", async ({ context }) => {
   const issue = issueFrom(context);
-  await requireViewPermission(issue);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?issueId=${issue.id}&permissions=BROWSE_PROJECTS`, ACCEPT_JSON);
+  await viewerOnly(perm);
   const settings = await loadSettings();
   const incident = await getIncident(issue.id);
   return { settings: panelSettings(settings), ...incidentModel(settings, incident || null) };
@@ -171,7 +185,8 @@ resolver.define("getIncident", async ({ context }) => {
 
 resolver.define("saveIncident", async ({ payload, context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?issueId=${issue.id}&permissions=EDIT_ISSUES`, ACCEPT_JSON);
+  await editorOnly(perm);
   const settings = await loadSettings();
   const known = new Set(settings.systems.map((s) => s.id));
   const systemIds = (payload.systemIds || []).filter((id) => known.has(id));
@@ -214,7 +229,8 @@ resolver.define("saveIncident", async ({ payload, context }) => {
 /** Record (or undo) that a notice was sent: who and when. Stops reminders for that clock. */
 resolver.define("markNotified", async ({ payload, context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?issueId=${issue.id}&permissions=EDIT_ISSUES`, ACCEPT_JSON);
+  await editorOnly(perm);
   const incident = await getIncident(issue.id);
   if (!incident) throw new Error("No breach clock on this issue");
   const clockKey = `${payload.packId}:${payload.audience}`;
@@ -252,7 +268,8 @@ resolver.define("markNotified", async ({ payload, context }) => {
  */
 resolver.define("saveRegimeFacts", async ({ payload, context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?issueId=${issue.id}&permissions=EDIT_ISSUES`, ACCEPT_JSON);
+  await editorOnly(perm);
   const incident = await getIncident(issue.id);
   if (!incident) throw new Error("No breach clock on this issue");
   const settings = await loadSettings();
@@ -264,7 +281,8 @@ resolver.define("saveRegimeFacts", async ({ payload, context }) => {
 /** Create one subtask per missing required fact (see service.createFactTasks). */
 resolver.define("createFactTasks", async ({ context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?issueId=${issue.id}&permissions=EDIT_ISSUES`, ACCEPT_JSON);
+  await editorOnly(perm);
   const r = await createFactTasks({ issueKeyOrId: issue.id, by: context.accountId });
   const settings = await loadSettings();
   return { ...incidentModel(settings, await getIncident(issue.id)), tasksCreated: r.created };
@@ -277,7 +295,8 @@ resolver.define("createFactTasks", async ({ context }) => {
  */
 resolver.define("resetIncident", async ({ context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?issueId=${issue.id}&permissions=EDIT_ISSUES`, ACCEPT_JSON);
+  await editorOnly(perm);
   const incident = await getIncident(issue.id);
   if (!incident) return { incident: null, view: null };
   const filed = Object.keys(incident.done || {}).length;
@@ -290,7 +309,8 @@ resolver.define("resetIncident", async ({ context }) => {
 
 /** Projects the admin can pick for demo incidents (as the user, so only ones they can see). */
 resolver.define("listProjects", async ({ context }) => {
-  await requireAdmin(context);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?permissions=ADMINISTER`, ACCEPT_JSON);
+  await adminOnly(context, perm);
   const res = await api.asUser().requestJira(route`/rest/api/3/project/search?maxResults=50&orderBy=name`,
     { headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error(`Could not list projects (${res.status})`);
@@ -302,7 +322,8 @@ resolver.define("listProjects", async ({ context }) => {
  * admin picks, with clocks already running in every state. Issues are created as the admin.
  */
 resolver.define("createDemoIncidents", async ({ payload, context }) => {
-  await requireAdmin(context);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?permissions=ADMINISTER`, ACCEPT_JSON);
+  await adminOnly(context, perm);
   const projectKey = String(payload.projectKey || "").trim();
   if (!projectKey) throw new Error("Pick a project for the demo incidents");
   const stored = (await guardDemo(payload)) || {};
@@ -345,7 +366,8 @@ resolver.define("createDemoIncidents", async ({ payload, context }) => {
  * The panel scores it out of 100 from its own timestamps.
  */
 resolver.define("startDrill", async ({ payload, context }) => {
-  await requireAdmin(context);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?permissions=ADMINISTER`, ACCEPT_JSON);
+  await adminOnly(context, perm);
   const projectKey = String(payload.projectKey || "").trim();
   if (!projectKey) throw new Error("Pick a project for the drill");
   let settings = await loadSettings();
@@ -374,7 +396,8 @@ resolver.define("startDrill", async ({ payload, context }) => {
 /** Four-eyes: a second person approves the current draft of one notice. */
 resolver.define("approveDraft", async ({ payload, context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?issueId=${issue.id}&permissions=EDIT_ISSUES`, ACCEPT_JSON);
+  await editorOnly(perm);
   const incident = await getIncident(issue.id);
   if (!incident) throw new Error("No breach clock on this issue");
   const settings = await loadSettings();
@@ -389,7 +412,8 @@ resolver.define("approveDraft", async ({ payload, context }) => {
 
 resolver.define("draftNotice", async ({ payload, context }) => {
   const issue = issueFrom(context);
-  await requireEditPermission(issue);
+  const perm = await api.asUser().requestJira(route`/rest/api/3/mypermissions?issueId=${issue.id}&permissions=EDIT_ISSUES`, ACCEPT_JSON);
+  await editorOnly(perm);
   return createNoticeDraft({ issueKeyOrId: issue.id, law: payload.packId, audience: payload.audience, by: context.accountId });
 });
 
