@@ -29,6 +29,10 @@ export function StartForm({ settings, onStarted, initial, onCancel }) {
 
   const toggleSystem = (id) => setSystemIds((ids) => (ids.includes(id)
     ? ids.filter((x) => x !== id) : [...ids, id]));
+  // Systems recorded at an earlier confirmation that are no longer in the Data Map: still shown,
+  // so they stay ticked unless a person unticks them.
+  const live = new Set(settings.systems.map((s) => s.id));
+  const recorded = (initial?.systemsSnapshot || []).filter((s) => !live.has(s.id));
 
   const submit = async () => {
     setBusy(true);
@@ -62,6 +66,10 @@ export function StartForm({ settings, onStarted, initial, onCancel }) {
         {settings.systems.map((s) => (
           <Checkbox key={s.id} value={s.id} isChecked={systemIds.includes(s.id)}
             onChange={() => toggleSystem(s.id)} label={`${s.name} (${s.region})`} />
+        ))}
+        {recorded.map((s) => (
+          <Checkbox key={`rec-${s.id}`} value={s.id} isChecked={systemIds.includes(s.id)}
+            onChange={() => toggleSystem(s.id)} label={`${s.name} (${s.region}), no longer in the Data Map`} />
         ))}
       </Stack>
       <Stack space="space.050">

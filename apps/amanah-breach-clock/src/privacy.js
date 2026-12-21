@@ -79,9 +79,12 @@ export function scrubAccounts(value, closed) {
  *   saveRaw(issueId, record)                         optional: write a reset record as it is
  *   getSettings() -> settings | null                 this installation's stored settings
  *   saveSettings(settings)
+ *   getSettingsLog() -> [{ at, by, via, fields }]    optional: the settings change log
+ *   saveSettingsLog(log)
  *   report([{ accountId, updatedAt }]) -> [{ accountId, status }]
  *   now: Date
- * Returns { reported, closed, incidentsChanged, settingsChanged }.
+ * Returns { reported, closed, incidentsChanged, settingsChanged }, plus logChanged: true when
+ * a closed account was erased from the settings change log.
  */
 export async function reportAndEraseClosedAccounts(io) {
   const now = io.now || new Date();
@@ -89,8 +92,10 @@ export async function reportAndEraseClosedAccounts(io) {
   const incidents = await io.listIncidents();
   const settings = await io.getSettings();
   const found = new Map();
+  const log = io.getSettingsLog ? (await io.getSettingsLog()) || [] : [];
   for (const { incident } of incidents) accountsIn(incident, fallback, found);
   if (settings) accountsIn(settings, fallback, found);
+  accountsIn(log, fallback, found);
 
   const accounts = [...found].map(([accountId, updatedAt]) => ({ accountId, updatedAt }));
   const result = { reported: accounts.length, closed: 0, incidentsChanged: 0, settingsChanged: false };
@@ -126,6 +131,14 @@ export async function reportAndEraseClosedAccounts(io) {
     if (removed) {
       await io.saveSettings(value);
       result.settingsChanged = true;
+    }
+  }
+  // The settings change log names who saved: a closed account is erased there too.
+  if (log.length && io.saveSettingsLog) {
+    const { value, removed } = scrubAccounts(log, closed);
+    if (removed) {
+      await io.saveSettingsLog(value);
+      result.logChanged = true;
     }
   }
   return result;
