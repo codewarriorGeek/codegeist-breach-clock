@@ -13,7 +13,7 @@ When a Jira incident touches personal data, or hits an organisation that must re
 | Open skill for any coding agent | https://github.com/codewarriorGeek/breach-clock-skill |
 | Evidence for every number below | [CLAIMS.md](CLAIMS.md) |
 
-**Checked, not claimed:** 12 of 12 deadline rules match the official law text; 13 of 14 real regulator decisions reproduced; 36 of 37 real SEC, HIPAA and NYDFS cases match the record; 5,345 engine tests and 126 app tests pass.
+**Checked, not claimed:** 12 of 12 deadline rules match the official law text; 13 of 14 real regulator decisions reproduced; 36 of 37 real SEC, HIPAA and NYDFS cases match the record; 5,345 engine tests and 149 app tests pass.
 
 *Engineering aid, not legal advice.*
 
@@ -123,7 +123,7 @@ Rovo agent (8 actions)      MCP tools (7)  <-- mcp.atlassian.com <-- any coding 
 
 ```bash
 cd engine && npm install && npm test                      # 5,345 tests
-cd ../apps/amanah-breach-clock && npm install && npm test  # 126 tests
+cd ../apps/amanah-breach-clock && npm install && npm test  # 149 tests
 ```
 
 ## Licence
