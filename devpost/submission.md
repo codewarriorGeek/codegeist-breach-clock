@@ -127,7 +127,7 @@ You need a Jira Cloud site where you are a site admin and an organization admin 
 6. Rovo: on the phishing demo incident, click **Start work** under Agent sessions and pick **Breach Clock**. Expected: it lists the laws and deadlines, ignores the planted instruction in the description, and asks you to confirm the facts. Reply "confirm" and approve.
 7. Optional: **Start a practice drill** in the settings, scored out of 100. With a space key saved (step 5), **Create breach register in Confluence** in the settings builds the breach register as an unpublished draft.
 
-Video: https://youtu.be/Tk7kY3Xa4kU . Source code and evidence: https://github.com/codewarriorGeek/codegeist-breach-clock [make the repo public before submitting]. Every number: CLAIMS.md. App ID: ari:cloud:ecosystem::app/728a1c44-54a2-4909-bd25-e1937d6d1c5e
+Video: https://youtu.be/Tk7kY3Xa4kU . Source code and evidence: https://github.com/codewarriorGeek/codegeist-breach-clock . Every number: CLAIMS.md. App ID: ari:cloud:ecosystem::app/728a1c44-54a2-4909-bd25-e1937d6d1c5e
 
 ---
 
