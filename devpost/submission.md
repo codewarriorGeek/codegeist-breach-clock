@@ -100,7 +100,7 @@ The hard part of breach response is not writing the notice; it is knowing, in th
 
 - US state breach laws, UK NIS, national NIS2 variations, and data-subject request clocks.
 - A team-wide clock board.
-- Atlassian Marketplace: listing submitted by Awani LLC on 20 Dec 2026, resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan, and pending Atlassian's approval (review ticket ECOHELP-201022). Free, Runs on Atlassian.
+- Atlassian Marketplace: listing submitted by Awani LLC on 20 Dec 2026, resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan, and updated on 22 Dec 2026 to version 5.0.0, which has every feature shown here, including Teamwork Graph and the breach register; pending Atlassian's approval (review ticket ECOHELP-201022). Free, Runs on Atlassian.
 
 ## Built with
 
@@ -137,4 +137,4 @@ Video: https://youtu.be/Tk7kY3Xa4kU . Source code and evidence: https://github.c
 
 **Best app with Atlassian MCP.** A `rovo:mcp` module with 7 tools: Data Map, transfer check, laws for a system, report an incident, get a clock, list open clocks, open a privacy review. Verified 7 of 7 through mcp.atlassian.com on a live site, including the case where the gateway runs the tools in the Confluence installation. An open skill repository (github.com/codewarriorGeek/breach-clock-skill) teaches any coding agent when to call them.
 
-**Best Marketplace app.** Submitted to the Marketplace by Awani LLC on 20 Dec 2026 and resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan (app key ai.awani.amanah.breachclock, version 4.7.0, free, Runs on Atlassian). Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-201022
+**Best Marketplace app.** Submitted to the Marketplace by Awani LLC on 20 Dec 2026 and resubmitted on 21 Dec 2026 with the fixes from Atlassian's security scan (app key ai.awani.amanah.breachclock, free, Runs on Atlassian), and updated on 22 Dec 2026 to version 5.0.0: the same code as the judges' app, with Teamwork Graph and the breach register. Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-201022
